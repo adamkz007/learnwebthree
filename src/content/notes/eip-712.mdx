@@ -1,0 +1,13 @@
+---
+title: "EIP-712 typed-data signing"
+summary: "Structured, human-readable signing for off-chain intents and permits."
+cluster: infra
+status: budding
+---
+**EIP-712** defines hashing and signing for structured data tied to an Ethereum application. Remco Bloemen, Leonid Logvinov, and Jacob Evans proposed it in September 2017, and it became a widely adopted Ethereum standard for off-chain orders, token permits, votes, and other signed intents. It supplements normal [[transaction|transaction]] signing; it is not itself a transaction format.
+
+The application declares named types and values, then computes a digest from a type hash, the encoded message, and a **domain separator**. The domain can include an application name, version, chain ID, and verifying contract. A wallet signs that digest with the account's key, and a contract or server recovers the signer using the same schema.
+
+Structured fields let wallets present more meaning than an opaque hexadecimal message. Domain separation also limits where a signature should be valid: a permit for one contract or network should not authorize another. Standards such as [[sign-in-with-ethereum|SIWE]] use related human-readable signing conventions, although SIWE's EIP-4361 message is not inherently EIP-712 typed data.
+
+EIP-712 does not guarantee that a wallet renders every field correctly or that the requested action is safe. Missing chain or contract binding, reusable nonces, unlimited amounts, and distant deadlines can turn a valid signature into replayable authority. Contracts must validate the domain, signer, nonce, deadline, and exact action, including behavior across forks and upgrades. Users should treat typed signatures like transactions: inspect the verifying contract and scope, not just the friendly title shown by the wallet.

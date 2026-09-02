@@ -1,0 +1,13 @@
+---
+title: "Liquidity pool"
+summary: "Shared token pair LPs deposit for fee share and IL exposure."
+cluster: apps
+status: budding
+---
+A **liquidity pool** is a smart contract holding assets under rules for trading, lending, or other financial operations. Pool-based exchange designs existed before Ethereum, but Bancor launched an early token-liquidity system on Ethereum in 2017 and Hayden Adams launched Uniswap's permissionless two-token pools in November 2018. Different protocols use materially different pool mechanics.
+
+In an [[automated-market-maker|AMM]], liquidity providers deposit assets and receive a proportional claim represented by pool shares or an NFT position. Traders send one asset to the contract and receive another at a price determined by reserves and a curve such as the [[constant-product-formula|constant-product formula]]. Fees remain in the pool or accrue to positions, increasing a provider's claim if trading volume continues.
+
+Pools replace a traditional market maker's order inventory with shared, transparent reserves. Anyone can often create a pool or add capital, and contracts can compose with it without permission. This does not guarantee a fair price: thin liquidity produces slippage, and arbitrageurs must keep the pool aligned with external markets.
+
+Providers face [[impermanent-loss|impermanent loss]], smart-contract bugs, malicious or nonstandard tokens, and loss when one asset fails. Concentrated liquidity adds active range management and can leave a position fully exposed to one side. Admin keys or upgradeable routers may add central control even when the pool contract is immutable. Fees are compensation, not protection; evaluate reserve depth, token quality, fee tier, curve, upgrade powers, and how pool shares can be redeemed under stress.

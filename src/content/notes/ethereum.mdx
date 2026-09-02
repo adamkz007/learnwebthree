@@ -1,0 +1,13 @@
+---
+title: "Ethereum"
+summary: "Programmable blockchain with smart contracts and the EVM."
+cluster: ethereum
+status: evergreen
+---
+Ethereum is a general-purpose blockchain whose shared state can be changed by programmable contracts. Vitalik Buterin circulated the Ethereum whitepaper in late 2013. Gavin Wood’s 2014 Yellow Paper formalized the protocol and [[evm|Ethereum Virtual Machine]], while Buterin, Wood, and other early co-founders organized its development. The public mainnet—not merely a testnet—launched as “Frontier” on 30 July 2015.
+
+Users submit signed [[transaction|transactions]] that transfer ETH, deploy code, or call a [[smart-contract|smart contract]]. Every node executes the same ordered transactions in the EVM and derives the same [[world-state|world state]]. [[gas]] assigns a cost to each operation, bounds execution, and charges senders in ETH. Contracts can store data and call one another, but cannot directly fetch off-chain facts.
+
+Ethereum launched with proof-of-work. A separate PoS Beacon Chain went live on 1 December 2020 without processing mainnet application transactions. The Merge on 15 September 2022 joined Ethereum’s existing execution layer to Beacon Chain consensus, replacing mining with [[proof-of-stake|validators]]; it was not a new chain or token migration for users.
+
+Ethereum prioritizes open verification and composability, with tradeoffs. Replicated execution is expensive and throughput is limited, so much activity moves to [[layer-2|layer 2]]. Public state exposes transaction data, contract bugs can be irreversible, and users still depend on wallets, interfaces, RPC providers, and governance around upgrades. The EVM is computationally general within gas limits, not literally able to run indefinitely.

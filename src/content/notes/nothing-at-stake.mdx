@@ -1,0 +1,13 @@
+---
+title: "Nothing-at-stake"
+summary: "PoS validators could vote on all forks at no marginal cost — unless slashed."
+cluster: consensus
+status: budding
+---
+Nothing-at-stake names an early objection to proof-of-stake: because signing is cheap, a validator might vote on every competing branch instead of choosing one. The concern emerged diffusely in early PoS debates after Peercoin’s 2012 launch; no single author or activation date defines it. It is a failure mode to address, not a blockchain feature that was deployed.
+
+In [[mining]], one machine cannot reuse the same hash attempt across incompatible block headers, so splitting work reduces the chance of winning either branch. A PoS signer can produce valid signatures for several forks at negligible computational cost. If rewards exist on whichever fork wins and conflicting votes carry no penalty, rational validators may support all forks, making convergence and historical rewriting harder.
+
+Modern PoS protocols respond with fork-choice rules and accountable penalties. On Ethereum, a validator that double-votes for one target epoch, makes a surround vote, or proposes conflicting blocks can be proven dishonest from its signatures. [[staking-slashing|Slashing]] removes stake and forces exit; correlation penalties make coordinated equivocation more expensive. These rules launched with the Beacon Chain on 1 December 2020 and extended to Ethereum execution at the Merge on 15 September 2022.
+
+Slashing narrows rather than eliminates the broader problem. Some conflicting behaviour may fall outside slashable conditions, and very old withdrawn validators motivate long-range attacks, handled through weak-subjectivity checkpoints. Operators must also avoid accidental duplicate signing. “Nothing” refers to marginal computational cost, not zero economic exposure: a well-designed PoS protocol makes signatures cheap to create but costly to contradict.

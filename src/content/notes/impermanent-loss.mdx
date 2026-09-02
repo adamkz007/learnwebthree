@@ -1,0 +1,13 @@
+---
+title: "Impermanent loss"
+summary: "LP value vs simply holding diverges as price moves."
+cluster: apps
+status: budding
+---
+**Impermanent loss** is the shortfall between providing assets to an [[automated-market-maker|AMM]] and simply holding the same starting assets. The term became common with Ethereum AMMs after Uniswap launched in November 2018, though the economic effect follows from rebalancing along an automated pricing curve rather than from one protocol.
+
+In a 50/50 [[constant-product-formula|constant-product pool]], arbitrageurs trade until the pool price matches the external market. If one asset rises, the pool sells some of it and accumulates the weaker asset. At withdrawal, the provider therefore owns less of the outperformer than a passive holder would. For a price ratio change `r`, the fee-free relative value is `2 × sqrt(r) / (1 + r)`; the difference from 1 is the impermanent loss.
+
+“Impermanent” means the relative shortfall shrinks to zero if the assets return to their original price ratio before withdrawal. It does not mean the loss is imaginary or guaranteed to reverse. Withdrawing realizes the current mix, and a token that collapses may never recover. Trading fees and incentives can outweigh the divergence, but headline yield should be compared with this holding benchmark.
+
+Actual risk depends on the pool curve, fee tier, price range, volatility, and adverse selection. Concentrated liquidity can earn more fees per unit of capital while going entirely into one asset when price leaves the chosen range. Smart-contract, token, and oracle risks sit on top. LPs should model net returns across price paths rather than assuming fee income compensates automatically.

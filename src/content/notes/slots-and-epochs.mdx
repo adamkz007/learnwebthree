@@ -1,0 +1,13 @@
+---
+title: "Slots and epochs"
+summary: "Time is divided into 12s slots (one block chance) and 32-slot epochs."
+cluster: consensus
+status: budding
+---
+Slots and epochs are Ethereum PoS time units, not universal blockchain terms. They were specified by Ethereum Foundation researchers for the Beacon Chain, which launched on 1 December 2020. At the Merge on 15 September 2022, the same clock began scheduling proposals for Ethereum execution blocks. Earlier Ethereum proof-of-work used variable block arrival times rather than this fixed schedule.
+
+A slot lasts 12 seconds and is one opportunity for a selected [[validator]] to propose a block. If that validator is offline or the block arrives too late, the slot can remain empty; the protocol does not wait and there is no automatic replacement block. Other validators are assigned committee duties and issue [[attestation|attestations]] during the slot.
+
+An epoch contains 32 slots, so it lasts about 6.4 minutes. Validator committee assignments, rewards, penalties, and Casper checkpoint votes are organized around epochs. The first slot’s block in an epoch acts as a checkpoint; enough stake voting across checkpoint links can justify and later finalize it through [[casper-ffg-lmd-ghost|Casper FFG]].
+
+Fixed slots make networking and duties predictable, but they do not guarantee one block every 12 seconds or finality every epoch. Latency, missed proposals, client faults, or attacks can leave empty slots and delay [[finality]]. Timestamps are constrained by the consensus clock rather than chosen freely by proposers, yet validators still need reasonably synchronized local clocks. Changing slot duration would be a network-wide protocol upgrade, with tradeoffs among latency, bandwidth, geographic participation, and reorganisation risk.

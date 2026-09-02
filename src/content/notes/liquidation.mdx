@@ -1,0 +1,13 @@
+---
+title: "Liquidation"
+summary: "Third parties repay underwater debt and seize collateral at a discount."
+cluster: apps
+status: budding
+---
+A **liquidation** closes or reduces a debt position after its collateral no longer meets a protocol's safety threshold. On-chain liquidation became central to Ethereum lending with MakerDAO's Dai system in December 2017, Compound's launch in September 2018, and Aave's mainnet launch in January 2020. Each protocol implements different thresholds, auctions, and penalties.
+
+The contract values collateral and debt using [[price-feeds|price feeds]]. When the account's health factor or collateral ratio crosses the limit, a liquidator repays some debt and receives collateral at a discount, or triggers an auction that sells collateral. The discount and penalty pay for gas, market risk, and competition while leaving a buffer intended to keep the protocol solvent.
+
+Liquidators are usually bots because eligibility can last only seconds. They may use [[flash-loans|flash loans]] to source repayment capital and sell seized collateral in the same transaction. Competition tends to close unsafe positions quickly, but it also creates [[mev|MEV]] as searchers and builders compete for ordering.
+
+The mechanism fails when prices are wrong, collateral falls faster than it can be sold, network congestion blocks transactions, or market liquidity disappears. A bad oracle update can liquidate healthy users; a delayed update can leave bad debt. Governance-controlled thresholds and emergency pauses add further trust. Borrowers need margin above the published minimum, while protocols need conservative collateral factors, robust oracles, bounded liquidation sizes, and plans for residual debt. Liquidation shifts credit enforcement to code and markets; it does not eliminate insolvency.

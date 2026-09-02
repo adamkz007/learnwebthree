@@ -1,0 +1,13 @@
+---
+title: "Trust minimisation vs trustlessness"
+summary: "Reduce reliance on specific parties; absolute trustlessness is rare."
+cluster: meta
+status: budding
+---
+“Trustless” emerged from cypherpunk and cryptocurrency discourse rather than from one clearly documented coinage. Bitcoin made the idea concrete in 2009: users could verify a ledger under public rules without appointing a bank or registry as final authority. The more precise term **trust minimisation** became common because the system changes and narrows trust assumptions rather than abolishing them. Nick Szabo’s 1990s framing of “smart contracts” likewise concerned enforcing agreements through software, not making every external fact self-proving.
+
+A blockchain replaces discretionary trust in one operator with verifiable rules and distributed incentives. Digital signatures show that a key authorised a transaction; full nodes independently replay state transitions; [[consensus]] selects an accepted ordering; and proof of work or stake makes conflicting history costly. A user who validates these checks need not ask a particular server whether a payment occurred. This is a technical fact about what can be verified, not proof that every participant or outcome is trustworthy.
+
+Residual assumptions remain layered. Users trust cryptographic algorithms, client implementations, device security, and some threshold of miners or validators. [[smart-contract|Smart contracts]] can deterministically enforce on-chain conditions, but bugs execute just as deterministically. Off-chain prices, weather, and identity enter through the [[oracle-problem|oracle problem]], where the chain can verify a signed report but not that the reported world fact is true. Hosted RPC endpoints and interfaces can omit data, censor requests, or present a malicious transaction for signature even when the underlying ledger is sound.
+
+Trust minimisation is therefore comparative: identify each trusted party, the harm it can cause, and whether users can verify, exit, or recover. Running a node reduces reliance on RPC providers but adds hardware and maintenance costs; immutable contracts reduce administrator discretion but weaken emergency response; multisigs spread key risk but retain human control. Calling a system “trustless” is defensible only as shorthand for removing a specific intermediary, not as a literal description of the whole stack.

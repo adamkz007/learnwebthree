@@ -1,0 +1,13 @@
+---
+title: "Blockchain trilemma"
+summary: "Hard to maximize decentralization, security, and scalability together."
+cluster: scaling
+status: evergreen
+---
+The **blockchain trilemma** is the claim that a base-layer protocol struggles to maximize decentralization, security, and scalability simultaneously. Vitalik Buterin popularized the “scalability trilemma” framing around 2017, but the underlying tradeoffs were already visible in distributed-systems research and early Bitcoin debates. It is an analytical heuristic, not a formal EIP or an impossibility theorem with one accepted definition.
+
+Decentralization asks how widely ordinary participants can verify and influence the network. Security asks what resources or failures an attacker must overcome. Scalability asks how much demand the system handles at acceptable cost and latency. Raising block capacity can improve throughput while making nodes more expensive to run, potentially shrinking the validating set and weakening censorship resistance.
+
+Architectures move costs rather than abolish them. [[layer-2|Layer 2]] systems execute elsewhere while anchoring proofs or disputes to a base chain. [[sharding]] partitions work, and stronger hardware raises raw capacity. Each introduces assumptions about data availability, cross-domain communication, proof systems, or who can produce blocks.
+
+Claims that a design has “solved” the trilemma depend on the metrics and boundaries chosen. A network may count a centralized sequencer outside its decentralization measure or quote execution throughput while omitting the cost of making data available. Compare who can verify, who can censor, what happens under network failure, and which security budget protects users. The trilemma is most useful as a prompt to locate displaced trust and resource costs, not as a scorecard.

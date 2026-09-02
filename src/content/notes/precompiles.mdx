@@ -1,0 +1,13 @@
+---
+title: "Precompiles"
+summary: "Native EVM operations at fixed addresses (ecrecover, modexp…)."
+cluster: ethereum
+status: budding
+---
+Precompiles are protocol-defined functions exposed at reserved addresses and executed by client-native code rather than ordinary EVM bytecode. Ethereum’s original specification by Gavin Wood included four, activated with Frontier on 30 July 2015: ECDSA recovery, SHA-256, RIPEMD-160, and identity/data copy. They make operations available whose bytecode implementations would be prohibitively expensive or impractical.
+
+A contract invokes a precompile with normal call-family opcodes, supplying bytes and receiving bytes. The client recognizes the address, applies a specified gas formula, validates input, and computes the result deterministically. Address `0x01`, commonly called `ecrecover`, derives an address from a message hash and [[digital-signature|ECDSA signature]] components; it does not by itself decide what was signed safely.
+
+The set expanded through upgrades. Byzantium on 16 October 2017 added modular exponentiation and elliptic-curve operations at `0x05`–`0x08`; Istanbul on 8 December 2019 added BLAKE2 compression at `0x09`; Cancun-Deneb on 13 March 2024 added KZG point evaluation at `0x0a`. Availability therefore depends on network and fork activation, not merely address convention.
+
+Precompiles improve performance but enlarge consensus-critical client code: every implementation must return identical results and charge compatible gas. Their interfaces are low-level, often have strict encodings, and may return failure rather than a convenient language error. They are also not regular [[smart-contract|contracts]]—there is no deployed bytecode to inspect—and EVM-compatible chains may define different precompiles at the same or additional addresses.

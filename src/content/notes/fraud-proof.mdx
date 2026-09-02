@@ -1,0 +1,13 @@
+---
+title: "Fraud proof and challenge period"
+summary: "Prove a posted batch was executed incorrectly to force rollback."
+cluster: scaling
+status: budding
+---
+A **fraud proof** demonstrates that a claimed state transition was computed incorrectly. Interactive verification and challenge games predate Ethereum in verifiable-computation research; TrueBit, proposed by Jason Teutsch and Christian Reitwiessner in 2017, adapted the approach to Ethereum. Rollup researchers including John Adler and the Plasma Group applied it to optimistic state commitments in 2018–2019.
+
+An [[optimistic-rollup]] posts a state root without proving every step immediately. A challenger recomputes the batch and disputes a mismatching result. In an interactive proof, proposer and challenger repeatedly bisect the execution trace until one disputed step remains; the L1 contract executes or verifies that small step. Some designs instead submit a non-interactive proof containing enough witness data at once.
+
+The challenge period gives observers time to receive data and act despite outages or censorship. That delay—often about seven days—also postpones canonical withdrawals, because funds based on a disputed root cannot safely settle first. Bonds and penalties discourage false assertions and frivolous challenges but do not create correctness by themselves.
+
+The security assumption is at least one honest challenger with access to [[data-availability|available data]], working software, sufficient funds, and an uncensored L1 transaction before the deadline. If every watcher fails or the proof system covers only part of execution, an invalid claim may finalize. Conversely, buggy dispute contracts can reject valid state or threaten liveness. A deployment should be judged by whether proofs are permissionless and complete, not merely by a roadmap that names fraud proofs.

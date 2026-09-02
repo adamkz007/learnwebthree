@@ -1,0 +1,13 @@
+---
+title: "Mempool"
+summary: "The waiting room of valid but not-yet-mined transactions."
+cluster: chain
+status: evergreen
+---
+A **mempool**, short for memory pool, is a node's local collection of valid transactions not yet confirmed in its chosen chain. Bitcoin nodes developed this machinery after the network's 2009 launch; Ethereum nodes have maintained analogous pending-transaction pools since 2015. A mempool is implementation state, not one globally agreed protocol object.
+
+When a node receives a [[transaction]] through [[gossip-protocol|gossip]], it checks signatures, formatting, available funds or inputs, nonce dependencies, and fee policy before storing and relaying it. Block producers select entries—usually favouring expected fee revenue—then order them in a candidate [[block]].
+
+Nodes can hold different pools because they receive messages at different times and enforce different minimum fees or capacity limits. Ethereum transactions from one account may queue behind a missing lower [[nonce-disambiguation|nonce]]. A sender can often replace a pending transaction by broadcasting another with the same nonce and a sufficiently higher fee.
+
+Inclusion is not guaranteed. Transactions may expire from local policy, be evicted, conflict with confirmed state, or return after a [[fork-and-reorg]]. Public visibility also enables [[front-running|front-running and sandwich attacks]]. Private submission channels hide some order flow but add trust and centralisation tradeoffs.

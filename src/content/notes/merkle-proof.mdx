@@ -1,0 +1,13 @@
+---
+title: "Merkle proof"
+summary: "A short list of sibling hashes proving one leaf is in the tree."
+cluster: crypto
+status: evergreen
+---
+A **Merkle proof** demonstrates that a leaf belongs to a dataset committed by a [[merkle-tree]] root. Ralph Merkle's late-1970s authenticated-tree work supplied the underlying method. Bitcoin deployed inclusion proofs in 2009 and Satoshi Nakamoto described simplified payment verification (SPV); Ethereum later used related proofs for its authenticated tries from 2015.
+
+For a balanced binary tree, the proof contains the target leaf and one sibling hash for each level. The verifier hashes the leaf with each sibling in the recorded left/right order until reaching a candidate root, then compares it with a trusted root. Proof size and verification work are O(log n), while constructing the root from scratch is O(n).
+
+Bitcoin SPV clients obtain a block header and a branch proving that a transaction hash contributes to its Merkle root. The proof establishes inclusion in that block, while accumulated [[proof-of-work]] supports the claim that the header is canonical. Ethereum state proofs traverse its [[merkle-patricia-trie]], so their shape is more complex than a simple binary branch.
+
+An inclusion proof does not prove transaction validity, finality, or data availability by itself. The verifier must trust or independently verify the root and the relevant [[consensus]] history. Non-inclusion proofs also require a tree design that can demonstrate an absent key; an ordinary unordered Merkle tree cannot do that directly.

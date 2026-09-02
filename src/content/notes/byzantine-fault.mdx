@@ -1,0 +1,13 @@
+---
+title: "Byzantine fault"
+summary: "A node may fail arbitrarily — lie, crash, or go silent."
+cluster: distributed
+status: evergreen
+---
+A **Byzantine fault** is arbitrary failure: a participant may crash, lie, equivocate to different peers, collude, or behave unpredictably. Leslie Lamport, Robert Shostak, and Marshall Pease named and formalised the Byzantine Generals Problem in 1982, building on earlier reliable-computing research. The term predates blockchains by decades.
+
+Crash-fault models assume a failed process merely stops. Byzantine models are harder because one faulty node can send mutually inconsistent messages while appearing healthy. Protocols therefore exchange authenticated messages and require thresholds of matching votes rather than trusting one report.
+
+Bitcoin's 2009 [[proof-of-work]] handled Byzantine participants in an open network through resource-weighted chain selection rather than classical voting. Ethereum's post-Merge [[proof-of-stake]] combines fork choice and finality votes, tolerating bounded malicious stake under synchrony assumptions. Both seek [[byzantine-fault-tolerance]] but provide different guarantees.
+
+“Byzantine” does not mean every imaginable failure can be survived. Safety and liveness depend on limits to adversarial power, network delay assumptions, correct client software, and cryptography. A shared bug across many nodes can violate those assumptions even when no operator is malicious.

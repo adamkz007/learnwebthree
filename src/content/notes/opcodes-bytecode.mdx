@@ -1,0 +1,13 @@
+---
+title: "Opcodes and bytecode"
+summary: "Compiled contract instructions the EVM executes."
+cluster: ethereum
+status: budding
+---
+EVM bytecode is the compact instruction stream executed by the [[evm|Ethereum Virtual Machine]]; opcodes are the one-byte operation codes interpreted from that stream. Gavin Wood specified the original instruction set in the 2014 Yellow Paper, and it activated with Ethereum Frontier on 30 July 2015. Network upgrades have added, repriced, and occasionally deprecated operations, so bytecode meaning depends on the target EVM revision.
+
+Languages such as [[solidity|Solidity]] compile source into creation bytecode and runtime bytecode. A deployment transaction executes the creation code, which usually constructs and returns the runtime code stored at the contract address. Later calls execute that stored sequence. Opcodes include stack arithmetic such as `ADD`, persistent state access such as `SLOAD` and `SSTORE`, control flow such as `JUMP`, and external interaction such as `CALL`.
+
+The program counter advances byte by byte except when an instruction consumes immediate data or changes control flow. Values are generally 256-bit words on a maximum 1,024-item stack. Each operation consumes [[gas]], and halting can return data, revert the current frame, stop normally, or fail exceptionally. Metadata appended by compilers is bytecode but may not execute.
+
+Bytecode is deterministic yet difficult for humans to audit. Source verification associates deployed bytes with source and compiler settings, but it is not proof that the source is safe. Disassemblers can confuse embedded data with instructions, optimizer output obscures source structure, and proxy contracts may execute another address’s code via `DELEGATECALL`. Debuggers therefore combine opcode traces, stack and memory snapshots, and verified build metadata.

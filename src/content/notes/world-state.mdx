@@ -1,0 +1,13 @@
+---
+title: "World state"
+summary: "The complete set of all accounts after applying all transactions up to a block."
+cluster: chain
+status: evergreen
+---
+The **world state** is Ethereum's complete protocol state at a particular block: all accounts, balances, nonces, contract code references, and contract storage commitments. Ethereum introduced this account-state abstraction with its 2015 launch. Bitcoin instead derives a current [[utxo-model|UTXO set]] rather than naming one global account world state.
+
+Starting from the parent state, nodes execute each [[transaction]] in block order. Every deterministic transition reads and writes accounts under the [[account-model]], producing a new state. The resulting root is recorded in the [[block-header]], so independently executing nodes can compare a compact commitment to the entire result.
+
+Ethereum historically commits accounts through a [[merkle-patricia-trie]]. Each contract account points to its own storage root, while code is addressed by hash. A proof can show that a particular account or storage slot agrees with a trusted state root without sending the whole database.
+
+The root authenticates state but does not store or serve it. Nodes still need underlying trie data, and archive queries require historical state that normal nodes may prune. “World” also means Ethereum's internal ledger only: off-chain prices, legal ownership, and real-world events enter through applications or [[oracle-problem|oracles]] and may be wrong even when state execution is valid.

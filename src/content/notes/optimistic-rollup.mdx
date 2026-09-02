@@ -1,0 +1,13 @@
+---
+title: "Optimistic rollup"
+summary: "Assume batches valid unless someone submits a fraud proof within a window."
+cluster: scaling
+status: budding
+---
+An **optimistic rollup** treats an L2 state assertion as valid unless someone successfully challenges it on L1. The approach developed from Plasma and interactive verification research. John Adler described rollup-like “trustless sidechains” in 2018, and the Plasma Group published the Optimistic Rollup construction in 2019; it was a research lineage, not one formal Ethereum EIP.
+
+The sequencer orders L2 transactions, executes them, and posts compressed data plus a state commitment to Ethereum. During a challenge window, observers can compare that claim with their own execution. If a discrepancy exists, a [[fraud-proof|fraud proof]] narrows the dispute—often to one execution step—that an L1 contract can judge. A successful challenge rejects the bad assertion and penalizes a bonded proposer.
+
+Fuel’s first version reached Ethereum mainnet in late 2020 as an early production deployment. Optimism opened a limited mainnet in January 2021 and Arbitrum One launched publicly in August 2021, bringing general-purpose EVM-compatible adoption. Their proof and upgrade systems have evolved, so launch dates do not imply every planned security feature was active from day one.
+
+The core assumption is that at least one honest party can obtain the [[data-availability|batch data]], recompute state, and submit a challenge before the window closes. L1 censorship, broken watchers, or centrally controlled upgrades can undermine that guarantee. Canonical withdrawals wait until assertions finalize—commonly about seven days—although liquidity providers offer faster exits by assuming settlement risk. A centralized sequencer can also censor or reorder transactions even when it cannot forge a finalized state.

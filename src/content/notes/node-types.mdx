@@ -1,0 +1,13 @@
+---
+title: "Node types"
+summary: "Full, light, and archive nodes differ in how much state they store."
+cluster: distributed
+status: budding
+---
+Blockchain **node types** describe different validation, storage, and serving roles. Bitcoin's 2009 software initially combined wallet, miner, and fully validating node. As networks grew, specialised light and archival modes emerged. Ethereum launched in 2015 with distinct clients and later separated execution and consensus clients after the 2022 Merge.
+
+A **full node** obtains blocks, checks consensus and transaction rules, and maintains enough current state to validate the next block. A pruned full node may discard old block data after validation without weakening its present rule enforcement. Running one avoids delegating validation to a remote provider.
+
+A **light client** downloads compact consensus data and verifies requested facts with [[merkle-proof|Merkle proofs]] or newer protocol-specific proofs. It uses less bandwidth and storage but depends on full peers for data and may have weaker availability or privacy. An **archive node** retains historical states or indexes beyond what ordinary validation requires, serving explorers and analytics through [[json-rpc|JSON-RPC]].
+
+“Full,” “light,” and “archive” are not perfectly uniform across networks or clients. Ethereum archive nodes still need both execution and consensus components, and archival storage does not confer extra [[consensus]] authority. Operating independence also depends on diverse peers, reliable hardware, and avoiding a single hosted endpoint.

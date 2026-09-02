@@ -1,0 +1,13 @@
+---
+title: "Mining"
+summary: "The process of searching for a valid PoW hash to propose a block."
+cluster: consensus
+status: evergreen
+---
+Mining is the operational process that implements [[proof-of-work]]. Satoshi Nakamoto’s 2008 Bitcoin design made miners both block producers and issuance participants; Bitcoin mining began with the genesis block on 3 January 2009. Ethereum adapted the model through its memory-hard Ethash algorithm at mainnet launch on 30 July 2015. Ethereum mining ended at the Merge on 15 September 2022, when block production moved to [[proof-of-stake|proof of stake]].
+
+A miner selects valid [[transaction|transactions]] from its [[mempool]], usually preferring higher fees, and constructs a candidate block. It calculates transaction roots and other [[block-header|header]] fields, then varies the nonce and extra data while hashing. If the hash falls below the difficulty target, the miner broadcasts the block. Other nodes independently validate every transaction and the proof; winning the race never permits an invalid state transition.
+
+Revenue combines newly issued coins, called the block subsidy, with transaction fees. Miners therefore compete on hardware efficiency, electricity price, network connectivity, and fee selection. Because an individual machine may wait unpredictably for a win, miners often join pools that distribute work and smooth payouts in exchange for a fee.
+
+Mining provides Sybil resistance, not perfect decentralisation. Economies of scale favour specialized ASICs, industrial power contracts, and large pools. A pool can coordinate substantial [[hashrate]] even though participating miners own the equipment, while regulatory pressure or supply-chain concentration can narrow who can mine. Rewards must remain high enough to support security as subsidies decline.

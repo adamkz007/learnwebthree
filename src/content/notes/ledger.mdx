@@ -1,0 +1,13 @@
+---
+title: "Ledger"
+summary: "The authoritative record of who owns what and what happened when."
+cluster: chain
+status: budding
+---
+A **ledger** is an authoritative record of transactions, obligations, or ownership. Ledgers predate computing by millennia; double-entry bookkeeping emerged in medieval commerce, and centralised electronic ledgers later moved records into databases. A blockchain is one distributed implementation, not a synonym for every ledger.
+
+Bitcoin deployed a public, replicated ledger in 2009 without a central bookkeeper. Its [[blockchain]] orders transactions, while nodes derive the current [[utxo-model|UTXO set]]. Ethereum's 2015 ledger orders programmable state transitions and derives an account-based [[world-state]].
+
+The historical log and current state answer different questions. [[block|Blocks]] preserve ordered inputs and commitments; state is the result of replaying valid inputs under protocol rules. [[consensus]] determines which history replicas treat as canonical, and cryptographic commitments let them detect disagreement.
+
+Distributed ledgers trade central administrative control for replicated validation, but they do not eliminate governance or trust. Users still rely on protocol rules, client implementations, key custody, and external data sources. Replication also costs bandwidth and storage, and privacy is harder when many participants can inspect the same record.

@@ -1,0 +1,25 @@
+---
+title: "Merkle tree"
+summary: "A binary tree of hashes that lets you prove one leaf belongs to a set without sending the whole set."
+cluster: crypto
+status: evergreen
+widget: MerkleTreeExplorer
+---
+```mermaid
+flowchart BT
+  root["Root hash"]
+  h12["H(H1+H2)"] --> root
+  h34["H(H3+H4)"] --> root
+  h1["H(tx1)"] --> h12
+  h2["H(tx2)"] --> h12
+  h3["H(tx3)"] --> h34
+  h4["H(tx4)"] --> h34
+```
+
+A **Merkle tree** is an authenticated tree proposed by Ralph Merkle in his 1979 doctoral work, long before blockchains. Bitcoin deployed the structure in 2009 to commit each [[block-header]] to its transactions. Ethereum's 2015 design used related authenticated tries for transactions, receipts, and state ([[merkle-patricia-trie]]).
+
+Leaves contain hashes of records. Each parent hashes the ordered concatenation of its children, repeating upward until one **root** remains. Any changed leaf alters every hash on its route to the root. Implementations must define ordering, leaf encoding, odd-node handling, and domain separation precisely; otherwise the same logical data can produce incompatible or ambiguous trees.
+
+A [[merkle-proof]] supplies the target leaf plus one sibling hash per tree level. A verifier recomputes the route to a trusted root in O(log n) hashing and bandwidth rather than downloading all n records. Bitcoin's SPV clients use this to verify transaction inclusion against headers without storing full blocks.
+
+The root proves only that data belongs to the committed set under the chosen construction. It does not prove the transaction is valid, the block is canonical, or the underlying data remains available. Those claims require [[consensus]], validation rules, and peers that can supply the data.

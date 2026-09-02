@@ -1,0 +1,13 @@
+---
+title: "Arweave"
+summary: "Pay once, store permanently — alternative to IPFS pinning."
+cluster: infra
+status: budding
+---
+**Arweave** is a storage network founded by Sam Williams and William Jones. Its mainnet launched in June 2018 with its own AR token and blockchain-like **blockweave**, rather than as an Ethereum application. The project aims for long-lived public data: a user pays once when uploading, and the protocol uses that payment to fund storage over time.
+
+Data is split into chunks and committed to transactions. Miners must demonstrate access to previously stored data when producing new blocks, a design Arweave calls proof of access; later versions combine this with storage-oriented proofs. Gateways expose stored files over HTTP, while the **Permaweb** uses manifests and application code stored in the network to build web-like resources.
+
+The economic model places part of each fee into an endowment intended to pay future storage providers as hardware costs decline. “Permanent” is therefore an economic and protocol objective, not a physical guarantee. Availability still depends on enough independent miners retaining the data, working gateways, viable token economics, and continued client compatibility.
+
+Compared with [[ipfs|IPFS]], Arweave includes a native payment and persistence incentive; IPFS identifies and transfers content but leaves pinning arrangements separate. Arweave is useful for public archives and [[nft|NFT]] metadata that should not change. It is a poor fit for secrets, deletion requirements, or data that may be illegal to retain: encryption can hide content temporarily, but key leakage is irreversible and network-wide deletion is not assured.

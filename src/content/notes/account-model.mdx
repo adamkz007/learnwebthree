@@ -1,0 +1,13 @@
+---
+title: "Account model"
+summary: "Global state maps addresses to balances, nonces, and contract code."
+cluster: chain
+status: evergreen
+---
+An **account model** represents ledger state as records keyed by address. Account-based accounting long predates blockchains in banking and computer systems. Ethereum deployed the model on its 2015 mainnet to support general-purpose [[smart-contract|smart contracts]], contrasting with Bitcoin's [[utxo-model]].
+
+Ethereum has externally owned accounts and contract accounts. An [[eoa|EOA]] stores a balance and nonce; a contract account additionally has code and a storage root. A transaction checks the sender's signature and next nonce, then the EVM executes a transition that may update many accounts atomically in the [[world-state]].
+
+Direct balance lookup and shared mutable contract storage make token balances, exchanges, and composable calls straightforward. Sequential nonces also provide replay protection and ordering for one sender. Nodes compute the same result through [[state-machine-replication]] and commit the resulting state root in the block.
+
+Shared state creates contention: unrelated transactions can conflict over the same contract data, limiting parallel execution. Users must manage nonce gaps, while contract interactions can trigger complex hidden state changes and [[reentrancy]]. The account model is an execution design, not proof of identity; an address still represents control under protocol rules.

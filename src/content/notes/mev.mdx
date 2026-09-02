@@ -1,0 +1,13 @@
+---
+title: "MEV"
+summary: "Maximal extractable value — profit from reordering, inserting, or censoring txs."
+cluster: apps
+status: budding
+---
+**MEV** is value available from controlling transaction inclusion, exclusion, or order within a block. Phil Daian and collaborators described the problem for Ethereum as “miner extractable value” in the 2019 *Flash Boys 2.0* paper. After Ethereum moved from proof of work to proof of stake in September 2022, “maximal extractable value” became the broader term because validators and specialized builders—not only miners—can capture it.
+
+Some MEV comes from economically useful competition. Arbitrage aligns prices across [[automated-market-maker|markets]], and [[liquidation|liquidators]] keep lending protocols solvent. Harmful forms include [[front-running|sandwich attacks]], censorship, and transaction insertion that worsens a user's execution. The boundary is contextual: an arbitrage can improve prices while still extracting value from stale users or protocols.
+
+Searchers simulate pending transactions and create ordered bundles. Builders combine those bundles with other order flow, and proposers select blocks. Auctions such as MEV-Boost expose part of this revenue to validators through [[proposer-builder-separation|proposer-builder separation]], reducing secret bilateral extraction but creating powerful builder and relay roles.
+
+MEV can destabilize consensus when a past block's reward makes reorganizing the chain profitable, and it can centralize validators or builders that have superior order flow. Private transactions reduce public leakage but move trust to relays. Batch auctions, encrypted mempools, inclusion constraints, and protocol-specific pricing rules can limit particular strategies; none removes ordering value from all applications. Evaluate who sees orders, who chooses inclusion, and whether users can constrain execution rather than treating MEV as a single bug with one fix.

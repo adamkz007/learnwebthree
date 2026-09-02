@@ -1,0 +1,22 @@
+---
+title: "Proof of work"
+summary: "Prove you burned compute by finding a hash below a target difficulty."
+cluster: consensus
+status: evergreen
+---
+```mermaid
+flowchart LR
+  header["Block header"] --> hash["Hash"]
+  hash --> check{"Hash < target?"}
+  check -->|no| nonce["Increment nonce"]
+  nonce --> header
+  check -->|yes| block["Valid block"]
+```
+
+Proof of work (PoW) turns computation into a scarce voting resource. Cynthia Dwork and Moni Naor proposed computational anti-spam puzzles in 1992; Adam Back introduced Hashcash in 1997, and Markus Jakobsson and Ari Juels coined “proofs of work” in 1999. Satoshi Nakamoto combined a Hashcash-like puzzle with chain selection in the 2008 Bitcoin paper. Bitcoin mainnet began on 3 January 2009. Ethereum launched with Ethash PoW on 30 July 2015 and retired it at the Merge on 15 September 2022.
+
+A miner assembles transactions and repeatedly changes nonce-like fields in the [[block-header|block header]]. Each attempt hashes the header; the block is valid only when that numeric hash is below the network target. Success is unpredictable, but any node verifies it with one hash. The protocol follows the valid chain with the greatest accumulated work, so rewriting history requires redoing its work and catching the honest chain.
+
+PoW does not make blocks immediately final. Competing blocks can create temporary forks, and confidence rises as more work is built on top. Security depends on dispersed [[hashrate]], reliable difficulty adjustment, and attackers being unable to acquire sustained majority computation.
+
+Its principal tradeoffs are large energy use, specialized hardware, mining-pool concentration, and probabilistic [[finality]]. The energy is not “spent to process” individual transactions; it prices the right to extend the ledger and makes a [[fifty-one-percent-attack|majority attack]] costly. Cheap or captured electricity and rentable hardware can weaken that economic barrier.

@@ -1,0 +1,13 @@
+---
+title: "Contract deployment"
+summary: "A transaction with no to-address creates a contract from init bytecode."
+cluster: contracts
+status: budding
+---
+A contract deployment is an Ethereum [[transaction]] with no recipient and creation bytecode in its data field. This mechanism was part of Ethereum’s original design and went live with Frontier on 30 July 2015. It is a network operation rather than a separate ERC: clients implement the `CREATE` rules defined by the [[evm|EVM]].
+
+Creation bytecode runs once in a fresh execution context. It handles constructor arguments and initialization, then returns a second byte sequence that becomes the contract’s permanent runtime code. If initialization reverts or runs out of [[gas]], no contract is created. Deployment costs include executing the constructor and storing each byte of runtime code.
+
+With `CREATE`, the address is derived from the deployer address and its nonce, so it can be predicted before mining. Vitalik Buterin authored EIP-1014 in April 2018 to add `CREATE2`, whose address depends on the deployer, a salt, and the initialization-code hash. Ethereum activated it in the Constantinople upgrade on 28 February 2019, enabling counterfactual addresses and deterministic deployments.
+
+An address alone does not prove what code will remain there. Constructors may grant powerful roles, factories obscure the immediate deployer, and a [[proxy-upgradeability|proxy]] can keep one address while changing its implementation. Verification should include constructor inputs, linked libraries, compiler settings, initialization state, and any upgrade authority—not merely matching a contract name.

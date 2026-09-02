@@ -1,0 +1,13 @@
+---
+title: "Collision resistance"
+summary: "It is computationally infeasible to find two different inputs that produce the same hash."
+cluster: crypto
+status: budding
+---
+**Collision resistance** means it is computationally infeasible to find distinct inputs `x ≠ y` with `H(x) = H(y)`. The property was formalised during modern cryptographic hash research in the late twentieth century rather than invented for blockchains. Bitcoin relied on [[sha-256]] collision resistance from its 2009 launch; Ethereum relied on [[keccak-256]] from 2015.
+
+Because a fixed-size digest represents infinitely many possible inputs, collisions must exist mathematically. Security means finding one costs too much. The birthday bound gives a generic collision search against an ideal n-bit [[hash-function]] a cost near `2^(n/2)`, so a 256-bit digest aims for roughly 128-bit collision security.
+
+If practical collisions existed, an attacker could prepare two documents or transaction structures with one digest and substitute the malicious version after approval. That would undermine [[commitment-scheme|commitments]], [[merkle-tree|Merkle trees]], signatures over hashes, and block identifiers. A random accidental collision remains far less likely than deliberate cryptanalysis and is not the usual threat.
+
+Collision resistance differs from [[preimage-resistance]]: finding any matching pair can be much easier than reversing one specified digest. It also depends on canonical [[encodings]] and domain separation. A protocol can create semantic collisions through ambiguous serialization even when the underlying hash remains secure.

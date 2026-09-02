@@ -1,0 +1,13 @@
+---
+title: "EIP/ERC process"
+summary: "How Ethereum improvement and token standards get proposed and adopted."
+cluster: ethereum
+status: budding
+---
+An Ethereum Improvement Proposal (EIP) is a versioned design document, not an on-chain vote or automatic upgrade. Martin Becze and Hudson Jameson authored EIP-1 in October 2015, shortly after Ethereum mainnet launched on 30 July 2015, to formalize a process already developing among implementers. EIP editors maintain document quality and status but do not decide what the network must adopt.
+
+An author writes motivation, specification, rationale, and compatibility or security considerations. Discussion and review may move a draft through statuses toward finality as a document. Core protocol proposals additionally require client implementations, testing, coordination, and inclusion in a scheduled network upgrade. Only activation at a specific mainnet block or epoch changes Ethereum; publication, acceptance, testnet deployment, and mainnet activation are distinct events.
+
+Ethereum Request for Comments (ERC) proposals cover application-level conventions such as token and wallet interfaces. [[erc-20|ERC-20]], proposed by Fabian Vogelsteller in 2015 and finalized in 2017, became useful because contracts and applications voluntarily implemented it. ERCs generally need no coordinated hard fork. The ERC label is now a standards-track category within the broader EIP repository, though people still colloquially contrast “ERCs” with protocol EIPs.
+
+Status is not adoption. A final interface may see little use, while widely deployed contracts may implement a draft. Conversely, a core EIP can be technically final only after network governance has selected and activated it. Decisions emerge through rough community and implementer consensus, including researchers, client teams, application developers, node operators, and users; there is no single author, foundation, or token vote with unilateral authority.

@@ -1,0 +1,13 @@
+---
+title: "Keccak-256"
+summary: "Ethereum's primary hash function; outputs 256-bit digests."
+cluster: crypto
+status: evergreen
+---
+**Keccak-256** is a 256-bit [[hash-function]] designed by Guido Bertoni, Joan Daemen, Michaël Peeters, and Gilles Van Assche. Their Keccak submission won NIST's SHA-3 competition in 2012. Ethereum selected the pre-standard Keccak-256 construction before its 2015 mainnet launch; Bitcoin instead uses [[sha-256]].
+
+Keccak uses a **sponge construction**. It repeatedly absorbs input blocks into a 1600-bit state, applies the Keccak-f permutation, then squeezes output from that state. For Keccak-256, 1088 bits form the rate and 512 bits provide capacity, yielding a 256-bit digest with approximately 128-bit collision security.
+
+Ethereum uses it for transaction hashes, [[block-header]] fields, [[merkle-patricia-trie|state trie]] node hashes, function selectors, event topics, and [[key-to-address|address derivation]]. The EVM exposes the operation through its `KECCAK256` opcode. Contract creation also hashes encoded sender-and-nonce data or CREATE2 inputs.
+
+Keccak-256 is not byte-for-byte identical to NIST SHA3-256: standardisation changed domain-separation padding. Libraries often label one as `keccak256` and the other as `sha3_256`; substituting them produces incompatible addresses and hashes. As with any hash, it offers integrity commitments, not confidentiality.

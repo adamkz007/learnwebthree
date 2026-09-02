@@ -1,0 +1,13 @@
+---
+title: "Front-running and sandwich attacks"
+summary: "See a pending tx and trade ahead of it for profit."
+cluster: apps
+status: budding
+---
+**Front-running** means acting on knowledge of a pending order before that order executes. The practice predates blockchains in traditional markets. On Ethereum, it became technically visible after mainnet launched in 2015 because transactions commonly enter a public [[mempool]] before a block producer orders them; research and production bots documented large-scale decentralized-exchange front-running by 2019–2020.
+
+A **sandwich attack** places one trade before and another after a victim's swap. The first trade moves an [[automated-market-maker|AMM]] price against the victim, whose transaction still executes within its slippage limit. The attacker then trades back at the worsened price, capturing part of the victim's loss after fees and [[gas]]. Larger swaps, shallow [[liquidity-pool|pools]], and loose slippage make the attack easier.
+
+Attackers may compete by bidding priority fees, sending bundles to builders, or using privileged order flow. [[eip-1559|EIP-1559]] made fee estimation more predictable but did not prevent transaction reordering. Failed attacks and competitive bidding can also increase congestion without producing useful market activity.
+
+Users can set tight slippage and deadlines, split or route large trades, use limit or batch-auction designs, and submit through private transaction channels. Each has tradeoffs: tight limits cause failures during volatility, while private relays hide intent from the public but gain visibility and potential censorship power. Protocols can use commit-reveal or encrypted ordering, but latency and complexity remain. A private mempool changes who can see an order; it does not guarantee fair execution or remove [[mev|MEV]].

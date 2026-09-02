@@ -1,0 +1,13 @@
+---
+title: "Finality"
+summary: "When a block or transaction cannot realistically be reversed."
+cluster: distributed
+status: budding
+---
+**Finality** describes the confidence that an accepted block will not be reversed. The concept comes from distributed consensus and database commit semantics, not from one blockchain inventor. Bitcoin introduced probabilistic blockchain settlement in 2009; BFT-style networks later provided explicit finality votes, and Ethereum deployed checkpoint finality with the 2022 Merge.
+
+Under Bitcoin's [[proof-of-work]], nodes may briefly see competing valid tips. As more work accumulates above a block, replacing it requires catching and overtaking the canonical chain, so reversal probability generally falls with confirmations. There is no protocol moment at which reorganisation becomes logically impossible.
+
+Ethereum proof of stake distinguishes justified and finalised checkpoints. Votes from at least two-thirds of active stake link checkpoints across epochs; under normal conditions, finalising a conflicting checkpoint would require slashable equivocation by substantial stake. This is often called economic finality rather than absolute immutability.
+
+Applications choose confirmation depth based on value, latency, and threat model. Finality can stall during network partitions or if enough validators go offline, while catastrophic consensus failures may require social recovery. It also applies only to the chain's ordering: a finalised transaction can still contain a contract bug or false oracle input. See [[fork-and-reorg]].

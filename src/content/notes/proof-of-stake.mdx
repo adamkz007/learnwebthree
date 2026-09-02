@@ -1,0 +1,13 @@
+---
+title: "Proof of stake"
+summary: "Validators stake collateral to earn the right to propose and attest blocks."
+cluster: consensus
+status: evergreen
+---
+Proof of stake (PoS) makes locked native currency, rather than computation, the scarce consensus resource. The idea circulated on Bitcointalk in 2011; Sunny King and Scott Nadal described a concrete hybrid design in the 2012 Peercoin paper, and Peercoin launched in August 2012. Ethereum researchers developed a different PoS protocol over several years. Its Beacon Chain launched on 1 December 2020, but Ethereum execution remained proof-of-work until the Merge on 15 September 2022.
+
+In Ethereum, users deposit 32 ETH to activate a [[validator]]. Each 12-second slot selects a proposer, while committees of other validators publish [[attestation|attestations]] about the chain head and checkpoints. Vote weight follows effective stake. [[casper-ffg-lmd-ghost|LMD-GHOST]] chooses the live head; Casper FFG gives economic finality when two-thirds of stake supports linked checkpoints.
+
+Rewards pay validators for timely, correct participation. Offline validators lose small amounts, while provably contradictory votes or proposals trigger [[staking-slashing|slashing]] and forced exit. Because conflicting signatures identify the responsible keys, Ethereum can punish certain attacks directly rather than requiring attackers to continually buy electricity.
+
+PoS sharply reduces energy use and avoids specialized mining hardware, but it creates other dependencies. Wealth can compound, staking services can concentrate voting power, and recovering from long-range histories requires a recent trusted checkpoint—“weak subjectivity.” Slashing does not punish all undesirable behaviour, especially censorship that is difficult to prove. PoS is a broad category: Peercoin, Ethereum, and other networks use materially different selection and finality rules.

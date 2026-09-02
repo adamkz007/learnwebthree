@@ -1,0 +1,13 @@
+---
+title: "Nonce (disambiguation)"
+summary: "Account nonce (tx counter) vs mining nonce (PoW puzzle) — different concepts, same word."
+cluster: chain
+status: budding
+---
+**Nonce** means “number used once,” but blockchain protocols use the word for unrelated mechanisms. Cryptographic protocols used nonces before blockchains to prevent replay and provide freshness. Bitcoin's 2009 header included a mining nonce; Ethereum's 2015 account model introduced transaction and account nonces while initially retaining a proof-of-work header nonce.
+
+An Ethereum [[eoa|EOA]] has a sequential account nonce. Each valid [[transaction]] from that address uses the next value, so nodes can order its transactions and reject replay on the same chain. Contract accounts also have nonces used in address derivation for created contracts, though they do not originate ordinary signed transactions.
+
+A **mining nonce** is a 32-bit field in Bitcoin's [[block-header]]. Miners vary it while searching for a [[proof-of-work]] hash below the target, then alter other header or block data after exhausting its range. It is trial input, not a sender counter and not intrinsically unique across blocks.
+
+Nonces alone do not stop every replay. Ethereum signatures also bind modern transactions to a chain identifier, and application-level signed messages need their own domain and nonce rules. Confusing nonce types can cause stuck transaction queues, duplicate authorisations, or incorrect mining explanations, so the surrounding object must always be named.

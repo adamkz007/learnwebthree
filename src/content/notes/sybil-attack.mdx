@@ -1,0 +1,13 @@
+---
+title: "Sybil attack"
+summary: "One adversary controls many fake identities to sway the network."
+cluster: distributed
+status: budding
+---
+A **Sybil attack** occurs when one adversary creates many identities and uses them as if they were independent participants. Brian Zill coined the name at Microsoft, and John Douceur's 2002 paper formalised the problem for [[peer-to-peer-network|peer-to-peer systems]]. The name references the disputed psychiatric case described under the pseudonym “Sybil,” not a protocol inventor.
+
+In a permissionless network, creating another key or node is cheap. If voting were one-node-one-vote, an attacker could manufacture a majority, distort peer discovery, or surround a victim in an eclipse attack. Cryptographic identities prove message continuity, but not that different keys belong to different people.
+
+Bitcoin's 2009 answer was [[proof-of-work]]: block influence follows expended computation rather than node count. Proof-of-stake networks weight [[validator|validators]] by locked capital; Ethereum deployed this model in the 2022 Merge. Neither prevents fake identities from existing, but splitting one resource across identities does not multiply consensus weight.
+
+Resource weighting creates other tradeoffs, including mining or stake concentration and barriers to participation. P2P layers still need peer diversity, rate limits, and reputation heuristics because consensus resistance does not stop Sybil nodes from delaying traffic or consuming resources. No purely decentralised identity test proves one human per key without additional trust assumptions.

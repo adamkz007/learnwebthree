@@ -1,0 +1,13 @@
+---
+title: "The Graph"
+summary: "Indexed subgraphs query on-chain events like a database."
+cluster: infra
+status: budding
+---
+**The Graph** is an indexing protocol created by Yaniv Tal, Jannis Pohlmann, and Brandon Ramirez. Its hosted service appeared in 2019, and the decentralized network launched on Ethereum mainnet in December 2020. It was designed to make blockchain data queryable without every application maintaining a custom indexer.
+
+A developer defines a **subgraph**: contract addresses, event signatures, data entities, and mapping code. Indexers read blocks and [[receipts-event-logs|event logs]], run those mappings deterministically, and store the resulting entities. Applications query the indexed view through GraphQL instead of repeatedly scanning history through [[json-rpc|JSON-RPC]]. This is especially useful for relationships and aggregates that contracts do not store in a convenient form.
+
+On the decentralized network, indexers stake GRT and serve queries; delegators allocate stake, while curators signal which subgraphs may be useful. Query fees and protocol incentives coordinate this market. The Graph has expanded beyond Ethereum to multiple supported networks, but a particular subgraph only reflects the chains and contracts in its manifest.
+
+Indexing is not consensus. A stale, incomplete, or incorrectly written subgraph can return misleading data even when the underlying chain is correct. Apps should define their required confirmation depth, account for [[fork-and-reorg|reorgs]], verify sensitive state directly against a node, and avoid silently depending on one gateway or indexer. Decentralized indexing reduces one infrastructure dependency; it does not remove trust in schema and mapping code.

@@ -1,0 +1,13 @@
+---
+title: "Liquid staking"
+summary: "Stake ETH but receive a tradable receipt token (e.g. stETH)."
+cluster: consensus
+status: budding
+---
+Liquid staking separates participation in proof-of-stake from the liquidity of the staked asset. The general idea developed across PoS ecosystems rather than from one canonical proposal. On Ethereum, Lido was launched by a group of contributors in December 2020, shortly after the Beacon Chain began, and issued stETH against pooled ETH. Ethereum withdrawals were not enabled until the Shanghai/Capella upgrade on 12 April 2023.
+
+Users deposit ETH into a protocol, which allocates it to [[validator|validator]] operators. The protocol issues a liquid staking token representing a claim on pooled stake and rewards. Depending on its design, the token balance rebases or its exchange rate rises. It can be transferred, traded, or supplied to [[defi|DeFi]] while the underlying ETH remains bonded.
+
+Pooling lowers the 32 ETH and operational barriers to solo validation and lets users retain market liquidity. Rewards are reduced by protocol and operator fees, and redemption may depend on withdrawal queues and available liquidity. A liquid staking token can trade below its underlying claim during stress; an exchange price is not the same as the protocol redemption value.
+
+The convenience adds layered risk: validator slashing, smart-contract bugs, compromised governance, operator concentration, and DeFi liquidation. Large providers can accumulate enough delegated stake to influence censorship resistance and client diversity even if token holders are numerous. “Liquid” also does not mean risk-free or instantly redeemable. Native staking has protocol risk; liquid staking adds an issuer, contracts, operators, and secondary-market conditions on top.

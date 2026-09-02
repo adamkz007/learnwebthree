@@ -1,0 +1,13 @@
+---
+title: "Genesis block"
+summary: "Block 0: hard-coded start of the chain with initial allocations."
+cluster: chain
+status: budding
+---
+A **genesis block** is the first block recognised by a blockchain's protocol configuration. Bitcoin's genesis block was mined by Satoshi Nakamoto on 3 January 2009. Ethereum's mainnet genesis occurred on 30 July 2015 after its initial ether allocation was defined from the public sale.
+
+Unlike later [[block|blocks]], genesis has no real parent history; clients use a fixed parent value and agreed fields. The surrounding genesis configuration may establish initial balances, consensus parameters, validators, or deployed system contracts. Nodes configured with different genesis data calculate a different chain and will not synchronise as one network.
+
+Bitcoin's genesis block contains the newspaper text “The Times 03/Jan/2009 Chancellor on brink of second bailout,” demonstrating that it could not have been created before that date. Its coinbase reward is not spendable due to how the original software represented it. Ethereum's genesis primarily bootstrapped its [[world-state]] allocations.
+
+The genesis block anchors identity but does not itself encode every modern network rule or a universal chain identifier. Protocol upgrades change validation rules after specified heights or epochs, and Ethereum transaction replay protection uses explicit chain IDs. Private and test networks can create their own genesis configurations while reusing the same client software.

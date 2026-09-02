@@ -1,0 +1,13 @@
+---
+title: "ERC-721"
+summary: "Non-fungible token standard: unique token IDs per owner."
+cluster: contracts
+status: budding
+---
+**ERC-721** standardizes non-fungible tokens on Ethereum: each `tokenId` has one owner within a contract and may represent distinct metadata or rights. William Entriken, Dieter Shirley, Jacob Evans, and Nastassia Sachs submitted EIP-721 on 24 January 2018; it reached Final status in June 2018.
+
+Deployment preceded formalization. Larva Labs’ CryptoPunks launched on Ethereum in June 2017 with a custom ownership interface. Dapper Labs’ CryptoKitties launched in November 2017 using an early form of the interface associated with Dieter Shirley, and its adoption helped drive the eventual standard. The idea of unique digital objects predates both projects; ERC-721 supplied a shared Ethereum API.
+
+The contract maps each token ID to an owner, supports transfers and per-token or operator approvals, and emits events that indexers use to reconstruct ownership. `safeTransferFrom` additionally calls a receiver hook when sending to a contract, reducing accidental lockups but introducing an external callback that must be considered for [[reentrancy]].
+
+ERC-721 does not place artwork or legal title on-chain by default. A token URI often points to mutable or externally hosted metadata, and the issuer may retain minting, pausing, or upgrade powers. Ownership of the token therefore proves control of that on-chain identifier, not automatically copyright, permanence, authenticity, or redemption rights. For contracts needing fungible and non-fungible IDs plus batch operations, [[erc-1155|ERC-1155]] offers a different model.

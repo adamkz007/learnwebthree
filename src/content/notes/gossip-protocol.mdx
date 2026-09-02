@@ -1,0 +1,13 @@
+---
+title: "Gossip protocol"
+summary: "Spread messages by forwarding to random peers until everyone has them."
+cluster: distributed
+status: evergreen
+---
+A **gossip protocol** spreads information by having peers repeatedly forward it to subsets of other peers, resembling an epidemic. The distributed-systems literature formalised epidemic algorithms in the 1980s, notably work by Alan Demers and colleagues in 1987. Bitcoin used peer relay at its 2009 launch, and Ethereum later adopted gossip for execution and consensus traffic.
+
+A node receives a message, checks basic validity and whether it has seen the identifier, then announces or sends it to selected peers. Those peers repeat the process until the message covers most of the [[peer-to-peer-network|network]]. Fan-out, retransmission timing, and duplicate suppression trade bandwidth against speed and reliability.
+
+On Bitcoin and Ethereum, new [[transaction|transactions]] propagate toward each node's [[mempool]]. Ethereum's proof-of-stake consensus layer also uses topic-based gossip for blocks and [[attestation|attestations]]. Full validation still happens locally; widespread repetition does not make false data true.
+
+Gossip offers eventual dissemination rather than simultaneous delivery or a guaranteed global order. Network partitions, slow peers, spam, and topology can delay or censor messages, while aggressive forwarding wastes bandwidth. These timing differences contribute to competing blocks, [[fork-and-reorg|reorgs]], and opportunities for [[mev|MEV]].

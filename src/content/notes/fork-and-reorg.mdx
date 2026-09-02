@@ -1,0 +1,13 @@
+---
+title: "Fork and reorg"
+summary: "Two valid chains briefly coexist; nodes switch to the heavier/canonical one."
+cluster: distributed
+status: budding
+---
+A **fork** occurs when nodes temporarily or permanently disagree about valid chain history. A **reorganisation**, or reorg, happens when a node replaces blocks at its current tip with blocks from the selected canonical branch. Bitcoin exhibited this behaviour from its 2009 launch; Ethereum has also handled short forks under both proof of work and proof of stake.
+
+Temporary forks arise because two producers can publish valid blocks before either has reached the whole [[peer-to-peer-network|network]]. Fork-choice rules compare branches—accumulated work in Bitcoin, or stake-weighted votes in current Ethereum—and nodes roll back the losing branch's state before applying the winner. Transactions from removed blocks may return to the [[mempool]] if still valid.
+
+Reorgs can change balances, event logs, and transaction ordering. Applications therefore wait for confirmations or explicit [[finality]] before treating high-value actions as settled. Indexers must also retain block hashes and undo derived data rather than assuming block heights are permanent identifiers.
+
+Not every fork is temporary. A protocol-rule disagreement can create a hard fork whose branches no longer accept each other's blocks. Deep reorgs may indicate an attack, severe network partition, client bug, or consensus failure. Strong finality reduces ordinary reorg depth but can trade continued progress for safety when votes are unavailable.

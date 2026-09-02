@@ -1,0 +1,13 @@
+---
+title: "Governance token"
+summary: "Token granting voting weight on protocol parameters."
+cluster: apps
+status: budding
+---
+A **governance token** assigns voting or proposal power in a protocol. Token voting developed across projects rather than from one inventor. MakerDAO used MKR to govern the Dai system after Dai launched on Ethereum in December 2017; Compound's June 2020 distribution of COMP helped popularize delegated, on-chain governance and “liquidity mining” across [[defi|DeFi]].
+
+Most governance tokens are [[erc-20|ERC-20]] contracts with vote checkpoints and delegation. A proposal may change interest-rate parameters, collateral types, treasury spending, or contract implementations. Voting power is often measured at a past block to prevent transfers from voting twice, then a timelock delays execution so users can inspect or exit before code runs.
+
+The token does not necessarily represent equity, revenue, or a legal claim. Its rights come from contracts and governance documents: some votes execute automatically, while others are signals implemented by a multisignature team. Delegation separates token ownership from active voting but can concentrate influence in a few visible delegates.
+
+One-token-one-vote is vulnerable to wealth concentration, low turnout, borrowed voting power, and voter apathy. Quorums and proposal thresholds deter spam but can entrench large holders; timelocks help against surprise changes but do not fix malicious majorities. Assess [[tokenomics|distribution]], delegation, emergency administrators, upgrade keys, and execution paths. Governance can distribute parameter control, yet it also enlarges the attack surface and may convert technical decisions into contests over capital.

@@ -1,0 +1,15 @@
+---
+title: "Proposer-builder separation"
+summary: "Validators propose blocks built by specialized MEV searchers."
+cluster: apps
+status: budding
+---
+**Proposer-builder separation** divides choosing a valid block from constructing the most profitable ordering of transactions. Ethereum researchers, including Vitalik Buterin, developed protocol-level PBS designs as [[mev|MEV]] specialization increased. An out-of-protocol approximation became common after Ethereum's Merge in September 2022 through Flashbots' open-source MEV-Boost software.
+
+Searchers assemble arbitrage, [[liquidation|liquidation]], and other transaction bundles. Builders combine bundles and public transactions into candidate blocks, then submit bids through relays. A validator acting as proposer selects a high-paying header without initially seeing the full block; after signing, the corresponding payload is revealed for proposal to Ethereum.
+
+This market lets ordinary validators earn competitive MEV revenue without running sophisticated builder infrastructure. Separating roles can also make block construction more competitive and reduce the advantage of vertically integrated validators. Ethereum consensus still decides whether the revealed block is valid and final.
+
+The separation introduces new concentration and liveness risks. A few builders can dominate because order flow and optimization compound their advantage. Relays can censor, withhold a payload, observe bids, or fail, although validators can configure multiple relays and fall back to local building. MEV-Boost is not enshrined in Ethereum consensus, so its trust assumptions differ from proposed in-protocol PBS.
+
+PBS changes who constructs ordering; it does not eliminate harmful MEV. Inclusion lists, encrypted order flow, relay diversity, and protocol changes address different parts of censorship and extraction. Measure builder and relay concentration, and distinguish a more competitive auction from a neutral transaction order.

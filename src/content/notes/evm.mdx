@@ -1,0 +1,13 @@
+---
+title: "The EVM"
+summary: "Stack-based virtual machine executing smart contract bytecode."
+cluster: ethereum
+status: evergreen
+---
+The Ethereum Virtual Machine (EVM) is the deterministic execution environment for Ethereum contracts. Gavin Wood formalized it in the 2014 Ethereum Yellow Paper, building on Vitalik Buterin’s 2013 proposal for a programmable blockchain. It went live with Ethereum Frontier on 30 July 2015. Later compatible networks adopted the EVM, but their consensus, fees, and opcode sets may differ.
+
+The EVM is a 256-bit stack machine. A transaction or contract call supplies bytecode and input; the machine advances through [[opcodes-bytecode|opcodes]] such as arithmetic, storage access, hashing, and calls. Every validating node starts from the same prior state and input, executes locally, and must obtain the same result. Environmental values such as block data are protocol-defined so execution remains deterministic.
+
+Data occupies distinct [[evm-memory-model|regions]]: a bounded operand stack, temporary expandable memory, read-only calldata, and persistent per-contract storage. Calls create nested execution frames with separate memory and stack. A successful top-level call commits state changes and logs; a revert discards changes in that frame while still consuming most work already performed.
+
+Each opcode charges [[gas]], which limits resource use and prevents unbounded loops from stalling the network. This metering also makes storage and computation costly because every node repeats them. The EVM is not a container or ordinary operating system: contracts have no filesystem, network access, clock, or spontaneous execution. Its stability supports long-lived contracts, but backward compatibility constrains redesign and low-level bytecode behaviour creates security hazards.

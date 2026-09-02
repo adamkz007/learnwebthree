@@ -1,0 +1,13 @@
+---
+title: "ENS"
+summary: "Ethereum Name Service — human-readable names for addresses."
+cluster: infra
+status: budding
+---
+**ENS**, the Ethereum Name Service, was developed at the Ethereum Foundation by Nick Johnson and Alex Van de Sande and launched on Ethereum mainnet on 4 May 2017. It provides a shared naming system for Ethereum resources, most visibly names such as `vitalik.eth`. A Singapore nonprofit, ENS Foundation, and token-holder governance now steward the protocol.
+
+ENS separates ownership from resolution. The registry records the owner, resolver, and caching time for each name. A resolver contract maps that name to records such as an Ethereum [[key-to-address|address]], addresses on other networks, content hashes, or text metadata. Owners can create subdomains and delegate control without transferring the parent.
+
+`.eth` registrations are represented by contracts with NFT-like ownership semantics and renewed by paying a fee; other DNS names can be imported under separate rules. Apps first normalize and namehash the text, then ask the registry which resolver to call. **Reverse resolution** lets an address propose a primary name, but a secure app also resolves that name forward and checks that it returns the same address.
+
+ENS improves usability, not authority over the destination. A compromised owner key or resolver can redirect records, visually similar Unicode names can deceive users, and cached data may lag after updates. The root and registrar contracts also create governance and upgrade dependencies. Wallets should display the final address, normalize names consistently, and avoid treating a familiar name as proof of identity unless the application defines who controls it.

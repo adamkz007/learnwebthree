@@ -1,0 +1,13 @@
+---
+title: "Sharding"
+summary: "Split chain state/execution across parallel shards."
+cluster: scaling
+status: budding
+---
+**Sharding** partitions a system so different nodes process or store different subsets of work instead of every node handling everything. Database sharding predates blockchains by decades. Loi Luu, Viswesh Narayanan, Chaodong Zheng, Kunal Baweja, Seth Gilbert, and Prateek Saxena published Elastico in 2016, an early academic design applying secure sharding to public blockchains.
+
+Zilliqa developed that line into an operational network, launching its mainnet in January 2019 with transaction-processing shards. Ethereum researchers also pursued execution sharding in early roadmaps, but no single sharding EIP reached mainnet in that form. The roadmap shifted toward [[rollup|rollup]] execution supported by a data-scaled Ethereum base layer.
+
+In execution sharding, committees process separate state partitions and coordinate cross-shard messages. This increases parallelism but complicates composability and creates security questions when each shard is protected by only part of the validator set. Random committee assignment and reshuffling aim to stop an attacker concentrating power in one shard.
+
+Ethereum’s current direction uses blob data and future sampling techniques rather than splitting EVM state into many independent execution shards. [[eip-4844-blobs|EIP-4844]], activated in March 2024, was “proto-danksharding”: it introduced the transaction format and fee market but not full data-availability sampling. Sharding does not erase the [[blockchain-trilemma]]; it exchanges universal replication for assumptions about committee sampling, cross-shard correctness, and whether unavailable data can be detected.

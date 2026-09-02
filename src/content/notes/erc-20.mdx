@@ -1,0 +1,13 @@
+---
+title: "ERC-20"
+summary: "Fungible token standard: balanceOf, transfer, approve, transferFrom."
+cluster: contracts
+status: evergreen
+---
+**ERC-20** is Ethereum’s common interface for fungible tokens: units of one token contract are interchangeable for accounting purposes. Fabian Vogelsteller proposed the interface as EIP-20 on 19 November 2015, with Vitalik Buterin as co-author. The community adopted compatible tokens before the proposal reached Final status in September 2017; early examples include Augur’s REP token deployed on Ethereum in 2015.
+
+The standard defines total supply, balances, direct transfers, allowances, and transfer/approval events. A holder can call `transfer`, or authorize a spender with `approve` so that the spender later calls [[approve-transferfrom|transferFrom]]. Wallets, exchanges, and protocols can integrate any conforming contract through the same [[abi|ABI]] instead of custom token-specific methods.
+
+ERC-20 specifies an interface, not economics or implementation quality. It does not require a fixed supply, particular decimals, collateral, governance, or even identical failure behavior across older tokens. Fees on transfer, rebasing balances, pausing, blacklists, and upgrade controls can all violate assumptions made by integrators while still exposing familiar function names.
+
+Allowances are a major safety boundary: unlimited approvals let a compromised spender drain the approved balance, and changing a nonzero allowance directly can permit transaction-ordering races. Users should limit and revoke approvals; applications should handle return values defensively and measure actual balance changes when supporting unusual tokens. The standard made composability practical, but shared syntax does not make every token trustworthy or semantically interchangeable.

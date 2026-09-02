@@ -1,0 +1,13 @@
+---
+title: "Data availability"
+summary: "L1 must receive enough data to reconstruct L2 state if needed."
+cluster: scaling
+status: budding
+---
+**Data availability** means that the data behind a published state commitment is accessible to participants who need to verify or reconstruct the state. The problem predates blockchains in distributed storage and consensus. It became a distinct scaling concern in early blockchain-sharding work and was formalized in proposals such as Mustafa Al-Bassam’s 2018 LazyLedger paper; no single EIP originated the concept.
+
+A state root can commit to a valid-looking history without revealing the transactions or balances needed to reproduce it. For a [[rollup]], publishing batch data on Ethereum lets independent nodes recompute L2 state and construct withdrawals even if the operator disappears. Availability is separate from validity: a [[zk-rollup|validity proof]] can show that hidden data produced a correct transition while users remain unable to recover their own state.
+
+Ethereum rollups originally placed compressed data in transaction calldata. [[eip-4844-blobs|EIP-4844 blobs]], activated in March 2024, provide cheaper temporary consensus-backed publication. Nodes may prune blob contents after the retention period, but historical services can archive them; the protocol guarantee is enough time for rollup participants to download and persist the data.
+
+Systems that keep data with an external committee or separate network reduce cost but add an availability assumption. If that group withholds data, funds may freeze even without theft or an invalid proof. Sampling and erasure coding can make withholding detectable without every node downloading everything, but they rely on network and coding assumptions. Ask where data is posted, for how long, who stores it, and whether users can exit using only L1 plus data that was publicly available.

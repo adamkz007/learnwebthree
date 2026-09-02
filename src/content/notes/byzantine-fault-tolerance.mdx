@@ -1,0 +1,13 @@
+---
+title: "Byzantine fault tolerance"
+summary: "The system remains correct even if some nodes act maliciously."
+cluster: distributed
+status: evergreen
+---
+**Byzantine fault tolerance (BFT)** is a system's ability to preserve specified safety or liveness despite [[byzantine-fault|arbitrary faulty participants]]. Lamport, Shostak, and Pease established foundational bounds in 1982. Miguel Castro and Barbara Liskov's PBFT made practical state-machine replication influential in 1999, before public blockchains.
+
+In the common partially synchronous, authenticated setting, many BFT protocols need at least `3f + 1` validators to tolerate `f` Byzantine faults. Decisions require `2f + 1` votes, ensuring two conflicting quorums overlap in at least one honest participant. Exact bounds vary with timing, authentication, and protocol model, so this rule is not universal.
+
+Bitcoin introduced Nakamoto consensus in 2009, weighting influence by [[proof-of-work]] rather than a fixed validator list and providing probabilistic settlement. Proof-of-stake networks later combined stake-weighted voting with classical BFT ideas. Ethereum's 2022 Merge deployed Casper FFG-style finality, where at least two-thirds of stake supports checkpoints and conflicting finalisation can trigger [[staking-slashing|slashing]].
+
+BFT is conditional, not absolute. More than one-third malicious stake can generally halt finality, and stronger corruption can threaten safety; network partitions can also force a choice between progress and consistency. Economic penalties discourage faults but do not replace cryptographic verification or sound [[consensus]] assumptions.

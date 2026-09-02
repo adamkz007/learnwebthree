@@ -1,0 +1,13 @@
+---
+title: "Oracle problem"
+summary: "Blockchains cannot natively know off-chain facts (prices, weather, scores)."
+cluster: contracts
+status: budding
+---
+The **oracle problem** is the mismatch between deterministic blockchain execution and facts that originate outside the chain. Distributed systems had long distinguished trusted inputs from replicated computation; Ethereum’s 2015 launch made the issue prominent because a [[smart-contract]] can verify signatures and on-chain state, but cannot directly verify a market price, weather reading, or match result.
+
+An oracle observes or computes a fact off-chain, then submits data that contracts can read. Designs range from one operator signing updates to networks that aggregate reports from several independent nodes. Prediction markets such as Augur, whose Ethereum contracts first deployed in 2015 and whose public platform launched in 2018, explored incentive-based reporting. Chainlink’s 2017 whitepaper and Ethereum mainnet launch in May 2019 popularized decentralized oracle networks.
+
+More reporters do not automatically create independent truth. They may share the same exchange APIs, cloud provider, software, or economic incentives. On-chain aggregation can reject outliers, use medians, delay finalization, or require collateral, but it cannot prove that the underlying event was measured correctly.
+
+The relevant question is therefore which trust assumption replaces native verification. A [[price-feeds|price feed]] may fail through stale updates, thin-market manipulation, governance capture, key compromise, or a mismatch between the feed and the asset being priced. Consumers should check freshness and bounds, choose suitable aggregation and fallback rules, and design liquidation or settlement logic to fail safely. Decentralization reduces some single points of failure; it does not dissolve the boundary between on-chain consensus and off-chain truth.

@@ -1,0 +1,13 @@
+---
+title: "Hashrate"
+summary: "Total hash attempts per second across the network."
+cluster: consensus
+status: budding
+---
+Hashrate is the number of proof-of-work hash attempts performed per second. The measurement became operationally important with Bitcoin, whose network began on 3 January 2009, rather than originating in a separate protocol proposal. Ethereum also measured Ethash work in hashes per second from its 30 July 2015 launch until mining ended at the Merge on 15 September 2022.
+
+Nodes cannot directly count every miner’s private attempts. Network hashrate is therefore estimated from how quickly blocks arrive relative to the current target: if valid blocks appear faster than expected, more work is probably being attempted. Short windows are noisy because [[mining]] is random, and estimates from different explorers can disagree.
+
+For an individual miner, expected block share is approximately its hashrate divided by total network hashrate. For the protocol, more total work generally raises the hardware and electricity needed to rewrite blocks. [[difficulty-adjustment|Difficulty adjustment]] then tightens the target so extra machines increase security rather than permanently shortening block time.
+
+Hashrate is not a complete security metric. Algorithms differ, so a terahash on Bitcoin cannot be compared directly with a hash on another network. Dormant or rentable compatible hardware may be absent from the estimate but available to an attacker. Pool concentration also matters: many independent machine owners can point work at a few coordinators. A high displayed rate makes a [[fifty-one-percent-attack|majority attack]] more expensive only when that work is genuinely independent and costly to redirect.

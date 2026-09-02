@@ -1,0 +1,13 @@
+---
+title: "Avalanche effect"
+summary: "Changing one bit of input changes roughly half the output bits."
+cluster: crypto
+status: evergreen
+---
+The **avalanche effect** is the property that changing one input bit changes each output bit with roughly 50% probability. Horst Feistel used the term in 1973 while describing block-cipher design, well before blockchains. It later became a standard design criterion for cryptographic [[hash-function|hash functions]], including [[sha-256]] and [[keccak-256]].
+
+Hash algorithms create this diffusion through repeated rounds of substitutions, rotations, XORs, additions, or permutations. Each round spreads a local input difference across more internal state until the final digest bears no visible relationship to the original change. The result is deterministic, but should appear statistically unpredictable to anyone comparing nearby inputs.
+
+Bitcoin adopted this property indirectly in 2009 through SHA-256; Ethereum did the same through Keccak-256 at its 2015 launch. If one transaction bit changes, its hash changes extensively, which then changes its [[merkle-tree|Merkle root]], [[block-header]], and subsequent block link. Nodes detect tampering by equality checks, not by measuring how different two digests look.
+
+Avalanche behaviour alone does not make an algorithm secure. A function can flip half its output bits while still having practical collisions or preimages. It must be evaluated alongside [[collision-resistance]], [[preimage-resistance]], output length, and cryptanalysis.

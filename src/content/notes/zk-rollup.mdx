@@ -1,0 +1,13 @@
+---
+title: "ZK rollup"
+summary: "Post a succinct proof that off-chain execution was correct."
+cluster: scaling
+status: budding
+---
+A **ZK rollup**, more precisely a validity rollup, proves on L1 that a batch of off-chain state transitions followed specified rules. Succinct proof systems predate Ethereum by decades. In 2018, Ethereum researcher Barry Whitehat publicized a “ZK rollup” construction combining those proofs with on-chain data; several teams developed the idea rather than one EIP defining it.
+
+The operator orders transactions, computes the new state, and generates a proof for a circuit encoding the rollup rules. An Ethereum verifier contract checks that proof against old and new state roots. If verification succeeds, L1 accepts the transition without replaying every transaction. The proof need not hide transaction contents: “ZK” describes the proof family, while privacy is optional.
+
+Loopring 3.0 deployed on Ethereum mainnet in December 2019, and its publicly accessible exchange followed in February 2020. Payment-focused systems such as zkSync launched later in 2020. General-purpose, EVM-oriented validity rollups arrived later because proving arbitrary contract execution is substantially harder. These are deployments, not changes to Ethereum consensus itself.
+
+Validity proofs remove the honest-watcher and challenge-window assumption of an [[optimistic-rollup]], allowing faster protocol finality. They replace it with assumptions about circuit correctness, cryptographic soundness, verifier code, and—depending on the proof system—a trusted setup. Users still require [[data-availability|transaction data]] to reconstruct state and exit independently. Provers can be expensive or centralized, sequencers can censor, and upgrade keys can alter circuits, so a valid proof guarantees only that the configured rules were followed.

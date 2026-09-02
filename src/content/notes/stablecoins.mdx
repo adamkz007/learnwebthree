@@ -1,0 +1,13 @@
+---
+title: "Stablecoins"
+summary: "Tokens pegged to USD or other assets via reserves or algorithms."
+cluster: apps
+status: budding
+---
+A **stablecoin** is a token designed to track a reference asset, usually the US dollar. Precursors include BitUSD on BitShares in 2014 and Tether's dollar token, issued on Bitcoin's Omni layer in 2014. MakerDAO launched the crypto-backed single-collateral Dai on Ethereum in December 2017, while Circle and Coinbase launched USDC as an Ethereum [[erc-20|ERC-20]] in September 2018. No single design originated stable-value digital money.
+
+**Fiat-backed** coins rely on an issuer holding bank deposits, Treasury instruments, or similar reserves and redeeming tokens near par. **Crypto-backed** systems lock volatile on-chain collateral above the debt value and use [[liquidation|liquidations]] when safety margins fall. **Algorithmic** designs try to manage supply or use a related token as implicit backing; purely reflexive versions have repeatedly failed under sustained redemptions.
+
+The peg is an arbitrage target, not a law. Reliable redemption lets traders buy below one dollar or sell above it until price converges. Fees, banking hours, chain congestion, collateral liquidity, and legal restrictions widen that band. [[price-feeds|Oracles]] and deep exchange markets are critical for on-chain systems.
+
+Every model concentrates different risks. Issuers can freeze addresses and depend on banks and regulators. Crypto-backed systems face contract, oracle, governance, and liquidation risk, and often hold centralized stablecoins as collateral. Bridges add another claim between token and reserve. A stable price during calm conditions says little about redemption under stress. Check reserve composition, redemption rights, administrator powers, collateral concentration, and the chain on which a particular token contract is canonical.

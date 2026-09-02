@@ -1,0 +1,13 @@
+---
+title: "Transaction lifecycle"
+summary: "Sign → broadcast → mempool → block inclusion → execution → receipt."
+cluster: ethereum
+status: budding
+---
+Ethereum’s transaction pipeline has existed since Frontier launched on 30 July 2015, but block production changed from miners to [[validator|validators]] at the Merge on 15 September 2022. A transaction is a signed request to change state; broadcasting it is only the beginning, not proof of inclusion or success.
+
+A wallet constructs fields including chain ID, sender nonce, destination, value, calldata, gas limit, and fee caps, then signs them with an [[eoa|EOA]] key. A node checks syntax, signature, nonce, fee viability, and balance before placing the transaction in its local [[mempool]]. Nodes spread it through [[gossip-protocol|gossip]], but mempools are not globally identical and a node may reject or drop it.
+
+A proposer selects and orders transactions for a [[block]]. During validation, every execution client applies them sequentially to the parent state through the [[evm|EVM]]. Earlier transactions can change conditions for later ones. Success commits state changes; revert or out-of-gas leaves the nonce incremented and charges gas while rolling back the call’s state effects. A [[receipts-event-logs|receipt]] records execution status, cumulative gas, and logs.
+
+Inclusion gives a transaction a block position, while consensus determines whether that block remains canonical and eventually finalized. Before finality, a reorganisation can return the transaction to a mempool or replace its history. A pending transaction may also be replaced by another from the same sender and nonce with a sufficient fee increase. Interfaces that report “sent,” “included,” “successful,” and “finalized” are describing distinct lifecycle states.

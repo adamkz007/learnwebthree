@@ -1,0 +1,13 @@
+---
+title: "Consensus"
+summary: "Agreement among nodes on a single ordered history of events."
+cluster: distributed
+status: evergreen
+---
+**Consensus** lets distributed participants agree on an ordered result despite failures and delayed messages. Foundational algorithms such as Paxos arose from Leslie Lamport's work in the late 1980s and 1990s, while [[byzantine-fault-tolerance|BFT]] research addressed malicious faults. Public blockchains added permissionless membership and economic resistance to fake identities.
+
+Satoshi Nakamoto's 2009 Bitcoin network combined [[proof-of-work]], a heaviest-chain rule, and incentives. Nodes independently validate candidate blocks, then follow the valid chain with the most accumulated work. Ethereum launched with proof of work in 2015 and switched to [[proof-of-stake]] in the 2022 Merge, using stake-weighted fork choice and checkpoint finality.
+
+Consensus separates validity from choice. A valid [[block]] follows state-transition rules; when several valid tips exist, fork choice selects one canonical history. [[finality]] describes when reversing that choice becomes implausible or violates a voting threshold. Together these rules prevent honest nodes from accepting conflicting spends in the [[double-spend-problem]].
+
+No consensus algorithm escapes assumptions. Safety and liveness depend on network timing, honest resource or stake thresholds, software correctness, and data availability. Consensus can agree on an externally false input, and it cannot guarantee low fees or decentralised operation merely because many nodes execute the protocol.

@@ -1,0 +1,13 @@
+---
+title: "Price feeds"
+summary: "On-chain aggregated prices from oracle networks (e.g. Chainlink)."
+cluster: contracts
+status: budding
+---
+An on-chain **price feed** publishes a machine-readable reference price for use by [[defi|DeFi]] contracts. Exchanges had supplied market-data feeds long before blockchains; the blockchain-specific problem is bringing those observations into deterministic execution without trusting one hidden server. Chainlink published its decentralized oracle-network whitepaper in 2017 and launched on Ethereum mainnet in May 2019, becoming a widely adopted provider. Other designs use exchange-signed reports or on-chain market prices.
+
+A feed usually collects values from multiple venues, has oracle nodes report them, and aggregates the reports—often by median—into a contract. Consumers read the latest round, timestamp, and answer. Time-weighted average prices from automated markets instead derive a value from on-chain trading over a window, reducing sensitivity to one block but still reflecting that market’s liquidity.
+
+Aggregation addresses noisy reporters, not the full [[oracle-problem]]. Several nodes may depend on the same data vendors, a low-liquidity market can be manipulated, and a technically live feed can represent the wrong asset, unit, or market conditions. During volatility, deviation thresholds and update intervals can make a valid answer stale relative to executable prices.
+
+Consumer contracts should verify timestamps, round completion, decimals, sensible bounds, and the behavior when updates stop. A lending protocol also needs enough delay and liquidity to resist manipulation relative to the value at risk. Bad data can trigger wrongful [[liquidation|liquidations]] or permit under-collateralized borrowing, so fallback feeds, circuit breakers, and conservative risk parameters are part of the mechanism—not optional monitoring around it.

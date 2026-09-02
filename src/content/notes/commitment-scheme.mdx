@@ -1,0 +1,13 @@
+---
+title: "Commitment scheme"
+summary: "Hide a value now, reveal it later with proof you did not change it."
+cluster: crypto
+status: budding
+---
+A **commitment scheme** lets one party bind itself to a value while keeping that value hidden until later. The concept emerged in cryptographic protocol research in the early 1980s, including work by Manuel Blum; no single origin covers every construction. It predates blockchains and became useful on Ethereum after 2015 for commit–reveal voting, auctions, and [[zero-knowledge-proof|zero-knowledge]] systems.
+
+The commit phase outputs a commitment from a value and secret randomness. The reveal phase publishes both, allowing anyone to verify the commitment. Security requires **hiding**, so observers cannot infer the value before reveal, and **binding**, so the committer cannot open one commitment as two different values.
+
+A simple blockchain construction is `H(domain || value || salt)` using a [[hash-function]]. The salt must be unpredictable and large enough to prevent observers from hashing every likely value. Domain separation and unambiguous [[encodings|encoding]] prevent a commitment created for one application from being reused or parsed differently in another.
+
+Commit–reveal protocols introduce operational tradeoffs. They require at least two transactions, add delay and fees, and cannot force a losing participant to reveal. Protocols often need deadlines and penalties for non-revelation. More advanced algebraic commitments can support compact proofs about committed data, but add assumptions and implementation complexity.

@@ -1,0 +1,13 @@
+---
+title: "EOA vs contract account"
+summary: "Externally owned accounts (private key) vs code-controlled contract accounts."
+cluster: ethereum
+status: evergreen
+---
+Ethereum has two protocol-level account kinds: externally owned accounts (EOAs) and contract accounts. The distinction appears in Vitalik Buterin’s 2013 Ethereum design and Gavin Wood’s 2014 Yellow Paper, and both existed at the Frontier mainnet launch on 30 July 2015. “Smart account” is a later application pattern built from contract accounts, not a third base account type.
+
+An EOA has a nonce and balance but no EVM code. Control comes from a private key whose signature authorizes a top-level [[transaction|transaction]] from the corresponding [[key-to-address|address]]. A contract account has a nonce, balance, code, and persistent storage. It has no protocol private key; its code runs when called and determines what state changes or asset transfers are allowed.
+
+Only an EOA could traditionally originate an Ethereum transaction, while contracts act during that transaction’s call tree. This gives EOAs simple universal authentication but makes key loss or theft difficult to recover from. Contract wallets can implement multisignature approval, spending limits, recovery, batching, and sponsored fees, although their logic and upgrade controls add smart-contract risk.
+
+The boundary is being softened without erasing it. [[account-abstraction-erc4337|ERC-4337]] routes user intents through contracts and bundlers but does not change Ethereum’s consensus account model. Contracts also cannot act spontaneously: some EOA, protocol-triggered operation, or other transaction must call them. Address appearance alone may not reliably reveal account type because an address can have no code now yet receive code through deployment patterns later.

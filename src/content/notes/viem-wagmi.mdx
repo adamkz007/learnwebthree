@@ -1,0 +1,13 @@
+---
+title: "viem and wagmi"
+summary: "TypeScript libraries for RPC, ABI encoding, and React wallet hooks."
+cluster: infra
+status: budding
+---
+**wagmi** and **viem** are open-source TypeScript libraries maintained by the Wevm team. wagmi began in 2021 as a React Hooks layer for Ethereum wallets; viem followed in 2023 as a lower-level, type-focused interface to EVM chains. They are not protocols and do not run on a particular blockchain: applications configure them for Ethereum, L2s, and other EVM-compatible networks.
+
+viem creates typed **public clients** for reads and **wallet clients** for signing. It handles [[json-rpc|JSON-RPC]] transport, ABI encoding and decoding, addresses, transaction serialization, and chain metadata. Given an ABI declared as a TypeScript literal, it can infer function names, arguments, and return types at compile time. This reduces integration mistakes but cannot prove that an ABI matches the deployed [[smart-contract|contract]].
+
+wagmi builds wallet connection, account state, caching, and React hooks around viem. A component can read a contract, prepare a write, request a signature, and react to chain or account changes without maintaining that state manually. Wallet connectors bridge browser extensions, mobile wallets, and WalletConnect-style sessions; the wallet still controls user approval.
+
+The libraries improve developer ergonomics, not blockchain trust. A dapp still depends on configured [[rpc-centralisation|RPC providers]], connector software, package supply chains, and correct contract addresses. Pin dependencies, verify chain IDs and addresses, treat decoded revert data as untrusted, and never imply that a successful signature guarantees a safe transaction.

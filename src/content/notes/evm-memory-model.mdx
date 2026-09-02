@@ -1,0 +1,13 @@
+---
+title: "Stack, memory, storage, calldata"
+summary: "Four data regions in the EVM with different cost and persistence."
+cluster: ethereum
+status: budding
+---
+The EVM separates working data into stack, memory, storage, and calldata, each with different lifetime and [[gas]] cost. Gavin Wood formalized these regions in the 2014 Yellow Paper, and they have existed since Ethereum Frontier launched on 30 July 2015. Later upgrades changed pricing and added related data-access rules, but not the basic model.
+
+The **stack** holds up to 1,024 256-bit words and is the direct input and output area for most [[opcodes-bytecode|opcodes]]. It is fast but awkward for large structures. **Memory** is a byte-addressed, zero-initialized scratch area private to one call frame. It disappears when that call ends and becomes progressively more expensive to expand, so copying large values has a real execution cost.
+
+**Calldata** is the read-only byte sequence supplied to a call. For the top-level call it comes from transaction input; nested calls construct their own calldata. It is cheaper than copying arguments into memory and cannot be modified in place. Return data is a separate temporary buffer that callers may copy into memory.
+
+**Storage** is a persistent key-value mapping from 256-bit slots to 256-bit values for each contract. Reads are comparatively expensive and writes can be among the costliest operations because every node must retain and authenticate the resulting state. Storage changes commit only if execution succeeds; a revert rolls them back. These regions are not interchangeable, and high-level language keywords can hide copies between them. Efficient contracts minimize persistent writes, but overly compressed layouts increase complexity and audit risk.

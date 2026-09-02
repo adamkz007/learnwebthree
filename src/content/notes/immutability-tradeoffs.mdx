@@ -1,0 +1,13 @@
+---
+title: "Immutability tradeoffs"
+summary: "On-chain code cannot be patched — feature and bug are both permanent."
+cluster: contracts
+status: budding
+---
+Ethereum’s 2015 design made deployed runtime bytecode normally immutable: no account owner can edit a [[smart-contract]] in place. This property was not introduced by a separate EIP, and the broader idea predates Ethereum in append-only ledgers and tamper-evident systems. Ethereum applied it to general-purpose programs whose state can still change according to their code.
+
+Immutability lets users inspect one address and reason that its execution rules will remain stable. It limits unilateral intervention and makes integrations less dependent on a vendor continuing to operate. The same constraint preserves defects. The DAO exploit in June 2016 demonstrated the tension dramatically: the contract could not simply be patched, and recovery instead required a controversial network hard fork.
+
+Projects cope through migration, pausing, modular registries, or [[proxy-upgradeability|proxies]]. Migration asks users and integrations to move to a new address. A proxy keeps the address and state but permits an authority to replace logic, trading bytecode certainty for governance, key-management, and storage-layout risk. Timelocks and multisignatures make changes slower or harder, not impossible.
+
+There is no universally safest point on the spectrum. Fixed code reduces upgrade abuse but raises bug and obsolescence risk; upgradeable code can respond to failures but can also change rules after users commit funds. Evaluation should ask exactly what is immutable, who can pause or upgrade, how long notice lasts, whether users can exit, and whether off-chain dependencies such as [[oracle-problem|oracles]] can alter outcomes even when the bytecode never changes.

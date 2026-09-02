@@ -1,0 +1,13 @@
+---
+title: "The ABI"
+summary: "JSON description of contract functions and events for encoding calls."
+cluster: contracts
+status: budding
+---
+The Ethereum **Application Binary Interface** (ABI) is the convention for encoding typed function calls, return values, errors, and events as bytes. It emerged with Solidity and the original [[evm|EVM]] toolchain around Ethereum’s 2015 launch; it is maintained in the Solidity specification rather than defined by one standalone EIP or ERC.
+
+A contract’s JSON ABI lists names, parameter types, mutability, and whether an entry is a function, constructor, event, or error. Wallets and [[viem-wagmi|libraries]] use that description to turn human-readable values into calldata. For an ordinary function, calldata begins with a four-byte [[function-selector]], followed by 32-byte ABI-encoded arguments; dynamic values use offsets to later data regions.
+
+The EVM does not store or inspect the JSON document. It receives only bytes, and the contract’s dispatch code decides what they mean. Interfaces can therefore be reconstructed imperfectly from bytecode, while verified source publishes a convenient ABI separately. Events use related encoding, but indexed arguments move into log topics and are encoded differently from event data.
+
+ABI compatibility is a convention, not type safety across a trust boundary. A wrong ABI can call the wrong selector or decode plausible nonsense, overloaded signatures require exact canonical types, and selector collisions are possible because only four bytes are used. Callers should bind to the intended address and interface, check reverts and return data, and avoid assuming that a successful low-level call followed the advertised semantics.

@@ -1,0 +1,13 @@
+---
+title: "Preimage resistance"
+summary: "Given a hash output, you cannot find any input that produces it."
+cluster: crypto
+status: budding
+---
+**Preimage resistance**, or one-wayness, means that given a digest `h`, finding any message `m` such that `H(m) = h` is computationally infeasible. It is a classical property of cryptographic hashing, developed before blockchains. Bitcoin depended on it through [[sha-256]] in 2009, and Ethereum through [[keccak-256]] in 2015.
+
+For an ideal n-bit [[hash-function]], generic preimage search takes about `2^n` evaluations because each guess has probability `1/2^n` of matching the chosen digest. This differs from [[collision-resistance]], where the attacker may choose both messages and can exploit the birthday bound near `2^(n/2)`.
+
+Preimage resistance lets a digest conceal a high-entropy secret until reveal and makes it hard to construct data for a predetermined block or state hash. Hash-lock contracts, [[commitment-scheme|commitments]], and [[proof-of-work]] puzzles depend on related one-way behaviour. Verification remains cheap: once the candidate preimage is known, anyone hashes it once and compares.
+
+The property does not protect predictable inputs. If a secret is a four-digit PIN, an observer can hash all 10,000 candidates regardless of 256-bit security. Protocols add random salts and unambiguous [[encodings]], and they must avoid leaking enough context to make the search space small.

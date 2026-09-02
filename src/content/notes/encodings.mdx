@@ -1,0 +1,13 @@
+---
+title: "Encodings (hex, base58, bech32, RLP)"
+summary: "How bytes become strings on the wire and in UIs."
+cluster: crypto
+status: budding
+---
+An **encoding** maps bytes or structured values into another representation; it does not encrypt or hash them. Hexadecimal is ancient relative to blockchains, while Base58, Bech32, and Recursive Length Prefix encoding were introduced for particular network constraints. Exact bytes matter because nodes hash and sign encodings, not abstract objects.
+
+Bitcoin introduced Base58Check in 2009 to display addresses without visually ambiguous characters, adding a version and checksum. Pieter Wuille and Greg Maxwell proposed Bech32 in 2017 for native SegWit addresses; its human-readable prefix and checksum improve error detection. Both are text encodings around underlying byte payloads.
+
+Ethereum has displayed bytes as `0x`-prefixed hexadecimal since its 2015 launch. Its protocol uses **RLP**, designed by Ethereum's creators, to encode nested byte strings and lists such as legacy [[transaction|transactions]] and [[block-header|headers]]. Length prefixes make boundaries explicit, but RLP does not assign field meanings; the enclosing protocol supplies the schema.
+
+Encoding mistakes can change a [[hash-function|hash]], invalidate a [[digital-signature]], or send funds to an unintended address. Implementations must distinguish bytes from text, preserve canonical integer forms, and use the network's exact field order. Some newer Ethereum transaction and consensus structures use typed envelopes or SSZ rather than RLP, so “Ethereum encoding” is context-dependent.

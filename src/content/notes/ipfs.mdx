@@ -1,0 +1,13 @@
+---
+title: "IPFS and content addressing"
+summary: "Fetch content by hash (CID), not location — peer-hosted files."
+cluster: infra
+status: budding
+---
+**IPFS**, the InterPlanetary File System, was designed by Juan Benet at Protocol Labs. Benet published the initial paper in 2014 and an early public implementation appeared in 2015. IPFS is a peer-to-peer content distribution protocol, not a blockchain and not an Ethereum storage layer, although Ethereum applications often use it.
+
+IPFS addresses data with a **CID** derived from its bytes and encoding. Files are divided into blocks and linked in a Merkle DAG, so changing any covered byte produces a different root identifier. Peers discover providers through distributed routing and exchange blocks over the network. This separates identity from location: any peer that has matching bytes can serve them, and the receiver can verify the [[hash-function|hash]].
+
+A CID proves content integrity, not availability or authorship. Data disappears from practical reach when no reachable peer retains it. **Pinning** tells a node not to garbage-collect selected content; pinning services and HTTP gateways make access easier, but reliance on one provider recreates a central point of failure and observation.
+
+For [[nft|NFTs]], a token may store an `ipfs://` URI whose JSON metadata points to another CID. That is stronger than a mutable web URL only if the contract cannot replace the URI and someone continues pinning every referenced object. Run multiple pins or nodes for important data, verify CIDs at the client boundary, and remember that public IPFS traffic is not private. Encryption protects contents, but peer and gateway metadata can still reveal retrieval patterns.

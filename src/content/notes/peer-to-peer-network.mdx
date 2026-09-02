@@ -1,0 +1,13 @@
+---
+title: "Peer-to-peer network"
+summary: "Nodes connect directly without a central coordinator."
+cluster: distributed
+status: evergreen
+---
+A **peer-to-peer network** connects participants as peers rather than routing every interaction through one central server. Early designs include ARPANET-era distributed systems, while Napster in 1999 and fully decentralised systems such as Gnutella in 2000 popularised internet P2P. Bitcoin adapted the model to a public monetary network in 2009; Ethereum launched its own P2P protocols in 2015.
+
+Each [[node-types|node]] discovers peers, opens several connections, and exchanges messages according to protocol rules. Bitcoin relays [[transaction|transactions]] and blocks over its network; Ethereum separates execution-layer transaction propagation from consensus-layer block and attestation gossip. Redundant paths let information continue flowing when peers disconnect.
+
+P2P describes communication topology, not automatic decentralisation or trust. Nodes validate received data locally and use [[consensus]] to select canonical history. Peer discovery, message identifiers, rate limits, and [[gossip-protocol|gossip]] policies reduce duplicate traffic and abuse.
+
+Open P2P networks face eclipse attacks, [[sybil-attack|Sybil attacks]], latency, bandwidth costs, and uneven connectivity behind firewalls. Implementations diversify peers and avoid relying on one network region, but bootstrapping often still uses known seed nodes. Resilience comes from many independently operated validating nodes, not merely many connections.

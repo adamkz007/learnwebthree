@@ -1,0 +1,13 @@
+---
+title: "JSON-RPC"
+summary: "HTTP/WebSocket API nodes expose for reading chain and sending txs."
+cluster: infra
+status: evergreen
+---
+**JSON-RPC** is a lightweight request-response format first specified by Jan-Klaas Kollhof around 2005. Ethereum adopted a namespaced JSON-RPC API when mainnet launched in 2015 so wallets and applications could communicate with execution clients such as Geth. It is an interface to a node, not a consensus protocol.
+
+A request carries a version, method, parameters, and caller-chosen ID. `eth_getBalance` reads state, `eth_call` simulates contract execution without publishing a transaction, and `eth_sendRawTransaction` submits a signed byte sequence for relay. HTTP works for independent requests; WebSocket connections can also stream subscriptions such as new block headers or [[receipts-event-logs|logs]].
+
+Results depend on the node's chain, synchronization, software, and selected block tag. A call against `latest` can change after a [[fork-and-reorg|reorg]], while historical reads may require an archive node. Successful `eth_sendRawTransaction` means the node accepted the bytes, not that a validator included them or execution succeeded; the caller must track the hash through the [[transaction-lifecycle|transaction lifecycle]].
+
+The protocol provides no authentication or integrity beyond its transport. Public endpoints need rate limits and should disable administrative or debug methods that expose sensitive operations. Clients must validate chain IDs, quantities, addresses, error responses, and returned data. Depending on one endpoint creates [[rpc-centralisation|privacy, censorship, and availability risks]], even though private keys remain inside the wallet and only signed transactions are broadcast.

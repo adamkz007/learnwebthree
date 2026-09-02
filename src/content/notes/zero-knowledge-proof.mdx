@@ -1,0 +1,13 @@
+---
+title: "Zero-knowledge proof"
+summary: "Prove a statement is true without revealing why it is true."
+cluster: crypto
+status: budding
+---
+A **zero-knowledge proof** lets a prover convince a verifier that a statement is true without revealing the secret witness that makes it true. Shafi Goldwasser, Silvio Micali, and Charles Rackoff introduced the formal concept in 1985. Blockchain adoption came later: privacy systems such as Zcash deployed zk-SNARKs in 2016, and Ethereum-based [[zk-rollup|ZK rollups]] subsequently used validity proofs for scaling.
+
+A proof system must be complete for honest true claims, sound against false claims, and zero-knowledge about the witness. Typically a computation is converted into algebraic constraints. The prover shows those constraints were satisfied, while the verifier checks a much smaller proof rather than repeating or seeing the private computation.
+
+On a ZK rollup, the statement is usually that a batch of state transitions followed protocol rules and produced a claimed new state root. Ethereum verifies the proof in a [[smart-contract]], allowing many off-chain transactions to share one on-chain verification. Zero knowledge is not always required for this scaling use; the same machinery may provide succinct validity without hiding transaction data.
+
+Tradeoffs differ by construction. Proving can be computationally expensive, trusted setups may introduce toxic-waste risk, and circuit bugs can prove the wrong rule correctly. Proof verification also does not guarantee [[data-availability|data availability]] or truthful external inputs. See [[snark-vs-stark]] for common proof-family choices.

@@ -1,0 +1,13 @@
+---
+title: "Casper FFG and LMD-GHOST"
+summary: "Ethereum's fork choice (LMD-GHOST) and finality gadget (Casper FFG)."
+cluster: consensus
+status: budding
+---
+Ethereum PoS combines a fork-choice rule with a finality gadget, a design often called Gasper. GHOST was introduced by Yonatan Sompolinsky and Aviv Zohar in 2013; Ethereum’s latest-message-driven variant grew from Vlad Zamfir’s Casper research. Vitalik Buterin and Virgil Griffith published the Casper FFG paper in 2017. The combined protocol went live on the Beacon Chain on 1 December 2020 and began selecting Ethereum’s execution history at the Merge on 15 September 2022.
+
+LMD-GHOST starts from the latest justified checkpoint and walks down the block tree. At each fork it chooses the child whose subtree has the greatest stake weight from each [[validator|validator’s]] latest valid [[attestation]]. “Latest message driven” prevents one validator’s old votes from being counted repeatedly, while “greediest heaviest observed subtree” describes the branch-by-branch choice.
+
+Casper FFG overlays checkpoint votes on that live head. When at least two-thirds of active stake votes for a valid source-to-target link, the target becomes justified; a subsequent supermajority link can finalize the earlier checkpoint. Reverting finalized checkpoints requires at least one-third of stake to produce slashable contradictions, giving [[finality]] an attributable economic cost.
+
+The two components solve different problems: LMD-GHOST keeps choosing a head even before finality, while FFG locks older history. Under major network partitions, fork choice can continue but finality may stop. The protocol also relies on weak-subjectivity checkpoints for nodes that have been offline for long periods. Its security thresholds assume stake is measured correctly and clients implement identical rules; concentrated staking and correlated client bugs remain practical risks.

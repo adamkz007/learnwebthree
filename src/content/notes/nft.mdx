@@ -1,0 +1,13 @@
+---
+title: "NFT"
+summary: "Unique on-chain token representing ownership of an asset or right."
+cluster: apps
+status: budding
+---
+An **NFT**, or non-fungible token, is a blockchain record whose token identifier is tracked separately from others in the same contract. Origins are diffuse: Colored Coins explored unique Bitcoin-linked assets in 2012–2013, Kevin McCoy and Anil Dash created *Quantum* on Namecoin in 2014, and Larva Labs released CryptoPunks on Ethereum in June 2017. CryptoPunks predated the finalized [[erc-721|ERC-721]] standard and used a custom contract.
+
+ERC-721 was proposed in January 2018 by William Entriken, Dieter Shirley, Jacob Evans, and Nastassia Sachs, building on experiments including Shirley's CryptoKitties. It standardized ownership, transfer, approvals, and metadata lookup for unique tokens. [[erc-1155|ERC-1155]], proposed by Enjin contributors in 2018, lets one contract manage fungible, semi-fungible, and unique token IDs efficiently.
+
+The on-chain token usually contains an owner mapping and a URI, not the artwork itself. That URI may return mutable web data or content-addressed metadata on [[ipfs|IPFS]] or [[arweave|Arweave]]. Ownership therefore proves control of the token under its contract rules; copyright, physical possession, access rights, and metadata permanence exist only if separate terms or code establish them.
+
+Security depends on approvals, contract administration, and storage. A marketplace approval can transfer many tokens, an upgradeable contract can change behavior, and a centralized server can replace images. Even immutable media can become unavailable. Check who can mint, alter metadata, upgrade, freeze, or withdraw royalties, and distinguish provenance from endorsement: a valid token only proves that its contract recorded a mint and subsequent transfers.

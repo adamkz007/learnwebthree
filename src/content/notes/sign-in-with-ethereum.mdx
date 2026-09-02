@@ -1,0 +1,13 @@
+---
+title: "Sign-in with Ethereum"
+summary: "Authenticate to apps by signing a message with your wallet."
+cluster: infra
+status: budding
+---
+**Sign-In with Ethereum** is a standard message format for authenticating an Ethereum account to an off-chain service. Spruce, with contributors from ENS and the wider ecosystem, developed it through EIP-4361 in 2021; the specification reached final status in 2022. SIWE works on Ethereum and EVM networks identified in the message, but it does not require an on-chain transaction.
+
+The server creates a message containing its domain, a human-readable statement, the user's [[key-to-address|address]], URI, chain ID, nonce, issue time, and optional expiry or resource list. The wallet signs it, and the server verifies the [[digital-signature|signature]], exact domain, fresh nonce, and validity window before creating an ordinary web session. The nonce prevents a captured signature from being replayed as a new login.
+
+For an [[eoa|EOA]], verification recovers the signing address. A smart-contract account may require contract-specific signature validation, and that result can differ by chain. SIWE proves control of an account at signing time; it does not prove a legal name, enduring identity, account safety, or authorization to every resource.
+
+Implementations must bind the request to the actual origin and invalidate each nonce after one use. Broad, long-lived messages enable phishing and replay, while a compromised web session remains compromised after login just as with passwords. SIWE removes password storage and lets users authenticate across services, but wallets, frontend code, RPC access, and session cookies remain trust boundaries. Sensitive actions should request specific authorization rather than treating login as blanket consent.

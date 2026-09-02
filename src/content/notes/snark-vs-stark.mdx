@@ -1,0 +1,13 @@
+---
+title: "SNARK vs STARK"
+summary: "Two ZK proof systems: SNARKs are smaller; STARKs need no trusted setup."
+cluster: crypto
+status: budding
+---
+**SNARK** and **STARK** name broad families of succinct proof systems, not single algorithms. Succinct non-interactive arguments grew from 1990s proof research; practical zk-SNARKs advanced through work by many researchers, including the 2016 Groth16 construction. Eli Ben-Sasson and collaborators introduced STARKs publicly in 2018. Zcash deployed SNARKs in 2016, while StarkEx began settling proofs on Ethereum in 2020.
+
+A SNARK compresses a computation into algebraic relations checked with elliptic-curve pairings or polynomial commitments. Systems such as Groth16 produce very small proofs and cheap on-chain verification, but require a circuit-specific trusted setup. Newer SNARKs can use universal setups or transparent commitments, so “SNARK” does not always imply trusted setup.
+
+A STARK represents execution as a trace, commits to polynomial evaluations, and uses probabilistic low-degree testing plus [[hash-function|hashes]]. It is transparent—public randomness replaces a trusted ceremony—and relies mainly on hash assumptions, which are considered more resistant to quantum attacks. Proofs are generally larger and Ethereum verification can cost more.
+
+Both families support [[zero-knowledge-proof|zero knowledge]] when configured to hide witnesses, and both can power [[zk-rollup|ZK rollups]]. The practical choice also depends on prover time, recursion, hardware, audit maturity, data availability, and which verification operations the destination network supports.

@@ -1,0 +1,13 @@
+---
+title: "Energy cost argument"
+summary: "PoW energy use as environmental and social critique of blockchains."
+cluster: meta
+status: budding
+---
+Proof-of-work mechanisms trace to Cynthia Dwork and Moni Naor’s 1992 proposal to price abusive computation; Adam Back’s 1997 Hashcash applied a related hash puzzle to email spam, and Markus Jakobsson and Ari Juels introduced the “proof of work” term in 1999. Bitcoin made [[proof-of-work|PoW]] economically and environmentally salient after 2009 by attaching newly issued coins and transaction fees to repeated SHA-256 computation. Ethereum adopted PoW at launch in 2015, then replaced it with proof of stake in the September 2022 Merge.
+
+In PoW, miners vary block-header inputs until a hash falls below a network target. Most attempts fail, but their aggregate cost makes rewriting history expensive: an attacker must acquire hardware and sustain enough electricity use to compete with honest [[hashrate]]. The protocol adjusts [[difficulty-adjustment|difficulty]] so efficiency gains or additional miners generally increase total competition rather than permanently lowering work per block. Electricity use is therefore part of the security budget, not a side effect required to execute each transaction.
+
+The environmental claim has distinct components. Total energy demand can raise emissions where marginal generation is carbon-intensive, create local grid and noise burdens, and turn specialised hardware into electronic waste. Energy consumption alone does not determine emissions, however: location, timing, generation mix, curtailment, and displaced demand matter. Per-transaction division is also technically misleading because miners secure blocks and issuance collectively; adding one transaction usually does not cause a proportional increase in mining.
+
+[[proof-of-stake|PoS]] substitutes capital at risk and slashing for external computation. Ethereum’s switch removed mining and reduced its estimated direct electricity demand by well over 99%, while leaving validator servers and broader infrastructure costs. The tradeoff is not “energy versus no cost”: PoS relies on stake distribution, validator incentives, and social coordination during exceptional failures. Bitcoin retains PoW, so arguments over whether its censorship resistance and settlement function justify its resource use remain normative as well as technical.

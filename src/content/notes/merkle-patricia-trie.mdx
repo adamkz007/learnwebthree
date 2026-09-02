@@ -1,0 +1,13 @@
+---
+title: "Merkle Patricia trie"
+summary: "Ethereum's authenticated key-value tree for accounts and storage."
+cluster: chain
+status: evergreen
+---
+A **Merkle Patricia trie (MPT)** is Ethereum's authenticated key-value structure. Patricia tries trace to Donald Morrison's 1968 PATRICIA algorithm, while Ralph Merkle introduced hash trees in the late 1970s. Ethereum combined these pre-blockchain ideas in its 2015 mainnet design.
+
+Keys are converted into hexadecimal-nibble paths. Branch, extension, and leaf nodes compress shared prefixes and navigate to values. Each encoded node is embedded directly when small or referenced by its [[keccak-256]] hash when larger, so changing a value propagates to a new root like a [[merkle-tree]] commitment.
+
+Ethereum's execution layer uses tries for the [[world-state]], each contract's storage, transactions, and receipts. The state trie maps hashed addresses to encoded account records; account records then include storage roots and code hashes. A proof supplies the nodes along a key's path so a verifier can check membership or absence against a trusted root.
+
+MPTs support authenticated updates and proofs, but their irregular node layout causes random database access, storage overhead, and implementation complexity. Trie roots prove consistency, not data availability. Ethereum research has pursued alternative authenticated structures, so the MPT should be understood as the historical execution-state design rather than the only possible blockchain tree.

@@ -1,0 +1,13 @@
+---
+title: "Custodial vs self-custody"
+summary: "Exchange holds keys vs you hold keys — not your keys, not your coins."
+cluster: infra
+status: budding
+---
+**Custody** answers who can authorize movement of an asset. Bitcoin's 2009 design made direct key ownership practical, while hosted exchanges soon offered account-based custody; Ethereum inherited the same distinction at its 2015 launch. Neither model is unique to one network, and hybrid smart-contract arrangements complicate the simple “your keys or theirs” split.
+
+With **custodial** service, an exchange or institution controls the signing keys and records the user's claim in its internal ledger. Recovery, compliance, and transaction screening are handled by the operator. The user avoids direct key management but accepts counterparty risk: withdrawals can be delayed, censored, hacked, or lost through insolvency, and an account balance may not correspond to segregated on-chain assets.
+
+With **self-custody**, the user controls a private key or an account whose authorization policy they control. A [[wallet]] may derive keys from a [[seed-phrase-bip39|seed phrase]], store them in hardware, or use a multisignature or recoverable smart account. The network accepts valid signatures without an intermediary, but theft, malicious approvals, lost backups, and mistaken irreversible transactions fall on the user.
+
+Control is often partial. A self-custodied wallet can still hold centrally issued [[stablecoins]] that an issuer can freeze, use an upgradeable protocol, or depend on a hosted interface and [[rpc-centralisation|RPC provider]]. Conversely, institutional custody may use distributed key shares and strict withdrawal policies. Evaluate each layer separately: key control, asset issuer, contract administration, recovery process, and service solvency. Self-custody removes one custodian; it does not remove every trust dependency.

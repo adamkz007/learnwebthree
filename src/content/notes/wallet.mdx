@@ -1,0 +1,13 @@
+---
+title: "Wallet"
+summary: "Software or hardware that holds keys and signs transactions."
+cluster: infra
+status: evergreen
+---
+A **wallet** is the software and hardware used to control blockchain accounts. Early Bitcoin clients combined a node, key store, and transaction interface after Bitcoin launched in 2009; Ethereum wallets adapted the model for accounts and [[smart-contract|contract]] calls from 2015. Products such as MetaMask, launched by Consensys in 2016, made browser-based Ethereum access common, but no single company originated the general wallet concept.
+
+For an [[eoa|externally owned account]], the wallet creates or imports a private key, derives its [[key-to-address|address]], constructs a transaction, and produces a [[digital-signature|signature]]. It then sends the signed bytes through [[json-rpc|JSON-RPC]]. The assets are recorded in blockchain state, not “inside” the wallet; restoring the same key in another compatible wallet restores control.
+
+Wallets differ in where signing authority lives. A software wallet stores encrypted key material on a computer or phone. A hardware wallet keeps the key in a dedicated device and displays signing details. Custodial wallets let a provider sign, while smart-contract wallets can enforce multisignature, spending limits, batching, or recovery rules. A [[seed-phrase-bip39|seed phrase]] is one backup mechanism, not the definition of a wallet.
+
+Security depends on the whole signing path. Hardware cannot protect against approving a malicious contract when its display is unclear; browser extensions can be phished; RPC providers can misreport simulations; recovery schemes introduce guardians or administrators. Verify destination, network, amount, and calldata where possible, isolate high-value keys, test recovery before funding, and revoke unnecessary token approvals. Convenience features change trust assumptions even when the user technically retains a key.

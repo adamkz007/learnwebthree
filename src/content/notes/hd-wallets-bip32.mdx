@@ -1,0 +1,13 @@
+---
+title: "HD wallets (BIP-32)"
+summary: "Derive many key pairs from one master seed along a tree path."
+cluster: crypto
+status: budding
+---
+**Hierarchical deterministic (HD) wallets** derive a tree of keys from one seed. Pieter Wuille proposed BIP-32 for Bitcoin in 2012, replacing wallets that had to back up many independently generated keys. Ethereum wallets later adopted the same derivation machinery, commonly fed by a [[seed-phrase-bip39|BIP-39 seed]].
+
+BIP-32 applies HMAC-SHA512 to create a master private key and chain code. Each child derivation combines parent material, an index, and the chain code to produce a new key and chain code. A path such as `m/44'/60'/0'/0/0` records successive indexes; `60` is Ethereum's registered coin type.
+
+Normal derivation can generate child public keys from an extended public key without exposing private keys, useful for watch-only wallets. Hardened derivation, marked with an apostrophe, incorporates the parent private key and blocks that capability. It also prevents a leaked child private key plus parent extended public key from revealing the parent private key.
+
+One backup can reproduce many [[key-to-address|addresses]], but software must agree on the path and account-discovery rules. An extended public key leaks the branch's addresses and transaction history, while a master private key or seed compromises every descendant. BIP-32 organizes keys; it does not secure storage or recover an unknown derivation path.

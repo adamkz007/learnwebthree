@@ -1,0 +1,14 @@
+---
+title: "Digital signature"
+summary: "Cryptographic proof that the holder of a private key approved a message."
+cluster: crypto
+status: evergreen
+widget: SignatureDemo
+---
+A **digital signature** proves that someone controlling a private key approved a particular message. Signature research grew from Diffie and Hellman's 1976 public-key proposal; RSA provided an early practical construction in 1977, and modern schemes followed. Bitcoin first deployed signatures in a major blockchain in 2009; Ethereum launched in 2015 with [[ecdsa-secp256k1|ECDSA on secp256k1]].
+
+A signer hashes or otherwise encodes a message, then combines it with the private key and scheme-specific randomness to produce a signature. A verifier uses the public key, message, and signature to test a mathematical relation. Verification establishes key authorization and message integrity, but not the signer's legal identity or whether the signer understood the request.
+
+For Ethereum [[transaction|transactions]], signature values let nodes recover the sender's public key and therefore the originating [[eoa|EOA]]. Chain-aware signing prevents valid transactions from one network being replayed on another. Wallets also sign off-chain messages; structured formats such as [[eip-712]] reduce ambiguity compared with opaque byte strings.
+
+Signatures fail operationally when private keys leak, nonce randomness is biased, encodings are malleable, or users sign misleading data. They do not encrypt the message. Hardware wallets and explicit domain separation reduce risk, but the verifier must still reconstruct exactly the bytes that were signed.

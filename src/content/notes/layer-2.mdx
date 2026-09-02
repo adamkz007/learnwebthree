@@ -1,0 +1,13 @@
+---
+title: "Layer 2"
+summary: "Execute off L1; anchor security and data to L1."
+cluster: scaling
+status: evergreen
+---
+**Layer 2** describes protocols built above a base blockchain that move repeated activity away from it while retaining some security relationship to the base layer. Layered payment systems predate Ethereum: Joseph Poon and Thaddeus Dryja published the Bitcoin Lightning Network paper in January 2016 after earlier payment-channel work. On Ethereum, Plasma by Poon and Vitalik Buterin in August 2017 and later [[rollup|rollups]] shaped modern L2 usage.
+
+An Ethereum L2 executes or coordinates transactions outside L1, then commits results on Ethereum. A rollup also publishes enough [[data-availability|data]] and a fraud or validity mechanism for L1 to enforce the state transition. State channels instead rely on participant signatures and use L1 mainly for opening, disputes, and settlement.
+
+The label is not a guarantee. A [[sidechain]] has its own consensus and bridge security, so many researchers do not classify it as L2 even when marketing does. Production adoption also came in stages: Loopring 3.0 deployed on Ethereum mainnet in December 2019, while Optimism and Arbitrum opened general-purpose Ethereum rollups in 2021.
+
+Lower fees come from amortizing L1 work, with new risks. Users may depend on a centralized sequencer for ordering and liveness, bridge contracts for deposits, proof systems for correctness, and accessible data for independent exits. A useful assessment asks whether users can force inclusion or withdraw during operator failure, what delay finality requires, and which parts inherit Ethereum security versus rely on separate keys or committees.

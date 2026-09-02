@@ -1,0 +1,13 @@
+---
+title: "Block time and difficulty"
+summary: "Target interval between blocks; difficulty adjusts to hit the target."
+cluster: chain
+status: budding
+---
+**Block time** is the interval between produced blocks; **difficulty** is a proof-of-work parameter controlling how hard block production is. Hashcash-style puzzles predated blockchains, but Bitcoin combined automatic difficulty adjustment with a target average interval at its 2009 launch. Ethereum used a related mechanism from 2015 until the 2022 Merge.
+
+In Bitcoin, a [[block-header]] hash must be numerically below a target. Lower targets mean higher difficulty and fewer successful hashes per unit of work. The protocol recalculates the target every 2,016 blocks from elapsed time, bounded to limit abrupt changes, aiming for roughly ten minutes per block as total [[hashrate]] varies.
+
+Individual arrivals remain random, so ten minutes is an expectation rather than a schedule. Ethereum proof of work targeted much shorter intervals and adjusted difficulty more frequently. After the Merge, Ethereum no longer uses mining difficulty: proof-of-stake slots occur every 12 seconds, though a slot can be empty.
+
+Shorter intervals reduce apparent latency but give blocks less time to propagate, increasing competing tips and centralisation pressure on slower nodes. Difficulty stabilises issuance timing; it does not guarantee transaction inclusion, exact timestamps, or [[finality]]. Sudden hashrate changes can also make blocks temporarily faster or slower until adjustment catches up.

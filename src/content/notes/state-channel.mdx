@@ -1,0 +1,13 @@
+---
+title: "State channel"
+summary: "Two parties sign state updates off-chain; settle on-chain if needed."
+cluster: scaling
+status: budding
+---
+A **state channel** lets a fixed set of participants update an application state off-chain by exchanging signed messages, while retaining an on-chain contract for deposits, disputes, and final settlement. Payment channels are the simpler predecessor: Bitcoin developers discussed replacement-based channels as early as 2011, and Joseph Poon and Thaddeus Dryja published the Lightning Network paper in January 2016.
+
+Ethereum generalized the idea beyond payments. Jeff Coleman described generalized state channels in 2015, Raiden development began that year for Ethereum payments, and later projects such as Counterfactual formalized reusable channel frameworks in 2018. These were application protocols, not one canonical EIP; adoption remained specialized rather than becoming a single network-wide deployment.
+
+Participants lock assets on-chain, then sign successively numbered states. Most updates cost no on-chain [[gas]]. When everyone cooperates, they submit the latest agreed state or close jointly. If someone disappears or broadcasts an old state, the other party uses a dispute window to present a newer signature, after which the contract settles.
+
+Channels provide high throughput and privacy from the base chain, but require known participants, locked liquidity, and online monitoring during disputes. They do not suit arbitrary users joining shared state as naturally as a [[rollup]]. Liveness can fail when a counterparty withholds a signature, and a user who misses the challenge deadline may lose funds. Watchtowers can monitor on a user’s behalf, shifting availability trust to another service without giving it authority to invent valid signatures.

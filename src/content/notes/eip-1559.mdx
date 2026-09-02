@@ -1,0 +1,14 @@
+---
+title: "EIP-1559"
+summary: "Base fee (burned) + priority fee (to validator); fee adjusts with demand."
+cluster: ethereum
+status: evergreen
+widget: FeeMarket
+---
+EIP-1559 redesigned Ethereum’s transaction fee market. Vitalik Buterin, Eric Conner, Rick Dudley, Matthew Slipper, Ian Norden, and Abdelhamid Bakhta authored the proposal in April 2019. It was tested on public testnets before activation on Ethereum mainnet in the London upgrade at block 12,965,000 on 5 August 2021. This predates the Merge, so miners initially received tips; [[validator|validators]] have received them since 15 September 2022.
+
+Each block has a protocol-computed **base fee**. Blocks target 50% of the hard [[gas-limit-price|gas limit]] and may expand during bursts. If the preceding block uses more than the target, the next base fee rises; if it uses less, the fee falls, with bounded per-block change. Transactions specify a maximum total fee and maximum priority fee. The base fee is burned, the priority fee goes to the proposer, and unused allowance is not charged.
+
+The design gives wallets a predictable current reserve price rather than forcing every user to guess a first-price auction bid. Elastic block capacity absorbs short demand spikes, while the adjusting base fee pushes sustained demand back toward target. The burn also links ETH supply to blockspace use, but reducing issuance was a consequence, not the fee mechanism’s only purpose.
+
+EIP-1559 does not guarantee low or exact fees. When demand exceeds capacity, the base fee can remain high and users still compete through tips or timing. Proposers can receive other value, including [[mev|MEV]], and off-chain agreements are possible. The policy can make ETH net deflationary during heavy use, but supply outcome also depends on issuance; “every transaction makes ETH deflationary” is incorrect.

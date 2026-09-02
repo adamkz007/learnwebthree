@@ -1,0 +1,13 @@
+---
+title: "SHA-256"
+summary: "Bitcoin's hash function; 256-bit output from the SHA-2 family."
+cluster: crypto
+status: budding
+---
+**SHA-256** is a 256-bit [[hash-function]] in the SHA-2 family, designed by the US National Security Agency and published by NIST in 2001. It predates blockchains by years. Satoshi Nakamoto adopted it for Bitcoin's 2009 launch, making it the first widely deployed blockchain hash primitive; Ethereum later chose [[keccak-256]] instead.
+
+The algorithm pads a message, divides it into 512-bit blocks, and updates eight 32-bit state words through 64 compression rounds per block. Rotations, shifts, additions, and Boolean functions produce diffusion and the [[avalanche-effect]]. The final eight words form the 256-bit digest.
+
+Bitcoin commonly applies SHA-256 twice, called SHA-256d. Block headers are double-hashed for [[proof-of-work]], and legacy transaction identifiers are double-hashes of serialized transactions. Bitcoin also combines SHA-256 with RIPEMD-160 during older address construction and uses it inside its [[merkle-tree]].
+
+No practical break of full SHA-256 is known, but its guarantees have limits. Collision search has a generic cost near 2^128, while preimage search is near 2^256. SHA-256 does not hide low-entropy inputs, authenticate a sender, or encrypt content; protocols need salts, [[digital-signature|signatures]], or encryption for those jobs.

@@ -1,0 +1,13 @@
+---
+title: "Seed phrase (BIP-39)"
+summary: "Human-readable backup of a wallet master secret as 12–24 words."
+cluster: crypto
+status: budding
+---
+A **seed phrase** is a human-readable encoding of wallet entropy. Marek Palatinus, Pavol Rusnak, Aaron Voisine, and Sean Bowe proposed BIP-39 for the Bitcoin ecosystem in 2013. It became common across Bitcoin and later Ethereum wallets, although it is an application convention rather than a rule enforced by either blockchain.
+
+BIP-39 appends a checksum to 128–256 bits of entropy, splits the result into 11-bit indexes, and maps those indexes to a 2048-word language list. This produces 12–24 words. PBKDF2-HMAC-SHA512 then combines the mnemonic and an optional passphrase through 2048 iterations to produce a 512-bit seed, which an [[hd-wallets-bip32|HD wallet]] can expand into many keys.
+
+The words encode entropy; they do not directly list private keys or identify a network. The same mnemonic, passphrase, derivation path, and wallet rules reproduce the same [[key-to-address|addresses]]. A wrong but valid passphrase silently creates a different wallet, which makes passphrase recovery difficult.
+
+BIP-39's usability is also its main risk. Anyone who copies the phrase can derive the wallet, while loss of every backup makes recovery impossible. Photos, cloud notes, and online forms expose it to malware and account compromise. The standard's modest PBKDF2 cost does not protect a weak user-chosen mnemonic, so wallets must generate entropy securely.

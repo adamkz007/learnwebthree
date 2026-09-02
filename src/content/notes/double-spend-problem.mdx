@@ -1,0 +1,13 @@
+---
+title: "Double-spend problem"
+summary: "Spending the same coin twice without a trusted central authority."
+cluster: distributed
+status: evergreen
+---
+The **double-spend problem** is the risk that one digital unit is transferred to two recipients. Earlier digital-cash systems, including David Chaum's work from the 1980s, usually relied on an issuer or bank to detect duplicate serial numbers. The difficult case is preventing duplicates without a trusted central authority.
+
+Satoshi Nakamoto's Bitcoin design addressed that case in 2008 and deployed it in 2009. Transactions spend entries in the [[utxo-model|UTXO set]], while [[proof-of-work]] and [[consensus]] order conflicting spends into one canonical chain. The first spend in that history consumes the output; later attempts are invalid.
+
+Ethereum launched in 2015 with an [[account-model]]. A sender's balance and sequential nonce constrain valid transactions, and consensus again selects one ordering. Merchants wait for confirmations or [[finality]] because two valid-looking branches can temporarily contain different spends before a [[fork-and-reorg|reorg]] resolves them.
+
+The problem is managed through economic and protocol assumptions, not made mathematically impossible. An attacker with enough mining power or stake may reorganise recent history, and recipients accepting unconfirmed payments bear greater risk. Network partitions, weak finality, or bridge accounting can create related duplication even when the base ledger remains internally consistent.

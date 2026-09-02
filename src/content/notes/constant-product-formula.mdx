@@ -1,0 +1,14 @@
+---
+title: "Constant product formula"
+summary: "x × y = k — the Uniswap v2 pricing curve."
+cluster: apps
+status: budding
+widget: AmmCurve
+---
+The **constant-product formula** prices trades by maintaining \(x \times y = k\), where \(x\) and \(y\) are a pool's two token reserves. Vitalik Buterin discussed on-chain automated market makers using this curve in 2016, and Hayden Adams implemented it in Uniswap, launched on Ethereum in November 2018. Uniswap v2, launched in May 2020, established the familiar two-[[erc-20|ERC-20]] form.
+
+To buy token \(y\), a trader adds token \(x\). The contract calculates how much \(y\) can leave while keeping the product at least as large after fees. The reserve ratio gives the pool's marginal price, but each unit purchased makes the next unit more expensive. This **price impact** grows nonlinearly with trade size relative to reserves.
+
+Fees slightly increase \(k\) for existing [[liquidity-pool|liquidity providers]] because the full input enters the reserves while only the fee-adjusted amount determines output. Arbitrageurs trade whenever the pool ratio differs from external markets, moving the on-chain price back toward them. The contract does not know a correct external price; it only applies its curve.
+
+Deep reserves reduce slippage but require more capital. The curve always offers a quote, even when an asset's external value collapses, so LPs can be left holding the failing side and experience [[impermanent-loss|impermanent loss]]. Transaction ordering also enables [[front-running|sandwich attacks]] against loose slippage limits. Constant product is simple and auditable, not universally efficient: stable-asset and concentrated-liquidity AMMs use different curves to allocate capital around selected prices.

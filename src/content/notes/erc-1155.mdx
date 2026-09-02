@@ -1,0 +1,13 @@
+---
+title: "ERC-1155"
+summary: "Multi-token standard: fungible and non-fungible in one contract."
+cluster: contracts
+status: budding
+---
+**ERC-1155** is a multi-token interface in which one [[smart-contract]] can manage fungible units, unique items, and intermediate cases under separate token IDs. Witek Radomski, Andrew Cooke, Philippe Castonguay, James Therien, Eric Binet, and Ronan Sandford submitted EIP-1155 on 17 June 2018. It reached Final status in June 2019 after development around Enjin’s Ethereum gaming ecosystem, its earliest major adopter.
+
+Balances are keyed by both owner and token ID. A single call can transfer or query several IDs, reducing duplicated bytecode, event overhead, and transactions compared with deploying many [[erc-20|ERC-20]] or [[erc-721|ERC-721]] contracts. Supply and divisibility remain implementation choices: an ID with supply one can behave as an NFT, while another ID in the same contract can have many interchangeable units.
+
+Safe transfers call a receiver hook when the destination is a contract, allowing it to accept or reject tokens. Batch operations improve efficiency but also increase the amount of state and external behavior touched by one call. Implementations must update balances correctly, validate acceptance responses, and account for [[reentrancy]] around receiver callbacks.
+
+The standard defines transfer and approval mechanics, not asset quality or metadata permanence. Operator approval covers every ID owned by a user in that contract, so a compromised marketplace can move the whole collection rather than one token. Centralized metadata, minting roles, pausing, and [[proxy-upgradeability|upgrade]] keys remain separate trust assumptions. ERC-1155 is useful when shared administration and batching are desirable; it is not automatically safer merely because it uses fewer contracts.

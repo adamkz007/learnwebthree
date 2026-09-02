@@ -1,0 +1,13 @@
+---
+title: "Gas"
+summary: "Unit measuring computation and storage cost on Ethereum."
+cluster: ethereum
+status: evergreen
+---
+Gas is Ethereum’s unit for metering execution and storage, separate from ETH, the asset used to pay the bill. The mechanism was part of Vitalik Buterin’s 2013 design and Gavin Wood’s 2014 Yellow Paper, then activated with Ethereum Frontier on 30 July 2015. Opcode prices have since changed through network upgrades as resource costs and abuse patterns became clearer.
+
+Every [[evm|EVM]] operation has a gas charge: simple arithmetic is cheap, while persistent storage writes and some cryptography cost much more. A transaction provides a [[gas-limit-price|gas limit]]. Execution subtracts charges until it finishes or runs out; an out-of-gas failure reverts state changes but pays for the computation already performed. Unused gas is returned to the sender.
+
+The fee is broadly `gas used × effective gas price`. Since [[eip-1559|EIP-1559]] activated on Ethereum mainnet on 5 August 2021, that price combines a protocol base fee, which is burned, and a priority fee paid to the block proposer. A wallet may set a higher maximum fee, but it does not necessarily spend that maximum.
+
+Gas simultaneously prevents infinite computation, prices scarce block capacity, and limits how much work fits in a block. It does not measure elapsed time exactly: prices approximate burden on all nodes and can be repriced by upgrades. A low-gas algorithm can still be unsafe, and a reverted transaction can still be expensive. Fees also depend on demand for blockspace, so identical code may cost the same gas but very different amounts of ETH or fiat over time.

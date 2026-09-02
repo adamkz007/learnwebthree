@@ -1,0 +1,13 @@
+---
+title: "Proxy upgradeability"
+summary: "Delegatecall to logic contract; swap implementation address to upgrade."
+cluster: contracts
+status: budding
+---
+An upgradeable **proxy** keeps user-facing state and address in one contract while executing logic from a separate implementation through [[call-delegatecall-staticcall|delegatecall]]. Informal proxy designs appeared soon after Ethereum launched, enabled by `DELEGATECALL` in the 2016 Homestead upgrade. OpenZeppelin popularized structured upgrade patterns before a common storage-slot standard existed.
+
+Santiago Palladino and Francisco Giordano proposed EIP-1967 in April 2019 to standardize implementation and admin storage slots; it was finalized in November 2019. The EIP does not make contracts upgradeable by itself. It prevents those metadata slots from colliding with ordinary Solidity storage and lets tools identify proxies. Other patterns, including transparent proxies and UUPS-style implementations, decide where upgrade authorization and logic live.
+
+Users call the proxy, whose fallback delegatecalls the current implementation. Because execution writes into proxy storage, every implementation must preserve compatible variable layout. An authorized upgrade changes the implementation address while balances and other state remain at the proxy.
+
+This repairs some [[immutability-tradeoffs|immutability]] problems but introduces stronger governance assumptions. A compromised admin can install code that drains assets; a bad upgrade can corrupt storage; an uninitialized proxy can be seized; and removing or reordering variables can reinterpret existing values. Timelocks, multisignature control, initialization locks, storage-layout checks, and public upgrade procedures reduce risk. They do not make a proxy trustless: users ultimately rely on whoever can change its code and on any mechanism meant to constrain that authority.

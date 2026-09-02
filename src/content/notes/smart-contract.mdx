@@ -1,0 +1,15 @@
+---
+title: "Smart contract"
+summary: "Program deployed on-chain with persistent state and public bytecode."
+cluster: contracts
+status: evergreen
+---
+**Smart contracts** are autonomous programs on [[ethereum|Ethereum]]. Anyone can call public functions; code is immutable unless [[proxy-upgradeability|proxy patterns]] are used.
+
+Nick Szabo introduced the term “smart contract” in 1994 for agreements expressed and enforced through software, two decades before Ethereum. His examples were broader than blockchain programs. Vitalik Buterin’s 2013 Ethereum proposal made general-purpose contracts a core network feature, and the first public Ethereum network, Frontier, launched on 30 July 2015.
+
+On Ethereum, a contract is an account containing [[opcodes-bytecode|EVM bytecode]] and persistent storage. A transaction or another contract supplies calldata; the [[evm|EVM]] executes the selected function deterministically, charges [[gas]], updates state, and may call other contracts or emit logs. Deployment runs initialization code once and stores the runtime code at a new address.
+
+“Autonomous” does not mean self-starting or aware of off-chain events. A contract runs only when a transaction or call reaches it, and external facts must arrive through an [[oracle-problem|oracle]]. Public execution makes results auditable, but also exposes logic and pending transactions to adversaries.
+
+The main safety assumptions sit around the code, not just inside it: compiler correctness, privileged keys, oracle integrity, and the behavior of contracts called during execution. Runtime code is normally immutable, so defects can be permanent; [[proxy-upgradeability|proxies]] permit repairs but replace code immutability with trust in an upgrade process.

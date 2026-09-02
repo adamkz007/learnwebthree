@@ -1,0 +1,13 @@
+---
+title: "Block"
+summary: "A batch of transactions plus metadata (the header)."
+cluster: chain
+status: evergreen
+---
+A **block** is a protocol-defined batch of ordered data added as one unit to a blockchain. Hash-linked batches appeared in Haber and Stornetta's 1990s timestamping work; Bitcoin deployed transaction blocks on a permissionless network in 2009. Ethereum introduced blocks containing programmable state transitions in 2015.
+
+The [[block-header|header]] carries compact metadata and commitments, while the body carries [[transaction|transactions]] and sometimes other consensus objects. A producer selects and orders transactions, computes resulting roots, and proposes the block. Every full [[node-types|node]] rechecks size, signatures, state transitions, and consensus rules before accepting it.
+
+Bitcoin miners compete to find proof of work for a candidate block. Current Ethereum assigns a [[validator]] to propose during a slot, while other validators attest to it. In both systems, producing a valid block does not guarantee permanence: competing blocks can lead to a [[fork-and-reorg]] until fork choice and [[finality]] resolve history.
+
+Blocks amortise consensus across many transactions and give history discrete checkpoints, but impose latency and capacity limits. A block can be valid while excluding or reordering transactions, and its timestamp is only constrained by protocol rules rather than acting as a precise external clock.

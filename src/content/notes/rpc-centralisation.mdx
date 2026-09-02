@@ -1,0 +1,13 @@
+---
+title: "RPC provider centralisation"
+summary: "Most users rely on Infura/Alchemy — censorship and privacy risks."
+cluster: infra
+status: budding
+---
+Ethereum clients have exposed [[json-rpc|JSON-RPC]] since the network's 2015 launch, but most wallets and apps do not operate their own [[node-types|node]]. Hosted services such as Infura, launched in 2016 and later acquired by Consensys, and Alchemy, founded in 2017, turned node access into managed infrastructure across Ethereum and other networks.
+
+An RPC provider can observe IP addresses, wallet queries, contract calls, and the timing of submitted [[transaction|transactions]]. It can rate-limit requests, omit data, lag behind the chain, or refuse to relay transactions. Even without malicious behavior, one outage or incorrect response can affect many unrelated apps that share the provider.
+
+TLS protects traffic in transit but does not make the provider trustless. Signed transactions cannot be altered without invalidating the [[digital-signature|signature]], yet they can be delayed or dropped. Read responses usually carry no compact proof that an ordinary wallet verifies, so a provider may present a false balance or simulation result unless the client cross-checks state.
+
+Mitigations have costs. A self-hosted full node improves verification and privacy from third-party providers but requires storage, bandwidth, maintenance, and careful remote access. Multiple independent providers improve availability and allow response comparison, although naive failover still leaks data to each provider. Light-client proofs and decentralized RPC markets reduce some trust, but their gateways, incentives, and implementation assumptions remain. Treat RPC as a security boundary: minimize logged identifiers, verify chain IDs, use diverse endpoints, and surface degraded service instead of silently trusting inconsistent data.

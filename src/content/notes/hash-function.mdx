@@ -1,0 +1,21 @@
+---
+title: "Hash function"
+summary: "A one-way fingerprint: same input always yields same output, but you cannot reverse it."
+cluster: crypto
+status: evergreen
+widget: HashPlayground
+---
+```mermaid
+flowchart LR
+  input["Input: any bytes"] --> hashFn["Hash function"]
+  hashFn --> digest["Fixed-size digest"]
+  digest -.->|"cannot reverse"| input
+```
+
+A **hash function** maps an arbitrarily long byte string to a fixed-size digest. Cryptographic hashing predates blockchains: Ralph Merkle's 1979 doctoral work formalised one-way hash constructions, building on earlier cryptographic research. Bitcoin made hashes a public consensus primitive in 2009, using [[sha-256]] for transaction identifiers, block commitments, and [[proof-of-work]]. Ethereum launched in 2015 using [[keccak-256]] for addresses, state structures, and EVM operations.
+
+A secure hash is deterministic and fast to evaluate, yet designed so that reversing a digest is infeasible ([[preimage-resistance]]) and finding two inputs with one digest is infeasible ([[collision-resistance]]). Its [[avalanche-effect]] makes a one-bit input change alter roughly half the output bits. Hashes do not encrypt data: there is no key and no decryption operation.
+
+Blockchains use digests as compact commitments. A [[block-header]] commits to its parent and to authenticated roots; a [[merkle-tree]] compresses many transaction hashes into one root; signatures usually sign a transaction digest rather than its full encoding. Nodes can therefore detect changed data by recomputing a small fixed-size value.
+
+These guarantees are computational, not absolute. Weak algorithms, small output sizes, ambiguous encodings, or low-entropy secrets can undermine them. Hashing a guessable password or vote without a random salt remains vulnerable to enumeration, even when the hash itself is strong.

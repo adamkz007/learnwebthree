@@ -1,0 +1,13 @@
+---
+title: "Gas limit and gas price"
+summary: "Block gas limit caps work per block; gas price is what you pay per unit."
+cluster: ethereum
+status: budding
+---
+Ethereum uses “gas limit” at both transaction and block level, while gas price determines the ETH paid per unit consumed. These controls were present when Ethereum Frontier launched on 30 July 2015. The fee fields changed when [[eip-1559|EIP-1559]] activated in the London upgrade on 5 August 2021; older legacy gas-price transactions remain valid.
+
+A transaction gas limit is the maximum execution budget, not the amount necessarily used. The sender must be able to cover that ceiling. Successful execution refunds unused gas; exhausting it reverts state changes while charging the entire limit. Basic ETH transfer has an intrinsic cost of 21,000 gas, while contract calls must estimate data and execution costs that can depend on current state.
+
+For a type-2 transaction, `maxFeePerGas` caps the total per-unit price and `maxPriorityFeePerGas` caps the proposer tip. The effective price is the base fee plus a priority fee, never exceeding the sender’s maximum. If the maximum is below the next block’s base fee, the transaction cannot be included. Wallet estimates are forecasts, not guarantees.
+
+The block gas limit bounds total [[evm|EVM]] work. Under EIP-1559, blocks target half that limit and may temporarily expand to the full limit; usage above or below target adjusts the next base fee. Thus “full blocks raise the base fee” is directionally correct, but the target—not merely the hard maximum—drives adjustment. Setting excess transaction gas does not make execution faster, and proposer ordering, contract state changes, or sudden demand can still invalidate an estimate.

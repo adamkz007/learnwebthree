@@ -1,0 +1,13 @@
+---
+title: "Decentralisation theatre"
+summary: "Decentralized branding with centralized control points."
+cluster: meta
+status: budding
+---
+“Decentralisation theatre” has no single accepted coiner; it is a critical label for systems whose branding overstates how widely control is distributed. Bitcoin made decentralisation operationally salient in 2009 by letting independent miners and nodes converge without a central ledger operator. Ethereum extended the claim to programmable applications after 2015, while the 2020–21 DeFi and DAO boom made the gap between protocol rhetoric and operational control especially visible.
+
+Decentralisation is not one property. Consensus may be spread across validators while software development, token ownership, governance, transaction ordering, data hosting, or user access remains concentrated. A protocol can therefore resist ledger rewriting yet still depend on a small team to upgrade contracts, on a multisig to pause withdrawals, or on a few delegates to pass governance proposals. These arrangements may be deliberate safety mechanisms, not deception, but they change who users must trust.
+
+The mechanisms are concrete. Upgradeable contracts commonly route calls through a proxy whose implementation can be replaced by an admin key. A multisig reduces dependence on one signer but can still be captured if its threshold is low or signers share an organisation. Many rollups inherit settlement security from Ethereum while a single operator orders and submits batches; [[sequencer-centralisation|L2 sequencers]] can then censor or delay users even if they cannot forge a valid state transition. Wallets also query hosted [[rpc-centralisation|RPC]] services, so a decentralised ledger may be reached through infrastructure that can filter requests or observe metadata.
+
+The useful test is not whether a project is simply “decentralised,” but which powers exist, who holds them, and how failure is contained. Timelocks, permissionless forced inclusion, diverse clients, transparent upgrade procedures, and credible key-removal plans reduce specific dependencies. They also trade speed and emergency response for harder capture, reflecting the scalability–security–decentralisation framing often called the [[blockchain-trilemma]]—a label widely popularised by Vitalik Buterin, though the underlying tradeoffs and their precise formulation predate that attribution.

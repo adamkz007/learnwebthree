@@ -1,0 +1,13 @@
+---
+title: "Function selector"
+summary: "First 4 bytes of Keccak-256(function signature)."
+cluster: contracts
+status: budding
+---
+A **function selector** is the first four bytes of Keccak-256 applied to a function’s canonical signature. For example, `transfer(address,uint256)` produces `0xa9059cbb`. The convention shipped with Ethereum’s contract [[abi|ABI]] at the network’s 2015 launch; it is not a separately proposed ERC.
+
+Canonical means the function name plus parenthesized parameter types with no spaces, return types, or parameter names. The selector prefixes ABI-encoded arguments in calldata. Solidity-generated dispatcher code compares those four bytes and jumps to the matching function; the [[evm|EVM]] itself does not know function names or enforce this dispatch pattern.
+
+Four bytes provide only 32 bits, so different signatures can share a selector. Compilers reject obvious collisions within one interface, but low-level routers and [[proxy-upgradeability|proxies]] may combine interfaces in ways that make collisions security-relevant. A selector also says nothing about which code lives at the destination address.
+
+Decoding tools use public signature databases to guess names from selectors, but several signatures may fit and private functions may be absent. Treat such labels as hints. Safe callers use a known [[abi|ABI]], verify the target contract, encode exact canonical types, and inspect success and return data rather than inferring intent from four bytes alone.

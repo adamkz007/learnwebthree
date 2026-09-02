@@ -1,0 +1,13 @@
+---
+title: "Receipts and event logs"
+summary: "After execution: status, gas used, and indexed logs for apps."
+cluster: ethereum
+status: budding
+---
+Transaction receipts and EVM logs are execution outputs intended for verification and indexing. Gavin Wood’s 2014 Yellow Paper specified receipts and logging opcodes, and they have been part of Ethereum mainnet since Frontier launched on 30 July 2015. Solidity later made logs easier to use through its `event` syntax; events are a language interface over protocol logs, not a separate consensus object.
+
+After a transaction executes, its receipt records fields such as success status, cumulative gas used, emitted logs, and a logs bloom filter. Contract-creation receipts also identify the created address. Receipts are committed by the block’s receipts root, so clients can verify their relationship to the canonical block even though receipt data is not part of contract storage.
+
+A contract emits a log with `LOG0` through `LOG4`: arbitrary data plus up to four indexed topics. Solidity normally uses the event signature hash as the first topic and ABI-encodes non-indexed values in the data field. Applications filter topics through [[json-rpc|JSON-RPC]], while indexers such as [[the-graph|The Graph]] transform logs into queryable application data.
+
+Contracts cannot read historical logs during EVM execution, so logs are unsuitable as on-chain state. They are cheaper than persistent storage because nodes need not expose them to contracts, but they still consume gas and require archival or indexing infrastructure for convenient access. A reverted call’s logs are discarded. Consumers must also handle chain reorganisations: a previously observed log can be removed, and finality requirements should match the application’s risk.

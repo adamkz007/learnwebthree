@@ -1,0 +1,13 @@
+---
+title: "Sidechain"
+summary: "Separate chain with its own validators; bridge assets to mainnet."
+cluster: scaling
+status: budding
+---
+A **sidechain** is a separate blockchain connected to another chain by a mechanism for moving or representing assets. Adam Back, Matt Corallo, Luke Dashjr, Mark Friedenbach, Gregory Maxwell, Andrew Miller, Andrew Poelstra, Jorge Timón, and Pieter Wuille published the influential “Enabling Blockchain Innovations with Pegged Sidechains” paper in October 2014, before Ethereum launched.
+
+The sidechain runs its own consensus, blocks, and state. Users lock or otherwise account for assets on the parent chain and receive corresponding assets on the sidechain; returning requires the bridge or peg to recognize the sidechain event. Blockstream’s federated Liquid network launched in October 2018 as an early production Bitcoin sidechain. Ethereum-connected examples later included Polygon’s PoS chain, launched as Matic mainnet in 2020.
+
+Unlike a [[rollup]], a sidechain generally does not post transaction data and a proof mechanism that lets the parent chain enforce every state transition. Its validator or federation set can censor, reorganize, or approve invalid withdrawals according to that chain’s own security rules. The parent chain mainly hosts the bridge contracts or assets.
+
+Lower fees and different execution rules therefore come with a separate security budget. Users trust sidechain consensus plus the [[bridges-wrapped-assets|bridge]], including validator keys, upgrade authority, and any custody committee. Labels are inconsistent—some projects market sidechains as [[layer-2|L2]]—so classification should follow the failure model: if Ethereum cannot recover correct state or exits when sidechain consensus fails, the system does not inherit rollup-level enforcement from Ethereum.

@@ -1,0 +1,13 @@
+---
+title: "call vs delegatecall vs staticcall"
+summary: "Three ways to invoke another contract with different context rules."
+cluster: contracts
+status: budding
+---
+`CALL`, `DELEGATECALL`, and `STATICCALL` execute another account’s code with different context rules. `CALL` was part of the original [[evm|EVM]] launched in July 2015. Vitalik Buterin proposed `DELEGATECALL` in EIP-7 in November 2015, activated at Homestead on 14 March 2016; Christian Reitwiessner proposed `STATICCALL` in EIP-214 in February 2017, activated at Byzantium on 16 October 2017.
+
+`CALL` runs the target’s code against the target’s storage, with the caller visible as `msg.sender`, and may transfer ETH. `DELEGATECALL` runs target code against the caller’s storage while preserving the original `msg.sender` and value. That separation of code from state powers [[proxy-upgradeability|proxies]] and reusable libraries. `STATICCALL` executes in the target context but marks the entire nested call frame read-only, reverting if it attempts a state change.
+
+All three are low-level message calls. They return a success flag and bytes rather than automatically propagating a revert, so unchecked results can silently continue after failure. Gas forwarding, fallback functions, and arbitrary return data add further edge cases; Solidity’s typed external calls wrap some of this behavior but do not remove it.
+
+The strongest assumption is about the code reached at runtime. A normal call can trigger [[reentrancy]], a delegatecall can overwrite critical storage or seize the caller entirely, and a static call can still consume gas or return misleading data. Restrict delegatecall targets, align proxy storage layouts, validate return data, and update state before handing control to untrusted contracts.
