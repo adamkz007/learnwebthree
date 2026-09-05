@@ -1,0 +1,13 @@
+---
+title: "Collateralised debt positions"
+summary: "Lock crypto collateral to mint stable or synthetic debt tokens."
+cluster: apps
+status: seedling
+---
+A **collateralised debt position** (CDP) locks on-chain assets to borrow another token—often a [[stablecoins|stablecoin]] pegged to fiat. MakerDAO's Dai, launched 2017, became the canonical Ethereum CDP: users deposit ETH (and later other collateral) into vaults, mint Dai against it, and face [[liquidation|liquidation]] if collateral value falls below thresholds.
+
+CDPs differ from order-book [[lending|lending]] markets: the protocol mints liability tokens rather than matching lenders. Governance sets collateral factors, liquidation penalties, and stability fees. Over-collateralisation absorbs volatility but ties capital efficiency to [[price-feeds|oracle]] quality.
+
+CDP stablecoins embed reflexivity: collateral crash triggers liquidations that sell collateral, further depressing prices—"death spiral" narratives for algorithmic designs, though over-collateralised models fail more slowly. Shutdown modules and emergency governance exist on major protocols.
+
+Compare CDP stablecoins to fiat-backed or [[algorithmic-stablecoins|algorithmic]] designs. CDPs are transparent on chain but depend on oracle and governance trust. Users monitor health factors, liquidation prices, and whether stability fees or DSR rates shift suddenly via [[governance-token|governance]] votes.

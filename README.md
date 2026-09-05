@@ -102,6 +102,9 @@ A **my concept** links to [[other-note]] and [[another-note|custom label]].
 | FeeMarket | eip-1559 |
 | AmmCurve | constant-product-formula |
 | RollupBatch | rollup |
+| SlippageCalculator | slippage |
+| KzgVisualizer | kzg-commitments |
+| ModularStackDiagram | ethereum-roadmap |
 
 Add a widget: create `src/components/widgets/MyWidget.tsx`, register in `WidgetRenderer.tsx`.
 

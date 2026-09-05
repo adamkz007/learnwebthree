@@ -1,0 +1,13 @@
+---
+title: "Concentrated liquidity"
+summary: "AMM liquidity placed within a price range for capital efficiency."
+cluster: apps
+status: seedling
+---
+**Concentrated liquidity** lets liquidity providers deposit assets only within a chosen price band on an [[automated-market-maker|AMM]] curve. Uniswap v3, launched May 2021, popularised the model: instead of spreading reserves across all prices ([[constant-product-formula|constant product]] from zero to infinity), LPs focus capital where they expect trading—earning more fees per dollar when price stays in range.
+
+In-range trades behave like a deeper pool with tighter [[slippage|slippage]]; out-of-range positions stop earning fees and become single-sided exposure until price re-enters the band. Active management—rebalancing ranges—creates labour and gas costs; passive LPs may underperform versus full-range v2 positions in trending markets.
+
+Concentrated liquidity intensifies [[impermanent-loss|impermanent loss]] dynamics within bands and enables **just-in-time liquidity** where sophisticated actors mint narrow ranges around imminent trades, capturing MEV-adjacent fees. Protocols add auto-rebalancing vaults to simplify UX at the cost of smart-contract risk.
+
+Evaluate concentrated pools for capital efficiency versus complexity: tick spacing, fee tiers, oracle needs for stable pairs, and whether interfaces show range status clearly. It is a capital structure innovation, not a replacement for arbitrage or secure token assumptions.

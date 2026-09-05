@@ -1,0 +1,13 @@
+---
+title: "Staking withdrawals (EIP-4895)"
+summary: "Protocol-enforced exit and partial withdrawal of staked ETH from the Beacon Chain."
+cluster: consensus
+status: seedling
+---
+**EIP-4895**, part of Ethereum's Shanghai/Capella upgrade in April 2023, enabled **staking withdrawals** from the [[beacon-chain|Beacon Chain]]. Before activation, validator deposits were one-way: 32 ETH entered the deposit contract with no protocol path out. Withdrawals completed the economic loop of [[proof-of-stake|proof of stake]], allowing validators to exit and spend rewards on the execution layer.
+
+Two withdrawal types exist. **Partial withdrawals** automatically skim excess balance above 32 ETH to the validator's execution address—typically accumulated rewards. **Full withdrawals** begin when a validator signals voluntary exit or is ejected; once the exit queue processes, the entire stake returns. A protocol queue rate-limits exits to preserve stability, so large exit waves take time.
+
+Withdrawals use execution-layer payload fields, not user transactions. The consensus layer processes withdrawal objects each block; the execution layer credits ETH to recipient addresses. This differs from users sending a "withdraw" transaction to a contract. Slashed or inactive validators may exit with reduced balances per [[staking-slashing|slashing]] and [[inactivity-leak|inactivity leak]] rules.
+
+Withdrawals changed staking economics and [[liquid-staking|liquid staking]] dynamics. Holders could finally redeem native stake without selling derivative tokens alone. Exit queues became a macro indicator during stress events. Liquid staking tokens still embed smart-contract and operator risk beyond raw protocol withdrawals. Evaluate whether exposure is direct validator stake, an LST, or a centralised exchange IOU.

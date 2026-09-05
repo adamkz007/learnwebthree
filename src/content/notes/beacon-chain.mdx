@@ -1,0 +1,13 @@
+---
+title: "Beacon Chain"
+summary: "Ethereum's proof-of-stake consensus layer that coordinates validators and finality."
+cluster: consensus
+status: budding
+---
+The **Beacon Chain** is Ethereum's proof-of-stake consensus layer, launched on 1 December 2020. It introduced validator deposits, [[attestation|attestations]], epoch-based finality, and the fork-choice rules ([[casper-ffg-lmd-ghost|Casper FFG and LMD-GHOST]]) that now secure the entire network. For nearly two years it ran parallel to the proof-of-work execution chain before the two merged.
+
+Validators lock 32 ETH in a deposit contract and receive duties each [[slots-and-epochs|slot and epoch]]: propose blocks, attest to heads and checkpoints, and occasionally serve on the [[sync-committee|sync committee]]. Rewards and penalties align participation with protocol rules; [[staking-slashing|slashing]] punishes double voting or surround violations. The Beacon Chain does not execute user smart contracts; it carries consensus payloads and, after the Merge, execution block headers and transactions by reference.
+
+Before the Merge, the Beacon Chain was a separate chain with its own state and empty execution payloads. After [[the-merge|the Merge]], one unified chain uses PoS for both ordering and energy profile, while the execution layer (historically "Eth1") processes transactions and EVM state. Withdrawals of staked ETH activated later via the Shanghai upgrade in April 2023 ([[withdrawals-eip4895|withdrawals]]).
+
+Understanding the Beacon Chain clarifies Ethereum's security model. Finality is economic—backed by staked ETH—not hash power. Upgrades often touch consensus first (fork logic, blob handling, validator caps). Light clients, rollups, and MEV infrastructure all anchor to beacon block roots. It is the coordination layer for everything else on Ethereum.

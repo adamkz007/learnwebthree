@@ -1,0 +1,13 @@
+---
+title: "EIP-1193 and EIP-6963 providers"
+summary: "JavaScript APIs for dapps to discover and connect to wallet providers."
+cluster: infra
+status: seedling
+---
+**EIP-1193** defines the **`ethereum` provider** interface—`request({ method, params })` for accounts, chain switching, and transaction signing—injected by browser wallets such as MetaMask. It standardised ad hoc `window.web3` patterns from early dapp development. Libraries like [[viem-wagmi|viem/wagmi]] wrap providers for typed access.
+
+**EIP-6963** (2023) adds **multi-wallet discovery**: each extension announces itself via events with name, icon, and UUID—so dapps let users pick among several installed wallets instead of fighting over one `window.ethereum` injection. It reduces conflicts when power users run MetaMask, Rabby, and Coinbase Wallet simultaneously.
+
+Providers translate dapp requests into wallet UI flows. They do not validate contract safety; users trust wallet simulations and warnings. [[rpc-centralisation|RPC endpoints]] may still be wallet-configured, affecting which chain state users see.
+
+Developers should implement EIP-6963 discovery with EIP-1193 requests, handle chain change events, and avoid assuming a single global provider. Mobile dapps often use [[walletconnect|WalletConnect]] instead of injection. Provider APIs evolve with new transaction types ([[eip-1559|EIP-1559]], [[eip-7702|EIP-7702]], typed data [[eip-712|EIP-712]]).

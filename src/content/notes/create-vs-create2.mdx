@@ -1,0 +1,13 @@
+---
+title: "CREATE vs CREATE2"
+summary: "Two EVM opcodes for deploying contracts with different address determinism."
+cluster: contracts
+status: budding
+---
+The EVM provides two contract-creation opcodes with different address formulas. **`CREATE`** derives the new address from the deployer's address and nonce, matching the formula for externally owned accounts. It has existed since Ethereum's 2015 launch. **`CREATE2`**, specified in EIP-1014 and activated in February 2019, derives the address from the deployer, a user-chosen salt, and the hash of the initialization bytecode.
+
+`CREATE` addresses are predictable if you know the deployer's current nonce but change if unrelated transactions increment that nonce first. This makes counterfactual deployment—promising an address before deployment—fragile. `CREATE2` enables **deterministic addresses**: the same deployer, salt, and init code always yield the same address regardless of nonce. Factories use this for minimal proxies, channel contracts, and known-ahead wallet addresses.
+
+Both opcodes run initialization bytecode once, persist returned runtime code at the computed address, and charge gas for code storage. Failed initialization reverts and leaves no contract. Security considerations differ: `CREATE2` enables redeployment attacks if init code can be changed while keeping the same address hash inputs; some reentrancy guards assume addresses are unique per deployment. Auditors check whether factories pin init code hashes and whether empty-destructed slots can be resurrected.
+
+[[contract-deployment|Contract deployment]] transactions on Ethereum use `CREATE` at the top level. Contracts that deploy other contracts choose the opcode in inline assembly or factory patterns. [[minimal-proxy-clones|Minimal proxy clones]] often sit behind `CREATE2` factories so many instances share one implementation at predictable addresses. When integrating with a counterfactual wallet or rollup contract, confirm which opcode was used and whether the address binding depends on nonce, salt, or init code hash.

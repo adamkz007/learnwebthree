@@ -1,0 +1,14 @@
+---
+title: "KZG commitments"
+summary: "Polynomial commitments that let nodes verify blob data with a short proof."
+cluster: crypto
+status: budding
+widget: KzgVisualizer
+---
+**KZG commitments** (Kate–Zaverucha–Goldberg) let a proposer commit to a polynomial—representing a large data blob—by publishing a short elliptic-curve point. Anyone with a trusted setup can later verify that a claimed evaluation of the polynomial is consistent with the commitment. Annette Kate, Gregory Zaverucha, and Ian Goldberg described the scheme in 2010. Ethereum adopted KZG for [[eip-4844-blobs|EIP-4844 blob]] commitments activated in March 2024.
+
+A blob's contents encode the coefficients of a polynomial. The proposer computes a commitment from those coefficients using structured reference string parameters from Ethereum's 2023 ceremony. Validators verify that the blob matches its commitment without downloading redundant proofs for every byte. This compact verification is what makes posting large rollup data in consensus blocks practical.
+
+KZG differs from [[merkle-tree|Merkle trees]] for this use case. Merkle proofs grow with log(n) per element; KZG supports constant-size proofs for polynomial evaluations and fits the erasure-coding layout of blob data. The tradeoff is a **trusted setup**: if every participant in the ceremony colluded or leaked toxic waste, they could forge false commitments. Ethereum's ceremony involved thousands of contributors; one honest participant suffices to secure the parameters.
+
+KZG underpins blob verification today and is planned for future [[data-availability-sampling|data availability sampling]] and [[danksharding|danksharding]] work. It does not prove that blob data is stored forever—[[data-availability|availability]] still depends on nodes downloading and retaining it during the retention window. When evaluating rollup security, KZG ensures commitments are binding; separate protocol rules ensure data was actually published and reachable.

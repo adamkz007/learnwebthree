@@ -1,0 +1,13 @@
+---
+title: "Coinbase transaction and block reward"
+summary: "The first tx in each block that mints new coins and pays the proposer."
+cluster: chain
+status: seedling
+---
+The **coinbase transaction** (coinbase tx) is the first [[transaction]] in a block, creating new coins and assigning them to the block producer's chosen address. Bitcoin's 2009 design allowed no prior input—pure issuance plus fees. Ethereum's execution payload similarly includes priority fees and, post-[[the-merge|Merge]], validator rewards routed through protocol rules rather than a single obvious "coinbase" field name in user tooling.
+
+**Block rewards** combine **issuance** (protocol inflation) and **fees** from included transactions. Bitcoin halved issuance on a schedule; Ethereum burned base fees after [[eip-1559|EIP-1559]] while paying tips and staking rewards separately. Miners formerly received full fees; validators now split MEV and priority flows with builders under [[proposer-builder-separation|PBS]].
+
+Coinbase outputs fund security incentives: hash power in PoW, stake in PoS. Analysing reward flows tracks miner/validator centralisation, pool dominance, and [[mev|MEV]] extraction. Some chains divert rewards to treasuries or community funds via protocol parameters.
+
+Coinbase transactions cannot be replayed from prior blocks—they are unique per block height. Exploit narratives rarely target coinbase directly but may manipulate fee markets or censorship to capture MEV adjacent to reward collection. Understanding issuance clarifies token supply models beyond [[tokenomics|tokenomics]] whitepapers.

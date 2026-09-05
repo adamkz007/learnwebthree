@@ -1,0 +1,13 @@
+---
+title: "Perpetuals and derivatives"
+summary: "On-chain contracts tracking asset prices with leverage and funding payments."
+cluster: apps
+status: seedling
+---
+**Perpetual swaps** are derivative contracts without expiry that track an underlying price via **funding rate** payments between long and short sides. BitMEX pioneered off-chain crypto perpetuals in 2016; on-chain versions on Ethereum (dYdX, GMX, Synthetix perps) emerged in the late 2010s–2020s, using [[oracle-problem|oracles]] and pooled collateral.
+
+Unlike spot [[automated-market-maker|AMM]] trades, perps let traders gain leveraged exposure without holding the asset—paying funding when their side is crowded. Liquidations enforce collateral ratios using [[price-feeds|price feeds]]; oracle delays or manipulation cause unfair [[liquidation|liquidations]] or insolvency cascades.
+
+On-chain perps face throughput and latency limits; many hybrid designs match orders off chain and settle on chain. Cross-margin and portfolio margin increase capital efficiency and correlation risk during stress. Perps dominate crypto volume relative to spot on many venues.
+
+Users should model funding, liquidation price, oracle source, and insurance fund mechanics. Perps are [[speculation-vs-utility|speculative]] instruments with [[regulatory-surface|regulatory]] attention distinct from spot tokens. Smart-contract upgrades and oracle governance remain centralisation levers.

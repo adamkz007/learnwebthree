@@ -264,7 +264,142 @@ Atomic notes for learning web3. Each note links densely to neighbours. **Tier 1*
 | UtxoVsAccount | utxo-model |
 | FeeMarket | eip-1559 |
 | AmmCurve | constant-product-formula |
+| SlippageCalculator | slippage |
 | RollupBatch | rollup |
+| SlippageCalculator | slippage |
+| KzgVisualizer | kzg-commitments |
+| ModularStackDiagram | ethereum-roadmap |
+
+---
+
+## Expansion notes (77 added)
+
+### Cryptographic primitives (new)
+
+| Slug | Title | Tier |
+|------|-------|------|
+| bls-signatures | BLS signatures | 2 |
+| schnorr-taproot | Schnorr and Taproot | 3 |
+| threshold-multisig-tss | Threshold signatures and TSS | 3 |
+| vrf | Verifiable random function | 2 |
+| vdf | Verifiable delay function | 3 |
+| kzg-commitments | KZG commitments | 2 |
+| fiat-shamir | Fiat–Shamir transform | 3 |
+| nullifiers-stealth-addresses | Nullifiers and stealth addresses | 3 |
+| mpc | Multi-party computation | 3 |
+
+### Distributed systems (new)
+
+| Slug | Title | Tier |
+|------|-------|------|
+| cap-theorem | CAP theorem | 3 |
+| flp-impossibility | FLP impossibility | 3 |
+| safety-vs-liveness | Safety vs liveness | 3 |
+| synchrony-assumptions | Synchrony assumptions | 3 |
+| nakamoto-consensus | Nakamoto consensus | 3 |
+| pbft-tendermint | PBFT and Tendermint | 3 |
+| eclipse-attack | Eclipse attack | 3 |
+| weak-subjectivity | Weak subjectivity | 3 |
+| peer-discovery-dht | Peer discovery and DHT | 3 |
+
+### Blockchain core (new)
+
+| Slug | Title | Tier |
+|------|-------|------|
+| coinbase-block-reward | Coinbase transaction and block reward | 3 |
+| uncle-ommer-blocks | Uncle and ommer blocks | 3 |
+| replace-by-fee | Replace-by-fee | 3 |
+| confirmations | Confirmations | 3 |
+| pruning-vs-archival | Pruning vs archival nodes | 3 |
+
+### Consensus mechanisms (new)
+
+| Slug | Title | Tier |
+|------|-------|------|
+| beacon-chain | Beacon Chain | 2 |
+| the-merge | The Merge | 2 |
+| randao | RANDAO | 2 |
+| sync-committee | Sync committee | 2 |
+| withdrawals-eip4895 | Staking withdrawals (EIP-4895) | 3 |
+| long-range-attack | Long-range attack | 3 |
+| inactivity-leak | Inactivity leak | 3 |
+| restaking-eigenlayer | Restaking and EigenLayer | 3 |
+
+### Ethereum and the EVM (new)
+
+| Slug | Title | Tier |
+|------|-------|------|
+| ethereum-roadmap | Ethereum roadmap | 2 |
+| verkle-trees-statelessness | Verkle trees and statelessness | 3 |
+| transient-storage-eip1153 | Transient storage (EIP-1153) | 3 |
+| access-lists-eip2930 | Access lists (EIP-2930) | 3 |
+| eip-7702 | EIP-7702 | 3 |
+| chain-id-eip155 | Chain ID (EIP-155) | 2 |
+| the-dao-fork | The DAO fork | 3 |
+
+### Smart contracts (new)
+
+| Slug | Title | Tier |
+|------|-------|------|
+| create-vs-create2 | CREATE vs CREATE2 | 2 |
+| storage-layout-slots | Storage layout and slots | 3 |
+| checks-effects-interactions | Checks-effects-interactions | 2 |
+| common-vulnerabilities | Common smart contract vulnerabilities | 2 |
+| minimal-proxy-clones | Minimal proxy clones | 3 |
+| diamond-eip2535 | Diamond standard (EIP-2535) | 3 |
+| erc-4626-vaults | ERC-4626 tokenized vaults | 3 |
+| erc-2612-permit | ERC-2612 permit | 3 |
+| formal-verification | Formal verification | 3 |
+
+### Scaling and L2 (new)
+
+| Slug | Title | Tier |
+|------|-------|------|
+| modular-vs-monolithic | Modular vs monolithic blockchain | 2 |
+| validium-volition | Validium and volition | 3 |
+| data-availability-sampling | Data availability sampling | 3 |
+| danksharding | Danksharding | 3 |
+| plasma | Plasma | 3 |
+| rollup-stacks-superchain | Rollup stacks and the Superchain | 3 |
+| shared-sequencing | Shared sequencing | 3 |
+| force-inclusion-escape-hatch | Forced inclusion and escape hatches | 3 |
+
+### DeFi and applications (new)
+
+| Slug | Title | Tier |
+|------|-------|------|
+| slippage | Slippage | 2 |
+| concentrated-liquidity | Concentrated liquidity | 3 |
+| perpetuals-derivatives | Perpetuals and derivatives | 3 |
+| cdp | Collateralised debt positions | 3 |
+| algorithmic-stablecoins | Algorithmic stablecoins | 3 |
+| yield-farming | Yield farming | 3 |
+| airdrops-vesting | Airdrops and vesting | 3 |
+| ve-tokenomics | Vote-escrow tokenomics | 3 |
+| rug-pull-wash-trading | Rug pulls and wash trading | 3 |
+
+### Wallets, RPC, storage (new)
+
+| Slug | Title | Tier |
+|------|-------|------|
+| hardware-wallets | Hardware wallets | 3 |
+| smart-contract-wallet-multisig | Smart contract wallet and multisig | 2 |
+| eip1193-eip6963-providers | EIP-1193 and EIP-6963 providers | 3 |
+| walletconnect | WalletConnect | 3 |
+| block-explorers | Block explorers | 3 |
+| light-clients | Light clients | 2 |
+| address-checksum-eip55 | Address checksum (EIP-55) | 3 |
+| dev-tooling-foundry-hardhat | Foundry and Hardhat | 3 |
+
+### Meta and critique (new)
+
+| Slug | Title | Tier |
+|------|-------|------|
+| pseudonymity-privacy | Pseudonymity and privacy | 3 |
+| exchange-custody-failures | Exchange custody failures | 3 |
+| governance-capture-plutocracy | Governance capture and plutocracy | 3 |
+| systemic-composability-risk | Systemic composability risk | 3 |
+| speculation-vs-utility | Speculation vs utility | 3 |
 
 ## Entry points (suggested reading paths)
 

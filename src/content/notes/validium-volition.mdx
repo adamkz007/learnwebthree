@@ -1,0 +1,13 @@
+---
+title: "Validium and volition"
+summary: "Rollup-like scaling with data kept off L1—cheaper but weaker availability guarantees."
+cluster: scaling
+status: seedling
+---
+A **validium** executes transactions off chain and posts state commitments to L1 like a [[zk-rollup|ZK rollup]], but stores transaction data with a **data availability committee** instead of on Ethereum. Users rely on the committee to publish data if they need to exit. **Volition** lets users or applications choose per transaction whether data goes on L1 (rollup mode) or off L1 (validium mode), trading cost against security.
+
+StarkWare popularised validiums for high-throughput applications such as DeversiFi and Immutable X in the early 2020s. The model predates the term: any system that commits roots without L1 data is validium-like. Ethereum rollups after [[eip-4844-blobs|EIP-4844]] narrowed the cost gap, but validiums remain attractive when throughput dominates and users accept committee trust.
+
+Without L1 [[data-availability|data availability]], a validium operator can freeze withdrawals by withholding data even while state roots look valid on chain. A ZK proof shows state transitions are correct *if* the prover had the inputs; users cannot reconstruct inputs the committee hides. Rollups avoid this by forcing data on L1 for the retention window; watchers can challenge or exit.
+
+Volition adds product flexibility: high-value flows use rollup mode; gaming microtransactions use validium mode. Operators and bridges must label which mode applies—users often cannot tell from an address alone. Compare to [[sidechain|sidechains]], which also externalise security but may use separate validator sets without ZK validity proofs. Ask where data lives, who can censor publication, and whether L1 contracts enforce only validity or also availability.

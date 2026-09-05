@@ -1,0 +1,13 @@
+---
+title: "Smart contract wallet and multisig"
+summary: "On-chain accounts whose spending rules are defined by contract code, not one EOA key."
+cluster: infra
+status: budding
+---
+A **smart contract wallet** is an Ethereum account implemented as a [[smart-contract|smart contract]] rather than an [[eoa|externally owned account]]. Spending requires the contract's validation logic—often multiple signatures, a threshold, or a custom authorisation scheme—instead of a single private key signing every [[transaction]]. Multisignature wallets require m-of-n approvals; Gnosis Safe, launched in 2017, became the dominant pattern for teams and treasuries.
+
+Contract wallets predate [[account-abstraction-erc4337|ERC-4337]]. Users deploy a wallet contract and send transactions *to* it with calldata encoding the intended calls. ERC-4337 adds a standard **UserOperation** flow with bundlers and an EntryPoint, enabling passkeys, session keys, and gas sponsorship without changing the protocol. Both approaches move validation on chain; ERC-4337 standardises mempool and bundler infrastructure.
+
+Multisig reduces single-key theft risk but introduces governance and usability tradeoffs. Signers must coordinate off chain; losing quorum locks funds. Recovery mechanisms—guardians, social recovery, timelocks—add flexibility and new attack surfaces. [[threshold-multisig-tss|Threshold signatures]] can compress m-of-n authorisation into one on-chain signature, but Ethereum's native transaction format still expects ECDSA from an EOA unless abstraction layers wrap the flow.
+
+Smart contract wallets do not eliminate trust. Upgradeable wallet implementations, malicious modules, and compromised signers remain risks. Users should verify which keys can move funds, whether the wallet is upgradeable, and how recovery works. Compare to [[hardware-wallets|hardware wallets]] holding one EOA key: contract wallets trade key-loss fragility for programmable policy and often higher gas per operation.

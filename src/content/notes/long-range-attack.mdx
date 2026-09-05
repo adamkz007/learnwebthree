@@ -1,0 +1,13 @@
+---
+title: "Long-range attack"
+summary: "PoS adversary replays old keys to forge an alternate chain from genesis."
+cluster: consensus
+status: seedling
+---
+A **long-range attack** in proof-of-stake builds an alternate blockchain from an early point using validator keys that were honest then but whose stake has since exited. Because moving stake does not erase old signatures, the fake chain can look valid to a node without context—unlike PoW, where rewriting deep history requires redoing work today. This motivates [[weak-subjectivity|weak subjectivity]] checkpoints for syncing nodes.
+
+The attack differs from short [[fork-and-reorg|reorgs]] near the tip, which require current stake or hash power. Long-range chains target **new joiners** and **offline returnees** who might follow the wrong history. Defences include social consensus on recent checkpoints, slashing for double-signing on conflicting tips at the same height, and client-enforced minimum checkpoint ages.
+
+Selling stake does not prevent an ex-validator from signing historical forks unless protocols slash equivocation evidence seen on the canonical chain—but absent canonical context, evidence ordering is ambiguous. Hence bootstrapping trust remains necessary once per sync.
+
+Long-range reasoning clarifies limits of "stake makes attacks expensive": it makes *ongoing* attacks expensive, not *historical forgery* against naive sync. Hardware wallets and users are unaffected directly; full nodes and bridges must handle checkpoints honestly. PoW long-range attacks map to sustained hash power, a different cost profile.

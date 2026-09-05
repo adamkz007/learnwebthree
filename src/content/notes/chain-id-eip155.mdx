@@ -1,0 +1,13 @@
+---
+title: "Chain ID (EIP-155)"
+summary: "A transaction field that prevents replaying signed txs on other networks."
+cluster: ethereum
+status: budding
+---
+**EIP-155**, authored by Vitalik Buterin and activated in October 2016, added a **chain ID** to Ethereum transaction signing. The signed payload includes the ID of the intended network. Nodes reject transactions whose chain ID does not match the local chain. Before EIP-155, a signature valid on one Ethereum fork or testnet could be replayed on another with identical account state—a problem that became urgent after the July 2016 hard fork split Ethereum and Ethereum Classic.
+
+The chain ID appears in the `v` recovery parameter of [[ecdsa-secp256k1|ECDSA signatures]] for legacy transactions and in typed transaction envelopes for EIP-1559 and later formats. Wallets and libraries ([[viem-wagmi|viem]], MetaMask) inject the correct ID when signing. Users switching between mainnet, [[testnets-faucets|testnets]], and L2s rely on distinct IDs so a signed test transaction cannot drain mainnet funds if someone broadcasts it to the wrong RPC.
+
+Each network registers a unique chain ID. Ethereum mainnet uses 1; popular L2s and sidechains claim their own numbers. The ID does not authenticate the RPC endpoint—a malicious provider could still show fake state while accepting correctly signed transactions. It only binds signatures to a named chain. Cross-chain bridges must never assume identical addresses imply identical chain contexts.
+
+Chain ID is necessary but not sufficient for cross-chain safety. Replay protection is per chain; bridging requires separate authorisation on each side. Hardware and software wallets display the human-readable network name alongside the ID; users should confirm both before signing high-value transfers. Contract developers rarely interact with chain ID directly except in cross-chain utilities or fork-detection logic.

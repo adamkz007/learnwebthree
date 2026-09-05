@@ -1,0 +1,13 @@
+---
+title: "Hardware wallets"
+summary: "Dedicated devices that store signing keys offline from internet-connected apps."
+cluster: infra
+status: seedling
+---
+A **hardware wallet** is a physical device—Ledger, Trezor, and others—that generates and stores private keys in a secure element, signing [[transaction|transactions]] only after on-device user confirmation. Keys never leave the chip in plaintext; malware on a connected computer cannot extract them without physical interaction and PIN.
+
+Hardware wallets typically produce [[eoa|EOA]] keys compatible with standard Ethereum signing. They integrate with browser extensions and [[walletconnect|WalletConnect]] to review recipient, amount, and [[chain-id-eip155|chain ID]] on a trusted screen—reducing blind signing attacks compared to hot software wallets alone.
+
+Limitations remain: users can still approve malicious transactions shown honestly on device; supply-chain compromised devices exist; recovery seed backup introduces physical theft risk. Hardware wallets do not replace need for transaction simulation on complex DeFi calldata unless paired with clear signing policies.
+
+Compare to [[smart-contract-wallet-multisig|smart contract wallets]] with social recovery or to [[custodial-vs-self-custody|custodial]] exchanges. Hardware suits long-term self-custody of high-value EOAs; active traders may combine hot and cold tiers. Passkeys and secure enclave phones blur lines but inherit different threat models.

@@ -1,0 +1,13 @@
+---
+title: "BLS signatures"
+summary: "Pairing-based signatures that aggregate many validator votes into one compact proof."
+cluster: crypto
+status: budding
+---
+**BLS signatures** (Boneh–Lynn–Shacham) use bilinear pairings on elliptic curves to produce short signatures that can be merged. Dan Boneh, Ben Lynn, and Hovav Shacham introduced the scheme in 2001. Ethereum's proof-of-stake consensus adopted BLS for validator [[attestation|attestations]] on the Beacon Chain, which launched in December 2020, because thousands of individual ECDSA votes per slot would overwhelm bandwidth.
+
+Each validator holds a BLS key pair distinct from its execution-layer [[ecdsa-secp256k1|ECDSA]] key. An attestation carries a BLS signature over the voted data. Clients aggregate signatures from validators in the same committee who voted identically, producing one group signature that verifies against the combined public keys. Aggregation preserves individual accountability because slashing evidence can still reference the original signed messages.
+
+BLS differs from [[digital-signature|ECDSA signatures]] in several ways. Signatures are larger on secp256k1 but compress dramatically when aggregated. Verification uses pairing operations rather than scalar multiplication alone. The same message signed by many parties yields one proof, which is ideal for consensus but less common for user [[transaction|transactions]].
+
+BLS security rests on the hardness of the computational Diffie–Hellman problem in the chosen curve and on correct domain separation so signatures meant for different contexts cannot be replayed. A trusted setup is not required for BLS itself, unlike [[kzg-commitments|KZG commitments]]. Implementation bugs in aggregation or deserialization have caused vulnerabilities in other systems; clients must reject malformed points and enforce distinct signing domains for attestations, deposits, and other message types.

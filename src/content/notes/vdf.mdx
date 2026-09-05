@@ -1,0 +1,13 @@
+---
+title: "Verifiable delay function"
+summary: "A function that takes guaranteed sequential time to evaluate but fast to verify."
+cluster: crypto
+status: seedling
+---
+A **verifiable delay function** (VDF) requires a prescribed number of sequential steps to compute its output, even with massive parallelism, yet allows quick verification that the output is correct. Dan Boneh, Joseph Bonneau, Benedikt Bünz, and Ben Fisch formalised VDFs in 2018. Proposed uses include unbiased randomness beacons, [[proof-of-stake|PoS]] leader selection resistant to grinding, and time-lock puzzles.
+
+Unlike [[hash-function|hash chains]] that parallelise across cores, VDFs aim for a **unique** sequential path—often via repeated squaring in a class group. Anyone can verify the result with a succinct proof without repeating the delay. Ethereum researchers explored VDFs for RANDAO strengthening; practical deployment lags due to hardware concerns, verification complexity, and open questions about ASIC advantage.
+
+VDFs could reduce [[randao|RANDAO]] grinding if randomness waits for VDF evaluation before proposer selection. They do not replace economic security alone; they add time-based asymmetry so adversaries cannot instantly try many seeds. Broken parameters or weak class-group choices could collapse the delay guarantee.
+
+VDFs remain more research-heavy than deployed infrastructure in Ethereum mainnet. Distinct from [[vrf|VRFs]] (hidden keyed randomness with proofs) and from proof-of-work (economic cost via energy). When reading protocol roadmaps, check whether "delay" means VDF mathematics, simple timeouts, or social convention.

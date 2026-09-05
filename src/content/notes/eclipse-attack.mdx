@@ -1,0 +1,13 @@
+---
+title: "Eclipse attack"
+summary: "Isolating a node from honest peers to feed it a fake chain view."
+cluster: distributed
+status: seedling
+---
+An **eclipse attack** surrounds a victim node with adversary-controlled peers so it sees a fabricated blockchain view while remaining connected "to the network." Heilman et al. analysed eclipse attacks on Bitcoin in 2015; the pattern applies to any [[peer-to-peer-network|P2P]] system with peer discovery. The attacker need not hold majority hash power or stake—only control the victim's neighbour set.
+
+Consequences include double-spend fraud against merchants accepting SPV confirmations, biased transaction relay, and extraction of privacy-sensitive addresses. Miners or validators under eclipse may build on stale tips, wasting work or risking slashable behaviour. Light clients and mobile nodes with limited peer slots are especially vulnerable.
+
+Defences include diverse peer discovery ([[peer-discovery-dht|DHT]] and hard-coded seeds), anchor connections to trusted checkpoints, random peer rotation, and monitoring unexpected fork depth. Ethereum clients implement eviction and diversity heuristics; users running nodes should expose enough publicly routable peers.
+
+Eclipse differs from [[sybil-attack|Sybil attacks]] (many fake identities) and from majority consensus attacks. It is local to the victim's view. Wallets that trust a single [[rpc-centralisation|RPC endpoint]] without header verification face analogous isolation without P2P eclipse. Run full nodes, verify headers, or use properly implemented [[light-clients|light clients]] for high-value verification.

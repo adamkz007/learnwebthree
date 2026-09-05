@@ -1,0 +1,13 @@
+---
+title: "Formal verification"
+summary: "Mathematical proofs that contract code satisfies stated properties."
+cluster: contracts
+status: seedling
+---
+**Formal verification** uses mathematical logic to prove that program behaviour meets specifications—for all inputs, not just tested samples. In smart contracts, tools such as Certora, K Framework, and Coq-based pipelines model [[evm|EVM]] semantics or Solidity subsets to prove invariants like "total supply never exceeds cap" or "withdrawals cannot exceed deposits."
+
+Verification complements audits and testing; it cannot capture wrong specifications ("prove the wrong thing correctly"). It excels on small critical kernels—token math, lending accrual, governance thresholds—while whole-application verification remains expensive. The DAO-era losses accelerated interest in machine-checked proofs for DeFi primitives.
+
+Proofs assume compiler correctness, model simplifications, and deployment matches verified bytecode. [[proxy-upgradeability|Upgrades]] invalidate prior certificates unless reverification is continuous. Verified code can still interact with malicious external contracts via [[systemic-composability-risk|composition]].
+
+Treat "formally verified" labels as scoped claims: which properties, which version, which call paths. Verification reduces certain bug classes dramatically; it does not replace economic design review, oracle trust, or admin key hygiene. Teams publish spec documents alongside proofs so users understand guarantees.

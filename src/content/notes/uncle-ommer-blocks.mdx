@@ -1,0 +1,13 @@
+---
+title: "Uncle and ommer blocks"
+summary: "Stale PoW blocks that still earn partial rewards and improve security metrics."
+cluster: chain
+status: seedling
+---
+**Uncle blocks** (Ethereum terminology: **ommers**) are valid block headers whose parents are recent ancestors of the canonical chain but which are not themselves canonical. They occur when two miners find blocks at similar times; one becomes canonical, the other becomes stale. Ethereum's PoW protocol referenced uncles in the [[block-header|block header]] and paid partial rewards to uncle producers and including miners—reducing centralisation incentives for mega-pools.
+
+Uncles increased throughput metrics and helped smaller miners earn despite latency disadvantages. They also complicated client logic and analytics. After [[the-merge|the Merge]], Ethereum PoS removed uncle mechanics entirely; stale blocks are simply orphaned without uncle inclusion.
+
+Uncles differ from [[fork-and-reorg|reorgs]]: short reorgs rewrite recent tips; uncles were acknowledged side blocks at depth one (with rules limiting how old a parent could be). Bitcoin has no uncle reward—stale blocks earn nothing, incentivising propagation speed over parallel mining.
+
+Studying uncles clarifies historical Ethereum PoW economics and why post-merge block graphs look simpler. Other PoW chains occasionally discuss uncle-like rewards; most follow Bitcoin's winner-take-all stale policy. When reading pre-2022 Ethereum research, "uncle rate" meant network propagation health.

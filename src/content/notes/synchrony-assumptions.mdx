@@ -1,0 +1,13 @@
+---
+title: "Synchrony assumptions"
+summary: "Whether a protocol assumes bounded message delay to guarantee progress."
+cluster: distributed
+status: seedling
+---
+**Synchrony assumptions** classify distributed protocols by how they model network delay. A **synchronous** network bounds maximum message latency; **asynchronous** networks do not; **partially synchronous** networks eventually behave synchronously but may delay arbitrarily first. Most blockchains assume partial synchrony: [[consensus]] must tolerate long delays yet expect eventual regular block production.
+
+[[flp-impossibility|FLP]] shows pure async deterministic consensus cannot guarantee termination with one crash fault. [[pbft-tendermint|PBFT]] and Tendermint require eventual synchrony for liveness: if messages arrive within unknown bound Δ after a global stabilization time, leaders rotate and commits complete. [[nakamoto-consensus|Nakamoto consensus]] avoids explicit rounds but assumes honest hash power communicates faster than attackers can sustain alternate chains.
+
+Ethereum proof-of-stake uses slot timers (12 seconds) and timeout rules—operational synchrony. Validators expect attestations propagate within slots; persistent partition causes missed slots and [[inactivity-leak|inactivity leak]] rather than indefinite safety violations. [[light-clients|Light clients]] assume signed headers arrive within sync committee periods.
+
+Misaligned assumptions cause incidents: treating probabilistic finality as instant synchrony invites reorg losses; ignoring partition risk overstates liveness. When evaluating bridges or L2s, ask whether safety proofs assume synchrony between chains and whether clock skew or delayed L1 reads break client logic.

@@ -1,0 +1,13 @@
+---
+title: "ERC-2612 permit"
+summary: "Gasless ERC-20 approvals via off-chain signatures consumed on chain."
+cluster: contracts
+status: seedling
+---
+**ERC-2612** extends [[erc-20|ERC-20]] with a **permit** function: the token owner signs an approval off chain; a relayer or the spender submits the signature on chain to set allowance without the owner sending a separate `approve` transaction. Uniswap popularised the pattern in EIP-2612 (2020); many modern tokens implement it for smoother DeFi onboarding.
+
+Permit uses [[eip-712|EIP-712]] typed structured data hashing so wallets display human-readable fields—spender, amount, deadline, nonce. The token verifies the [[digital-signature|signature]] against the owner's address and updates allowance. Deadlines limit replay windows; per-owner nonces prevent duplicate use of the same signed message.
+
+Permit enables meta-transactions and one-click swaps: approve-and-swap in one user transaction or gas-sponsored flows where a paymaster submits permit + action. It does not remove trust in the token contract—malicious tokens can ignore standard semantics. Some tokens use incompatible permit variants or omit domain separator versioning across chains.
+
+Security considerations include signature phishing (users signing permits for unlimited spenders), front-running permit submissions, and cross-chain replay if domain separators omit [[chain-id-eip155|chain ID]]. Wallets should surface spender address and deadline clearly. Developers should prefer bounded allowances and document whether permit is supported alongside traditional approve paths.

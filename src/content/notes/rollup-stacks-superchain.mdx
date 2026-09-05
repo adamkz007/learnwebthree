@@ -1,0 +1,13 @@
+---
+title: "Rollup stacks and the Superchain"
+summary: "Shared tooling, standards, and sequencing across multiple OP Stack rollups."
+cluster: scaling
+status: seedling
+---
+A **rollup stack** is the open-source software bundle—node, batch proposer, fault or validity prover, bridge contracts—that launches an L2 on a parent chain. Optimism's **OP Stack** and Arbitrum's Nitro are prominent Ethereum examples. Stacks share upgrade patterns, derivation rules, and often bytecode-compatible execution with Ethereum, lowering the cost of spinning up new chains.
+
+The **Superchain** is Optimism's branding for a network of OP Stack chains with shared upgrades, governance, and interoperability goals. Chains such as OP Mainnet and Base share infrastructure conventions; the intent is mutual security improvements and standardised cross-chain messaging rather than each L2 being a bespoke fork. Arbitrum pursues similar multi-chain orbit models.
+
+Stack cohesion trades independence for velocity. Shared sequencer software, bridge implementations, and hardfork schedules simplify developer experience but correlate failure modes—a bug or governance decision may affect every chain on the stack. [[sequencer-centralisation|Sequencer centralisation]] and [[shared-sequencing|shared sequencing]] debates apply at stack level.
+
+Users rarely interact with "the stack" directly but inherit its assumptions: how batches post to L1, how withdrawals finalize, whether [[force-inclusion-escape-hatch|forced inclusion]] exists, and how upgrades propagate. Compare stacks on proof system ([[optimistic-rollup|optimistic]] vs [[zk-rollup|ZK]]), DA mode ([[rollup]] vs [[validium-volition|validium]]), and time-to-exit on disputes. Multiple chains with identical logos are not automatically one security domain.

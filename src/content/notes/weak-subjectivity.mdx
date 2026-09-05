@@ -1,0 +1,13 @@
+---
+title: "Weak subjectivity"
+summary: "New PoS nodes need a recent trusted checkpoint to reject long-range fake histories."
+cluster: distributed
+status: seedling
+---
+**Weak subjectivity** is a proof-of-stake property: a node syncing from scratch cannot distinguish the canonical chain from an alternate history crafted by old validators who already withdrew stake—unless it trusts a **recent checkpoint** from an honest source. Vitalik Buterin formalised the term for Ethereum PoS. It is not a bug but a consequence of stake being movable while signatures on old forks remain valid forever.
+
+In [[proof-of-work|PoW]], hardware and energy make rewriting deep history expensive at sync time. In [[proof-of-stake|PoS]], attackers who once held stake can sign a plausible fake chain offline at no ongoing cost—a [[long-range-attack|long-range attack]]. Social consensus, client default checkpoints, or friend-of-friend bootstrap points anchor new nodes to the live network's head.
+
+Weak subjectivity checkpoints rotate; clients embed trusted block hashes updated with releases or user configuration. After syncing past the weak-subjectivity period, nodes follow fork choice rules independently. The trust assumption is **one honest checkpoint provider**, weaker than trusting all future blocks.
+
+Users running validators must stay online or face [[inactivity-leak|inactivity penalties]]; casual full-node operators should update clients and checkpoint sources. Bridges and exchanges syncing nodes inherit weak subjectivity assumptions. PoS marketing as "no trust" omits this bootstrap nuance—document it when comparing to PoW or BFT chains with different sync models.

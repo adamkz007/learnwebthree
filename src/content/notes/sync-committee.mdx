@@ -1,0 +1,13 @@
+---
+title: "Sync committee"
+summary: "A rotating subset of validators that signs light-client headers each slot."
+cluster: consensus
+status: budding
+---
+The **sync committee** is a fixed subset of 512 Ethereum validators chosen each sync period (about 27 hours). Members sign the current beacon block header so that [[light-clients|light clients]] can track the chain without downloading every block and [[attestation|attestation]]. The mechanism was part of the Altair upgrade in October 2021, before the Merge, as infrastructure for cheaper verification of proof-of-stake consensus.
+
+Committee membership rotates pseudorandomly based on [[randao|RANDAO]] and stake-weighted shuffling. When a block is proposed, sync committee members who agree produce BLS signature aggregates over the header. Light clients store a current committee's public keys and update them when the period changes, verifying that new headers carry enough valid signatures. This is far lighter than syncing full blocks but still ties trust to Ethereum's validator set.
+
+The sync committee is not a separate consensus layer. Full nodes still validate all blocks and attestations. The committee exists to compress trust signals for resource-constrained clients—wallets, bridges, and embedded verifiers—that need to know the canonical head without running a full node. Signature aggregation uses the same [[bls-signatures|BLS signature]] machinery as attestation committees.
+
+Light-client security depends on an honest supermajority of the sync committee signing only valid headers. A compromised committee could sign a fake head, fooling clients that skip full validation. Users should understand what their wallet or bridge actually verifies: sync-committee signatures prove consensus participation, not that a particular [[rollup]] batch or bridge deposit is correct. Full security still requires checking execution payloads, proofs, or additional fraud/validity evidence as appropriate.

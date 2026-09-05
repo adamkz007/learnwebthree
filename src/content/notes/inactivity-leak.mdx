@@ -1,0 +1,13 @@
+---
+title: "Inactivity leak"
+summary: "PoS penalty that drains offline validators so the chain can regain finality."
+cluster: consensus
+status: seedling
+---
+The **inactivity leak** is an Ethereum proof-of-stake mechanism that progressively burns stake from offline validators when the chain fails to finalize for an extended period. It restores [[safety-vs-liveness|liveness]] pressure: if too many validators are offline or censoring to prevent Casper FFG finality, inactive stake erodes until the remaining online supermajority can finalize again.
+
+During normal operation, offline validators suffer smaller penalties than active ones earn. Inactivity leak escalates penalties for everyone not participating correctly while finality stalls—making censorship or mass downtime costly. Validators recover after finality resumes, but leaked stake is gone.
+
+The leak interacts with [[withdrawals-eip4895|withdrawals]] and operator redundancy. Solo stakers with downtime risk greater relative loss than large operators with failover. It does not slash for equivocation—that requires contradictory signatures—but economic loss still exits validators below minimum effective balance.
+
+Inactivity leak is a liveness tool, not a user-facing feature. It explains why Ethereum prioritizes eventual finality over indefinite safe stall. Studying it clarifies PoS fault models beyond headline [[staking-slashing|slashing]] for double votes. Other PoS chains implement different penalty curves for downtime.

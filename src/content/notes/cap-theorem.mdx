@@ -1,0 +1,13 @@
+---
+title: "CAP theorem"
+summary: "In a partition, a distributed system must choose consistency or availability."
+cluster: distributed
+status: seedling
+---
+The **CAP theorem** states that a distributed data store cannot simultaneously guarantee **Consistency** (every read sees the latest write), **Availability** (every request gets a response), and **Partition tolerance** (the system continues despite network splits). Eric Brewer conjectured it in 2000; Seth Gilbert and Nancy Lynch proved it in 2002. Partition tolerance is non-optional on real networks, so designers effectively choose between strong consistency and availability during a split.
+
+Blockchains illustrate the tradeoff differently from centralised databases. Public chains prioritise **availability** of submission—anyone can broadcast a [[transaction]]—and eventual agreement via [[consensus]], rather than linearisable reads on every node. During a network partition, two groups may temporarily extend different forks; [[finality]] and fork choice later converge or require human intervention. A bank database might halt writes during a partition (CP); Bitcoin keeps accepting blocks on both sides until hash power resolves the fork (AP with eventual consistency).
+
+CAP is often misapplied as "pick two of three" forever. Many systems tune parameters per operation: reads may be stale, writes may queue, or consensus may pause liveness to preserve safety. [[safety-vs-liveness|Safety and liveness]] in blockchain protocols refine CAP-like tensions with explicit fault models and [[byzantine-fault-tolerance|Byzantine tolerance]] bounds.
+
+CAP does not rank blockchains against SQL databases directly. It clarifies why light clients, SPV wallets, and lagging nodes accept stale state, and why strong finality protocols may stop proposing blocks under certain fault thresholds. When comparing systems, ask what happens under partition: double spends, halted progress, or inconsistent reads—and who detects and resolves it.

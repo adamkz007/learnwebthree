@@ -3,6 +3,8 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 const MOBILE_BREAKPOINT = 768;
 const STACKED_PARAM = 'stackedNotes';
 
+type NoteIndex = Record<string, { title: string }>;
+
 interface NoteStackProps {
   initialSlugs: string[];
   currentSlug: string;
@@ -30,11 +32,35 @@ function writeStackedToUrl(slugs: string[], mode: 'push' | 'replace' = 'push') {
   else history.replaceState({ stackedNotes: slugs }, '', next);
 }
 
+function getStackEl(container: HTMLDivElement | null): HTMLElement | null {
+  return container?.querySelector('[data-note-stack]') as HTMLElement | null;
+}
+
 export default function NoteStack({ initialSlugs, currentSlug, children }: NoteStackProps) {
   const [slugs, setSlugs] = useState(initialSlugs);
   const [enabled, setEnabled] = useState(true);
   const stackRef = useRef<HTMLDivElement>(null);
   const loadingRef = useRef<Set<string>>(new Set());
+  const titlesRef = useRef<Record<string, string>>({});
+
+  useEffect(() => {
+    fetch('/notes-index.json')
+      .then((res) => res.json())
+      .then((data: NoteIndex) => {
+        titlesRef.current = Object.fromEntries(
+          Object.entries(data).map(([slug, info]) => [slug, info.title]),
+        );
+        const stack = getStackEl(stackRef.current);
+        if (!stack) return;
+        for (const pane of Array.from(stack.children) as HTMLElement[]) {
+          const slug = pane.dataset.paneSlug;
+          if (slug && titlesRef.current[slug]) {
+            pane.dataset.paneTitle = titlesRef.current[slug];
+          }
+        }
+      })
+      .catch(() => {});
+  }, []);
 
   useEffect(() => {
     const check = () => setEnabled(window.innerWidth >= MOBILE_BREAKPOINT);
@@ -44,24 +70,35 @@ export default function NoteStack({ initialSlugs, currentSlug, children }: NoteS
   }, []);
 
   const updateCollapsed = useCallback(() => {
-    const stack = stackRef.current?.querySelector('[data-note-stack]') as HTMLElement | null;
+    const stack = getStackEl(stackRef.current);
     if (!stack) return;
-    const stackRect = stack.getBoundingClientRect();
+    const panes = Array.from(stack.children) as HTMLElement[];
+    const activeIndex = panes.length - 1;
+    let collapsedOffset = 0;
 
-    for (const child of Array.from(stack.children) as HTMLElement[]) {
-      const rect = child.getBoundingClientRect();
-      const isCollapsed = rect.right < stackRect.left + 60;
-      child.toggleAttribute('data-collapsed', isCollapsed);
+    for (let i = 0; i < panes.length; i++) {
+      const pane = panes[i];
+      const isCollapsed = i < activeIndex;
+      pane.toggleAttribute('data-collapsed', isCollapsed);
+      if (isCollapsed) {
+        pane.style.setProperty('--collapsed-offset', String(collapsedOffset));
+        collapsedOffset += 1;
+      } else {
+        pane.style.removeProperty('--collapsed-offset');
+      }
     }
   }, []);
 
+  const scheduleCollapsedUpdate = useCallback(() => {
+    updateCollapsed();
+    requestAnimationFrame(updateCollapsed);
+    window.setTimeout(updateCollapsed, 150);
+    window.setTimeout(updateCollapsed, 400);
+  }, [updateCollapsed]);
+
   useEffect(() => {
     if (!enabled) return;
-    const stack = stackRef.current?.querySelector('[data-note-stack]') as HTMLElement | null;
-    if (!stack) return;
-    stack.addEventListener('scroll', updateCollapsed, { passive: true });
     updateCollapsed();
-    return () => stack.removeEventListener('scroll', updateCollapsed);
   }, [enabled, slugs, updateCollapsed]);
 
   const fetchPartial = useCallback(async (slug: string): Promise<string> => {
@@ -73,61 +110,99 @@ export default function NoteStack({ initialSlugs, currentSlug, children }: NoteS
     return article?.outerHTML ?? html;
   }, []);
 
+  const setPaneTitle = useCallback((pane: HTMLElement, slug: string) => {
+    const h1 = pane.querySelector('h1');
+    pane.dataset.paneTitle = h1?.textContent?.trim() || titlesRef.current[slug] || slug;
+  }, []);
+
   const hydratePane = useCallback(
     async (slug: string, container: HTMLElement) => {
       if (loadingRef.current.has(slug)) return;
-      const placeholder = container.querySelector(`[data-pane-placeholder="${slug}"]`);
-      if (!placeholder) return;
+      const pane = container.querySelector(`[data-pane-slug="${slug}"]`) as HTMLElement | null;
+      const placeholder = pane?.querySelector(`[data-pane-placeholder="${slug}"]`);
+      if (!pane || !placeholder) return;
       loadingRef.current.add(slug);
       try {
         const html = await fetchPartial(slug);
         placeholder.outerHTML = html;
+        setPaneTitle(pane, slug);
       } catch {
         placeholder.textContent = 'Failed to load note.';
       } finally {
         loadingRef.current.delete(slug);
       }
     },
-    [fetchPartial],
+    [fetchPartial, setPaneTitle],
   );
 
-  const scrollToPane = useCallback((index: number) => {
-    const stack = stackRef.current?.querySelector('[data-note-stack]') as HTMLElement | null;
+  const syncDomWithSlugs = useCallback((nextSlugs: string[]) => {
+    const stack = getStackEl(stackRef.current);
     if (!stack) return;
-    const pane = stack.children[index] as HTMLElement | undefined;
-    pane?.scrollIntoView({ behavior: 'smooth', inline: 'end', block: 'nearest' });
-    requestAnimationFrame(updateCollapsed);
-  }, [updateCollapsed]);
+
+    for (const child of Array.from(stack.children) as HTMLElement[]) {
+      const paneSlug = child.dataset.paneSlug;
+      if (paneSlug && !nextSlugs.includes(paneSlug)) {
+        child.remove();
+      }
+    }
+
+    for (let i = 0; i < nextSlugs.length; i++) {
+      const slug = nextSlugs[i];
+      let pane = stack.querySelector(`[data-pane-slug="${slug}"]`) as HTMLElement | null;
+      if (!pane) {
+        pane = document.createElement('div');
+        pane.className = 'note-pane';
+        pane.dataset.paneSlug = slug;
+        pane.dataset.paneTitle = titlesRef.current[slug] ?? slug;
+        pane.dataset.paneIndex = String(i);
+        pane.innerHTML = `<div data-pane-placeholder="${slug}" class="text-[var(--color-ink-muted)]">Loading…</div>`;
+        stack.appendChild(pane);
+      } else if (stack.children[i] !== pane) {
+        stack.insertBefore(pane, stack.children[i] ?? null);
+      }
+      pane.dataset.paneIndex = String(i);
+    }
+  }, []);
+
+  const scrollToPane = useCallback(
+    (index: number) => {
+      const stack = getStackEl(stackRef.current);
+      if (!stack) return;
+      updateCollapsed();
+      const pane = stack.children[index] as HTMLElement | undefined;
+      pane?.scrollIntoView({ behavior: 'smooth', inline: 'end', block: 'nearest' });
+      scheduleCollapsedUpdate();
+    },
+    [scheduleCollapsedUpdate, updateCollapsed],
+  );
 
   const openNote = useCallback(
     async (slug: string, fromIndex: number) => {
+      let nextSlugs: string[] = [];
       setSlugs((prev) => {
         const truncated = prev.slice(0, fromIndex + 1);
-        if (truncated[truncated.length - 1] === slug) return truncated;
-        const next = [...truncated, slug];
-        writeStackedToUrl(next);
-        return next;
+        if (truncated[truncated.length - 1] === slug) {
+          nextSlugs = truncated;
+          return truncated;
+        }
+        nextSlugs = [...truncated, slug];
+        writeStackedToUrl(nextSlugs);
+        return nextSlugs;
       });
 
       requestAnimationFrame(async () => {
-        const stack = stackRef.current?.querySelector('[data-note-stack]') as HTMLElement | null;
+        syncDomWithSlugs(nextSlugs);
+        const stack = getStackEl(stackRef.current);
         if (!stack) return;
 
-        let pane = stack.querySelector(`[data-pane-slug="${slug}"]`) as HTMLElement | null;
-        if (!pane) {
-          pane = document.createElement('div');
-          pane.className = 'note-pane';
-          pane.dataset.paneSlug = slug;
-          pane.innerHTML = `<div data-pane-placeholder="${slug}" class="text-[var(--color-ink-muted)]">Loading…</div>`;
-          stack.appendChild(pane);
-        }
-
         await hydratePane(slug, stack);
+        const pane = stack.querySelector(`[data-pane-slug="${slug}"]`) as HTMLElement | null;
+        if (!pane) return;
         const idx = Array.from(stack.children).indexOf(pane);
         scrollToPane(idx);
       });
     },
-    [hydratePane, scrollToPane],
+    [hydratePane, scrollToPane, syncDomWithSlugs],
   );
 
   useEffect(() => {
@@ -137,7 +212,15 @@ export default function NoteStack({ initialSlugs, currentSlug, children }: NoteS
       const collapsedPane = (e.target as HTMLElement).closest('[data-collapsed]') as HTMLElement | null;
       if (collapsedPane) {
         e.preventDefault();
-        collapsedPane.scrollIntoView({ behavior: 'smooth', inline: 'start', block: 'nearest' });
+        const stack = getStackEl(stackRef.current);
+        if (!stack) return;
+        const index = Array.from(stack.children).indexOf(collapsedPane);
+        if (index < 0) return;
+        const nextSlugs = slugs.slice(0, index + 1);
+        setSlugs(nextSlugs);
+        writeStackedToUrl(nextSlugs);
+        syncDomWithSlugs(nextSlugs);
+        scrollToPane(index);
         return;
       }
 
@@ -149,20 +232,17 @@ export default function NoteStack({ initialSlugs, currentSlug, children }: NoteS
       if (!slug) return;
 
       const pane = target.closest('[data-pane-slug]') as HTMLElement | null;
-      const stack = stackRef.current?.querySelector('[data-note-stack]') as HTMLElement | null;
+      const stack = getStackEl(stackRef.current);
       if (!stack) return;
 
-      const fromIndex = pane
-        ? Array.from(stack.children).indexOf(pane)
-        : stack.children.length - 1;
-
+      const fromIndex = pane ? Array.from(stack.children).indexOf(pane) : stack.children.length - 1;
       openNote(slug, fromIndex);
     };
 
     const stack = stackRef.current;
     stack?.addEventListener('click', handleClick);
     return () => stack?.removeEventListener('click', handleClick);
-  }, [enabled, openNote]);
+  }, [enabled, openNote, slugs, syncDomWithSlugs, scrollToPane]);
 
   useEffect(() => {
     if (!enabled) return;
@@ -172,9 +252,10 @@ export default function NoteStack({ initialSlugs, currentSlug, children }: NoteS
       const primary = window.location.pathname.match(/\/n\/([^/]+)/)?.[1] ?? currentSlug;
       const next = fromUrl.length > 0 ? [primary, ...fromUrl.filter((s) => s !== primary)] : [primary];
       setSlugs(next);
+      syncDomWithSlugs(next);
 
       requestAnimationFrame(async () => {
-        const stack = stackRef.current?.querySelector('[data-note-stack]') as HTMLElement | null;
+        const stack = getStackEl(stackRef.current);
         if (!stack) return;
         for (const slug of next) {
           if (slug === currentSlug) continue;
@@ -183,12 +264,13 @@ export default function NoteStack({ initialSlugs, currentSlug, children }: NoteS
             await hydratePane(slug, stack);
           }
         }
+        scrollToPane(next.length - 1);
       });
     };
 
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
-  }, [enabled, currentSlug, hydratePane]);
+  }, [enabled, currentSlug, hydratePane, scrollToPane, syncDomWithSlugs]);
 
   useEffect(() => {
     if (!enabled) return;
@@ -198,15 +280,16 @@ export default function NoteStack({ initialSlugs, currentSlug, children }: NoteS
         const next = slugs.slice(0, -1);
         setSlugs(next);
         writeStackedToUrl(next);
+        syncDomWithSlugs(next);
         scrollToPane(next.length - 1);
       }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [enabled, slugs, scrollToPane]);
+  }, [enabled, slugs, scrollToPane, syncDomWithSlugs]);
 
   useEffect(() => {
-    const stack = stackRef.current?.querySelector('[data-note-stack]') as HTMLElement | null;
+    const stack = getStackEl(stackRef.current);
     if (!stack || !enabled) return;
 
     for (const slug of slugs) {

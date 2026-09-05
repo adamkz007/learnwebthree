@@ -1,0 +1,13 @@
+---
+title: "Verkle trees and statelessness"
+summary: "Compact state proofs so nodes verify blocks without storing all accounts."
+cluster: ethereum
+status: seedling
+---
+**Verkle trees** combine vector commitments and tree structures to produce smaller witnesses than [[merkle-patricia-trie|Merkle Patricia tries]] for Ethereum [[world-state|state]]. They underpin **statelessness** and **stateless clients**: validators or users verify blocks carrying proofs that accounts and storage slots exist with stated values—without holding the full state database locally.
+
+Research accelerated in the early 2020s as state growth strained node operators. Verkle witnesses shrink bandwidth for light verification paths, complementing [[ethereum-roadmap|roadmap]] goals of reducing hardware barriers. Activation requires client implementation, migration strategy, and likely new precompiles for polynomial commitment verification related to [[kzg-commitments|KZG-style]] math.
+
+Statelessness differs from [[pruning-vs-archival|pruning]]: pruned nodes still assume local reconstruction rules; stateless validators rely entirely on block-provided proofs. Partial paths may ship first—"stateless clients" for users while proposers remain stateful.
+
+Until Verkle ships, full nodes download and store state; rollups depend on L1 state roots without user-level statelessness. Marketing "Verkle soon" does not change current sync requirements. Track EIPs and testnet milestones when planning infrastructure that assumes witness-based verification.

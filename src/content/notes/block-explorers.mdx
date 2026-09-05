@@ -1,0 +1,13 @@
+---
+title: "Block explorers"
+summary: "Web interfaces for searching blocks, transactions, contracts, and tokens."
+cluster: infra
+status: seedling
+---
+**Block explorers** index blockchain data into searchable UIs—blocks, [[transaction|transactions]], addresses, tokens, and contract verification. Etherscan, launched 2015 for Ethereum, became the de facto transparency layer for users and investigators. Explorers run [[pruning-vs-archival|archival]] infrastructure or rely on proprietary indexers beyond default node APIs.
+
+Explorers decode contract calls using verified source and [[abi|ABI]] metadata, show internal transactions, token transfers, and event logs from [[receipts-event-logs|receipts]]. They surface proxy implementations, admin functions, and token holder distributions—essential for due diligence beyond wallet interfaces.
+
+Explorers are centralised services: they can delay listings, censor labels, or display incorrect decoding if verification is missing. They complement but do not replace running your own node or using [[json-rpc|JSON-RPC]] with trusted clients. Phishing sites mimic explorer URLs to trick users.
+
+Developers publish verified source for user trust; users cross-check contract addresses from official docs, not search ads. Explorers also host API keys heavily used by bots—another [[rpc-centralisation|centralisation]] vector for read traffic.

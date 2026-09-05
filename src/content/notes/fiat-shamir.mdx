@@ -1,0 +1,13 @@
+---
+title: "Fiat–Shamir transform"
+summary: "Turns an interactive proof into a non-interactive one by hashing the transcript."
+cluster: crypto
+status: seedling
+---
+The **Fiat–Shamir transform** converts a public-coin interactive proof into a **non-interactive** argument by replacing the verifier's random challenges with hashes of prior messages. Amos Fiat and Adi Shamir published it in 1986. Modern [[zero-knowledge-proof|zero-knowledge]] systems—[[snark-vs-stark|SNARKs and STARKs]]—rely on this pattern so provers can generate proofs offline that anyone verifies with the hash function alone.
+
+In an interactive protocol, the verifier sends random challenges; a cheating prover succeeds only with low probability per round. Fiat–Shamir derives challenges deterministically from a transcript hash, producing a single proof string suitable for blockchains. The hash function acts as a random oracle in the security proof; weak hashes or malformed transcripts break soundness.
+
+The transform underpins [[zk-rollup|ZK rollup]] proofs posted to Ethereum: L2 provers compute proofs; L1 verifiers run pairing or hash checks without live interaction. It also appears in [[digital-signature|signature]] schemes derived from identification protocols.
+
+Limitations: proofs are larger than interactive versions in some settings; hash-to-curve choices matter; replay requires domain separation including [[chain-id-eip155|chain ID]] and circuit identifiers. Understanding Fiat–Shamir clarifies why ZK systems need cryptographic hashes at proof generation—not merely for Merkle trees but to simulate honest verifier randomness.

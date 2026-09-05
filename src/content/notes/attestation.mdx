@@ -6,7 +6,7 @@ status: budding
 ---
 An attestation is a signed Ethereum validator vote containing both a view of the chain head and a vote between epoch checkpoints. Ethereum Foundation researchers specified this message for the Beacon Chain, which launched on 1 December 2020. Attestations secured only the consensus chain initially; since the Merge on 15 September 2022, they also determine the canonical history of Ethereum execution payloads.
 
-For an assigned slot, a [[validator]] identifies the block it considers the head under LMD-GHOST, plus a Casper source checkpoint and target checkpoint. It signs that data and broadcasts it. Validators in the same committee can have matching votes aggregated into one compact message, reducing on-chain bandwidth without merging their identities or stake weights.
+For an assigned slot, a [[validator]] identifies the block it considers the head under LMD-GHOST, plus a Casper source checkpoint and target checkpoint. It signs that data and broadcasts it. Validators in the same committee can have matching votes aggregated into one compact [[bls-signatures|BLS signature]], reducing on-chain bandwidth without merging their identities or stake weights.
 
 The head vote feeds [[casper-ffg-lmd-ghost|LMD-GHOST]] fork choice, where each validator’s latest valid message contributes stake weight along a branch. The source and target votes feed Casper FFG; a two-thirds supermajority link justifies checkpoints and can subsequently finalize them. Inclusion timing matters, so correct but late attestations receive lower rewards or none for some components.
 

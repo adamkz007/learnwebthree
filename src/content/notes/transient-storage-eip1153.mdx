@@ -1,0 +1,13 @@
+---
+title: "Transient storage (EIP-1153)"
+summary: "Cheaper per-transaction scratch space that resets after each tx."
+cluster: ethereum
+status: seedling
+---
+**EIP-1153**, activated in Ethereum's Cancun upgrade (March 2024), adds **transient storage** opcodes `TLOAD` and `TSTORE`—a word-addressed scratchpad that persists across internal calls within one [[transaction]] but clears afterward. It mirrors persistent [[evm-memory-model|storage]] addressing without committing state to disk, avoiding gas costs and side effects of SSTORE for temporary data.
+
+Reentrancy guards, callback metadata, and cross-contract context flags are natural uses. Transient storage avoids storage-layout collisions in [[proxy-upgradeability|proxies]] compared to abusing permanent slots for temp data. It differs from **memory**, which is volatile and linear, and from **storage**, which survives after the tx ends.
+
+Misuse can still leak information within a transaction or complicate audits if developers treat transient as private across untrusted calls within the same tx. Compiler support and patterns evolved quickly after activation; older audit heuristics focused on permanent storage only.
+
+EIP-1153 exemplifies incremental EVM ergonomics upgrades bundled with larger changes like [[eip-4844-blobs|blobs]]. Developers should prefer transient over zeroed storage slots for intra-tx state, but still apply [[checks-effects-interactions|CEI]] and reentrancy discipline—transient does not automatically secure external calls.

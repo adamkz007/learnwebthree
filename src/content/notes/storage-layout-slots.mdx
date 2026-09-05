@@ -1,0 +1,13 @@
+---
+title: "Storage layout and slots"
+summary: "How Solidity maps variables to 32-byte EVM storage slots."
+cluster: contracts
+status: seedling
+---
+**Storage layout** defines how a contract's persistent variables occupy the EVM's 2²⁵⁶ storage slots, each 32 bytes. Solidity packs smaller types into one slot when possible; structs and inheritance append fields in declaration order unless overridden. Layout has been stable enough to audit since early Solidity versions but changes with compiler settings and version upgrades.
+
+Understanding slots matters for security and upgrades. [[proxy-upgradeability|Proxy patterns]] delegate calls to implementations while keeping storage at the proxy address. If a new implementation declares variables in a different order, it **collides** with existing data—corrupting balances or admin roles. Auditors require explicit storage gap arrays and append-only layout rules for upgradeable contracts.
+
+Advanced users read storage directly via `eth_getStorageAt` or debugging tools. Oracles and indexers rarely need slot math; exploit developers use it to craft attacks on misconfigured proxies. **Diamond** facets ([[diamond-eip2535|EIP-2535]]) partition storage by facet to reduce collision risk across modular upgrades.
+
+Layout also affects gas: packing uint128 pairs saves writes versus two full slots. Mappings and dynamic arrays hash keys to unpredictable slots; only the root slot is known statically. When integrating with composable protocols, treat foreign storage as opaque unless documented—reading another contract's slots without ABI support is fragile. Upgrade checklists should include compiler version, layout diff, and initializer semantics.

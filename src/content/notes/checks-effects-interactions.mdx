@@ -1,0 +1,13 @@
+---
+title: "Checks-effects-interactions"
+summary: "Update internal state before calling external contracts to block reentrancy."
+cluster: contracts
+status: budding
+---
+**Checks-effects-interactions** (CEI) is a Solidity security pattern: perform **checks** (require conditions), apply **effects** (update storage), then **interact** (external calls). Ordering state changes before external calls prevents classic [[reentrancy|reentrancy]] where a callee re-enters before balances are debited. The pattern was codified in community best practices after The DAO exploit in 2016.
+
+In a withdrawal, CEI means decrement the user's balance before sending ETH. If the send triggers a fallback that calls withdraw again, the second call fails the balance check. Without CEI, both calls observe the full balance and drain the contract. CEI complements reentrancy guards; guards lock re-entry while CEI removes the inconsistent state an attacker needs.
+
+CEI is not universal. Some protocols must call out before they know an effect is valid—oracle queries, token transfers that revert on failure, or composable workflows. **Pull payments** let users withdraw themselves, shrinking the reentrant surface. [[common-vulnerabilities|Other vulnerability classes]]—oracle manipulation, access control—are unaffected by CEI alone.
+
+Cross-function reentrancy still violates invariants if multiple functions share state and only one uses CEI. Read-only reentrancy exploits view functions during intermediate states. Auditors trace all external call sites, not just ETH sends. Modern Solidity docs and frameworks endorse CEI; it remains a teaching primitive for reasoning about control flow in the [[evm|EVM]]'s synchronous call stack.

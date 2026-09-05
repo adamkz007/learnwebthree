@@ -1,0 +1,13 @@
+---
+title: "Nullifiers and stealth addresses"
+summary: "Privacy techniques to prevent double use of credentials and hide recipient identity."
+cluster: crypto
+status: seedling
+---
+**Nullifiers** and **stealth addresses** are privacy primitives used in zero-knowledge payment systems. A **nullifier** is a unique value derived from a secret spend authority; publishing it marks a note spent without revealing which note—preventing double spends in anonymous sets. **Stealth addresses** let senders derive one-time recipient addresses from a public meta-key so observers cannot link payments to the receiver's long-term identity.
+
+Zcash popularised nullifiers in Sapling/Orchard shielded pools; Ethereum research (e.g. Vitalik Buterin's 2023 posts) explored stealth addresses for ERC-20 transfers using [[zero-knowledge-proof|ZK proofs]] and viewing keys. Neither primitive is default on transparent Ethereum accounts, where [[pseudonymity-privacy|pseudonymity]] depends on address reuse habits and graph analysis.
+
+Stealth addresses require wallet software to scan chain data with viewing keys to detect incoming funds—an UX and cost burden. Nullifiers must be unique and unlinkable to secrets yet derivable deterministically by the spender. Malformed implementations can leak metadata or allow double spends.
+
+Privacy tools interact with [[regulatory-surface|regulatory]] pressure and compliance lists. Transparent chains expose all [[transaction|transaction]] graphs; stealth and nullifier schemes aim for selective disclosure. Evaluate whether privacy is protocol-level or optional middleware, and whether users understand scanning, key backup, and linkability risks when moving funds back to transparent addresses.

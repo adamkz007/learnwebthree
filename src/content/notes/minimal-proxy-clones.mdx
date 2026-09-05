@@ -1,0 +1,13 @@
+---
+title: "Minimal proxy clones"
+summary: "Tiny delegatecall proxies that share one implementation at many addresses."
+cluster: contracts
+status: seedling
+---
+**Minimal proxy clones** (EIP-1167) are ultra-compact contracts that delegate all calls to a fixed **implementation** address using `DELEGATECALL`. OpenZeppelin popularised the pattern in 2018–2019 for factory-deployed instances—individual user wallets, pool pairs, or module instances—paying deployment gas once for logic and pennies per clone.
+
+Each clone stores only the implementation pointer; runtime code is identical bytecode everywhere. State lives at the clone address. Factories often use [[create-vs-create2|CREATE2]] for predictable addresses. Clones differ from full [[proxy-upgradeability|upgradeable proxies]] when the implementation is immutable and shared.
+
+Risks include implementation bugs affecting every clone simultaneously, initializer front-running on uninitialized clones, and assuming `msg.sender` semantics through delegatecall. Upgrading requires migrating users to new clones unless using upgradeable beacon patterns.
+
+Minimal proxies underpin gas-efficient scaling of contract instances across DeFi and NFT drops. Auditors verify implementation immutability, initializer guards, and storage isolation between clones. Compare to [[diamond-eip2535|Diamond]] facets when many mutable modules share one address instead of many addresses sharing one implementation.

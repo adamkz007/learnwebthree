@@ -1,0 +1,13 @@
+---
+title: "Diamond standard (EIP-2535)"
+summary: "One proxy address hosting multiple modular facet implementations."
+cluster: contracts
+status: seedling
+---
+**EIP-2535** (Diamond Standard), authored by Nick Mudge in 2019, structures [[proxy-upgradeability|upgradeable proxies]] as **facets**—separate implementation contracts selected by function selector at one stable address. A diamond cut adds, replaces, or removes facet functions; loupe functions introspect the layout. It targets large systems needing modular upgrades without redeploying monolithic contracts.
+
+Diamonds partition [[storage-layout-slots|storage layout]] across facets with explicit namespaces, reducing collision risk versus naive inheritance upgrades. They suit protocols with many optional modules—lending, swaps, admin—wired under one user-facing address.
+
+Complexity rises: access control for cuts, facet removal leaving dangling selectors, and audit surface across many files. Smaller projects often prefer UUPS or transparent proxies; diamonds reward disciplined governance and tooling.
+
+Diamonds contrast with [[minimal-proxy-clones|minimal clones]] (many addresses, one immutable implementation) and beacon proxies (many clones, one upgradeable beacon). Choose diamonds when one address must expose a growing ABI with controlled upgrades; choose clones when per-user isolation matters more than unified address branding.

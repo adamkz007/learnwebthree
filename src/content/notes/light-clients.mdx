@@ -1,0 +1,13 @@
+---
+title: "Light clients"
+summary: "Nodes that verify chain headers without storing full history or state."
+cluster: infra
+status: budding
+---
+A **light client** tracks a blockchain's consensus head using compact proofs instead of downloading every block, transaction, and account. Satoshi Nakamoto's Bitcoin whitepaper described simplified payment verification (SPV): verify block headers linked by proof of work and check Merkle proofs for specific transactions. Ethereum's proof-of-stake light clients use the [[sync-committee|sync committee]] to verify signed beacon headers without syncing all [[attestation|attestations]].
+
+Light clients trust that the signed header chain represents honest consensus participation. They do not independently re-execute every transaction or hold the full [[world-state|world state]]. To prove a balance or receipt, they need additional Merkle proofs against a state or transaction root committed in a header they accept. This is sufficient for many wallet use cases—confirming a payment arrived— but weaker than full-node verification.
+
+Resource constraints drive light-client adoption. Mobile wallets, browser extensions, and embedded devices cannot store hundreds of gigabytes of chain data or stay fully synced with every block. Light clients reduce bandwidth and storage at the cost of more assumptions: correct implementation of header verification, honest sync-committee supermajorities, and valid Merkle proofs supplied by whoever serves the data.
+
+Light clients differ from [[rpc-centralisation|RPC trust]]. An RPC provider can lie about state; a properly implemented light client checks headers against consensus rules and verifies proofs cryptographically. Many wallets still use RPC for convenience without light-client verification. Bridges and cross-chain apps that verify only headers without execution proofs inherit light-client assumptions plus any bridge-specific logic. Ask whether a client checks consensus signatures, verifies Merkle proofs, and against which header root.

@@ -1,0 +1,13 @@
+---
+title: "Replace-by-fee"
+summary: "Republishing a transaction with higher fees to compete for block space."
+cluster: chain
+status: seedling
+---
+**Replace-by-fee** (RBF) lets a sender publish a new version of an unconfirmed [[transaction]] that spends the same inputs (Bitcoin) or uses the same nonce (Ethereum) but offers higher fees to incentivise inclusion. Bitcoin Core adopted opt-in RBF (BIP 125) in 2016. Ethereum's account model naturally replaces pending txs with the same nonce and higher gas price from the same sender.
+
+RBF improves fee market responsiveness during congestion—users bump stuck transfers. It also enables [[front-running|front-running]] and [[mev|MEV]] games: searchers monitor pending txs and may outbid or sandwich around them. Wallets expose "speed up" buttons that resubmit with higher [[gas-limit-price|gas price]].
+
+Replace differs from **cancel** flows that send a zero-value self-transfer with the same nonce to invalidate a pending tx. Not all nodes treat replacements identically; mempools may enforce fee-bump minimums and conflict rules. Layer-2 sequencers may order txs differently, reducing public RBF visibility while concentrating ordering power.
+
+Users should know RBF makes pending payments reversible in intent until confirmed. Merchants accepting zero-confirmation txs face double-spend attempts. Wait for [[confirmations|confirmations]] proportional to value and chain reorg risk.

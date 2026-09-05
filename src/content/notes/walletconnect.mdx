@@ -1,0 +1,13 @@
+---
+title: "WalletConnect"
+summary: "Protocol linking mobile wallets to desktop dapps via encrypted relay sessions."
+cluster: infra
+status: seedling
+---
+**WalletConnect** lets a browser or desktop dapp request signatures from a mobile [[wallet]] by scanning a QR code or deep link—establishing an encrypted session through a relay network without exposing private keys to the dapp machine. Pedro Gomes launched WalletConnect v1 in 2018; v2 (2023) added multichain sessions and improved pairing.
+
+The dapp sends JSON-RPC requests (`eth_sendTransaction`, `personal_sign`, [[eip-712|EIP-712]] typed data) over the session; the wallet displays human-readable prompts. Relays are trust-minimised for confidentiality but can censor or log metadata; self-hosted relays exist. WalletConnect complements [[eip1193-eip6963-providers|injected providers]] where mobile signing is required.
+
+Users must verify wallet prompts match dapp intent—phishing dapps request malicious approvals via WalletConnect too. Session management—disconnect unused sessions—reduces lingering access. Protocol fees and token narratives around WalletConnect the company differ from the open protocol spec.
+
+For developers, integrate via wagmi connectors or official SDK; support chain switching and account change events. For users, treat QR scanning like connecting a USB key—only pair with sites you trust, and prefer wallets that simulate contract effects before sign.

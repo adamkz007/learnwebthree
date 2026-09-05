@@ -1,0 +1,13 @@
+---
+title: "Danksharding"
+summary: "Ethereum's planned full blob scaling with data availability sampling."
+cluster: scaling
+status: seedling
+---
+**Danksharding** (named for researcher Dankrad Feist) is Ethereum's target design for scaling [[data-availability|data availability]] beyond [[eip-4844-blobs|EIP-4844 proto-danksharding]]. It merges blob data into a single large erasure-coded pool per slot, verified with [[kzg-commitments|KZG commitments]] and [[data-availability-sampling|data availability sampling]] so light nodes can check availability without downloading everything.
+
+Proto-danksharding added discrete blobs with a separate fee market in 2024. Full danksharding consolidates many blob commitments into unified sampling space, increasing throughput while keeping per-blob overhead low. Validators and light clients sample random pieces; proposers must publish enough data that withholding is detectable. Execution on L1 stays separate; rollups consume DA capacity.
+
+Danksharding is a consensus-layer upgrade, not a replacement for [[rollup|rollups]]. Rollups still execute off L1 and post proofs or roots; danksharding makes posting batch data cheaper and more scalable. It interacts with Ethereum's [[ethereum-roadmap|roadmap]] items—statelessness, [[verkle-trees-statelessness|Verkle trees]]—that reduce node burdens elsewhere.
+
+Timeline and exact parameters evolve with research and client implementation. Until activation, rollups depend on current blob limits and full-node downloads. Marketing "danksharding" for live features sometimes refers only to proto-danksharding. Distinguish shipped protocol (4844 blobs) from planned sampling and blob aggregation when assessing L2 cost and security assumptions.

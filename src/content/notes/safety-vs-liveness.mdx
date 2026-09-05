@@ -1,0 +1,13 @@
+---
+title: "Safety vs liveness"
+summary: "Safety means nothing bad happens; liveness means something good eventually happens."
+cluster: distributed
+status: budding
+---
+**Safety** and **liveness** are the two standard properties of distributed consensus, formalised in Leslie Lamport's work on state machine replication. **Safety** (agreement + validity) means honest nodes never decide conflicting values—no double finalisation of incompatible histories. **Liveness** means honest nodes eventually decide new values— the chain keeps progressing under fair conditions.
+
+Blockchains encode these differently per protocol. Bitcoin's longest-chain rule prioritises liveness: blocks keep arriving even during forks, and [[finality]] is probabilistic. Ethereum's Casper FFG adds strong safety after checkpoint finalisation: conflicting finalized checkpoints imply slashing evidence against at least one-third of stake. If too many validators go offline, liveness can stall while safety is preserved—a deliberate [[cap-theorem|tradeoff]] under fault thresholds.
+
+Attacks often target one property. A 51% attacker may reorganise recent blocks (breaking safety for unconfirmed txs) while the chain still produces blocks (liveness). Censorship attacks reduce liveness for targeted users while appearing safe globally. [[nothing-at-stake|Nothing-at-stake]] threatened safety in naive proof-of-stake; slashing and fork choice rules address it.
+
+Protocol upgrades and operational incidents reveal which property operators prioritise. Halting finalisation to investigate an exploit preserves safety at the cost of liveness. Accepting temporary forks prioritises liveness for traders while exposing reorg risk. [[state-machine-replication|State machine replication]] literature treats both as mandatory long term; blockchain deployments pick concrete parameters—confirmation depth, finality gadgets, timeout lengths—that balance them for expected adversaries and network conditions.

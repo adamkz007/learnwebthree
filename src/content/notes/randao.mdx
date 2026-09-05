@@ -1,0 +1,13 @@
+---
+title: "RANDAO"
+summary: "Ethereum's protocol for mixing validator reveal randomness each block."
+cluster: consensus
+status: budding
+---
+**RANDAO** is the randomness mechanism in Ethereum proof-of-stake consensus. Each block proposer includes a random 32-byte reveal in its block. The protocol XORs the current reveal with the previous epoch's accumulated mix to produce a value used for validator shuffling and proposer selection. The design predates Ethereum: Randao as a DAO-style randomness service was proposed in 2014; Ethereum adapted the reveal-mixing pattern for its [[proof-of-stake|Beacon Chain]].
+
+The proposer's reveal is not a full [[vrf|VRF]] output. It is a value the proposer chooses, constrained only by protocol rules and economic incentives. A rational proposer could withhold or selectively publish reveals that favour its future assignments—a form of randomness grinding. Ethereum mitigates this partially through stake-weighted selection, short lookahead windows, and the cost of skipping one's slot. The mix is unpredictable to outsiders before the reveal but not theoretically ungrindable by a sophisticated adversary controlling many consecutive slots.
+
+RANDAO feeds into the shuffling algorithm that assigns validators to committees each epoch. Combined with [[sync-committee|sync committee]] selection and other protocol parameters, it determines who attests and who proposes in each [[slots-and-epochs|slot]]. The randomness is consensus-critical: predictable shuffles would let attackers target committees for censorship or coordinated [[attestation|attestation]] withholding.
+
+RANDAO is simpler than a dedicated VRF beacon but carries known tradeoffs. It assumes rational proposers will publish honest reveals most of the time because withholding delays rewards and risks penalties. It does not provide the same strong unpredictability guarantees as a VRF with a hidden key. When comparing chains, distinguish "randomness on chain" from "randomness an adversary cannot bias": RANDAO sits between public hash functions and full VRF designs.

@@ -1,0 +1,13 @@
+---
+title: "PBFT and Tendermint"
+summary: "Classic BFT consensus with explicit rounds, votes, and immediate finality."
+cluster: distributed
+status: seedling
+---
+**PBFT** (Practical Byzantine Fault Tolerance), from Miguel Castro and Barbara Lissy's 1999 paper, reaches agreement in a partially synchronous model with **immediate finality** once two-thirds of replicas commit. **Tendermint**, introduced by Jae Kwon in 2014, adapts BFT to public blockchains with validator sets weighted by stake—used by Cosmos chains and influencing other PoS designs.
+
+The pattern: a proposer broadcasts a block; validators prevote and precommit in two rounds; a commit requires a quorum of precommits. Conflicting commits at the same height imply evidence against at least one-third Byzantine weight. This differs from [[nakamoto-consensus|Nakamoto longest-chain]] probabilistic finality. [[safety-vs-liveness|Safety]] holds if fewer than one-third of stake is Byzantine; liveness needs synchrony and rotating leaders.
+
+PBFT assumes a known, bounded validator set—natural for permissioned chains. Public chains must handle validator set changes each epoch, [[staking-slashing|slashing]], and larger peer counts. Ethereum's Casper FFG adds BFT-style finality gadgets atop PoS slot structure rather than pure Tendermint.
+
+When comparing L1s, note finality time, validator count, and evidence handling. Tendermint-family chains often finalize in seconds; reorgs are rare post-commit. Tradeoffs include validator centralisation pressure and complexity during upgrades. PBFT lineage clarifies what "instant finality" means versus Ethereum's checkpoint finality after two epochs.

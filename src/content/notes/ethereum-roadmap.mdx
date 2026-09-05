@@ -1,0 +1,14 @@
+---
+title: "Ethereum roadmap"
+summary: "Planned upgrades: scaling, Verkle state, PBS, and account abstraction."
+cluster: ethereum
+status: budding
+widget: ModularStackDiagram
+---
+The **Ethereum roadmap** is a rolling set of upgrades rather than a fixed release schedule. Vitalik Buterin and the Ethereum Foundation describe phases often labelled the Merge, Surge, Scourge, Verge, Purge, and Splurge—covering scaling, MEV mitigation, statelessness, and UX. Items shift as research and client capacity evolve; dates are aspirational.
+
+Scaling centres on [[rollup|rollups]] consuming [[eip-4844-blobs|blob data]], progressing toward [[danksharding|full danksharding]] with [[data-availability-sampling|data availability sampling]]. Execution stays modular per [[modular-vs-monolithic|modular design]]: L1 for settlement and DA, L2 for throughput. [[verkle-trees-statelessness|Verkle trees]] aim to shrink proof sizes for stateless clients.
+
+The **Verge** targets statelessness and lighter nodes; the **Scourge** addresses [[mev|MEV]] and staking centralisation; the **Purge** reduces historical bloat; the **Splurge** bundles UX improvements including broader [[account-abstraction-erc4337|account abstraction]] and [[eip-7702|EIP-7702]]-style EOA delegation. [[proposer-builder-separation|Proposer-builder separation]] already reshaped block production post-Merge.
+
+Roadmap literacy prevents conflating shipped features with research goals. Proto-danksharding is live; full danksharding and statelessness are not. Evaluate projects claiming "Ethereum-aligned" security against which roadmap items they actually inherit today versus future promises.

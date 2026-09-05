@@ -1,0 +1,13 @@
+---
+title: "Pruning vs archival nodes"
+summary: "Whether a node keeps full history or only recent state and headers."
+cluster: chain
+status: seedling
+---
+**Archival nodes** store all historical blocks, receipts, and often ancient state—enabling任意 historical queries. **Pruned nodes** discard old trie data and logs after a retention window while keeping recent state and headers needed to validate new blocks. Most users run pruned or light modes; explorers and analytics run archival infrastructure.
+
+Ethereum full nodes default toward pruning ancient state to cap disk growth while remaining fully validating for new blocks. Archival operators pay terabytes of storage so tools can answer "balance at block N" or serve old event logs. [[eip-4844-blobs|EIP-4844 blobs]] prune by protocol after ~18 days; rollups must archive blob data independently.
+
+Pruning affects who can generate proofs about old state without external indexers. Wallets querying historical NFT ownership depend on [[the-graph|The Graph]], [[block-explorers|block explorers]], or self-hosted archives. [[node-types|Node types]] span full pruned, full archival, and [[light-clients|light clients]] with increasing trust and decreasing hardware.
+
+Running a node choice is a product decision: validation vs history serving. L2 nodes similarly choose how much batch data to retain. When services claim "on-chain forever," check whether data lives in prunable calldata, temporary blobs, or off-chain [[ipfs|IPFS]] without replication guarantees.

@@ -18,7 +18,15 @@ const { title = 'learnwebthree', description = 'Interactive notes for learning w
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link
+      rel="icon"
+      type="image/png"
+      href="https://cdn-icons-png.flaticon.com/512/17111/17111181.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      href="https://cdn-icons-png.flaticon.com/512/17111/17111181.png"
+    />
     <title>{title}</title>
     <script is:inline>
       (function () {
@@ -32,9 +40,18 @@ const { title = 'learnwebthree', description = 'Interactive notes for learning w
   <body class="min-h-screen">
     <header class="sticky top-0 z-40 flex items-center justify-between gap-4 border-b border-[var(--color-pane-border)] dark:border-[var(--color-pane-border-dark)] bg-[var(--color-paper)]/95 dark:bg-[var(--color-paper-dark)]/95 backdrop-blur px-4 py-3">
       <div class="flex items-center gap-6">
-        <a href="/" class="font-sans text-sm font-semibold tracking-tight hover:text-[var(--color-accent)]">learnwebthree</a>
+        <a href="/" class="flex items-center gap-2 font-sans text-sm font-semibold tracking-tight hover:text-[var(--color-accent)]">
+          <img
+            src="https://cdn-icons-png.flaticon.com/512/17111/17111181.png"
+            alt=""
+            width="22"
+            height="22"
+          />
+          <span>learnwebthree</span>
+        </a>
         <nav class="hidden sm:flex gap-4 font-sans text-sm text-[var(--color-ink-muted)] dark:text-[var(--color-ink-muted-dark)]">
           <a href="/map" class="hover:text-[var(--color-ink)] dark:hover:text-[var(--color-ink-dark)]">Map</a>
+          <a href="/about" class="hover:text-[var(--color-ink)] dark:hover:text-[var(--color-ink-dark)]">About</a>
         </nav>
       </div>
       <div class="flex items-center gap-3">

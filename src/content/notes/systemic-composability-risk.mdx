@@ -1,0 +1,13 @@
+---
+title: "Systemic composability risk"
+summary: "DeFi protocols failing together when shared dependencies break."
+cluster: meta
+status: seedling
+---
+**Systemic composability risk** is the failure amplification when [[defi|DeFi]] protocols stack like Lego—sharing collateral, [[oracle-problem|oracles]], governance tokens, and liquidity pools—so one bug or market shock cascades. The 2022 Terra collapse stressed multiple protocols; Curve pool exploits targeted specific LP compositions with network-wide sentiment effects.
+
+Composability enables innovation—[[flash-loans|flash loans]] chaining actions atomically—but creates opaque dependency graphs. A stablecoin depeg triggers liquidations across [[lending|lending]] markets; an oracle glitch misprices collateral everywhere it feeds. Audits scope single contracts, not emergent cross-protocol equilibria.
+
+Risk managers map "contagion channels": shared stablecoins, wrapped assets ([[bridges-wrapped-assets|bridges]]), staking derivatives, and leveraged [[governance-token|governance]] positions. [[common-vulnerabilities|Common vulnerabilities]] in one library (e.g. reentrancy in a widely forked contract) replicate instantly.
+
+Users cannot diversify away systemic events within one ecosystem easily. Regulators cite composability for macro-prudential concern. Builders can use isolation modes, debt ceilings, and circuit breakers—centralisation levers that admit composability has limits. Treat DeFi as a coupled financial network, not isolated apps.

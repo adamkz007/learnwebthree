@@ -1,0 +1,13 @@
+---
+title: "Threshold signatures and TSS"
+summary: "Distributed key generation so m-of-n parties sign without exposing a full private key."
+cluster: crypto
+status: seedling
+---
+**Threshold signatures** split signing authority so any **m-of-n** participants can produce a valid signature without reconstructing the full private key on one machine. **Threshold signature schemes** (TSS) implement this with distributed key generation (DKG) and partial signing rounds. The concept extends Shamir secret sharing (1979) to interactive cryptography protocols used by custody providers and [[smart-contract-wallet-multisig|smart contract wallets]].
+
+On-chain Ethereum multisig stores logic in a contract—each signer submits a transaction or approval, costing gas and revealing policy. TSS multisig can produce one [[ecdsa-secp256k1|ECDSA]] signature indistinguishable from a single-key spend, compatible with normal [[transaction|transactions]] and [[eoa|EOAs]]. Off-chain coordination replaces on-chain round trips at the cost of complex protocol security.
+
+TSS introduces new failure modes: corrupted DKG, biased randomness, denial of service during signing, and vendor lock-in to specific MPC implementations. Slashing and audit trails may be weaker than transparent on-chain multisig. Exchanges and institutional custodians use TSS heavily; retail users more often use Gnosis Safe-style contract multisig or hardware keys.
+
+TSS is related to but distinct from [[bls-signatures|BLS aggregation]] and [[account-abstraction-erc4337|account abstraction]]. Evaluate who holds key shares, how shares rotate on member changes, and what happens if fewer than m parties cooperate. Threshold custody reduces single-device theft but does not eliminate insider collusion or legal seizure of share holders.

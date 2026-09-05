@@ -7,6 +7,9 @@ import UtxoVsAccount from './widgets/UtxoVsAccount';
 import FeeMarket from './widgets/FeeMarket';
 import AmmCurve from './widgets/AmmCurve';
 import RollupBatch from './widgets/RollupBatch';
+import SlippageCalculator from './widgets/SlippageCalculator';
+import KzgVisualizer from './widgets/KzgVisualizer';
+import ModularStackDiagram from './widgets/ModularStackDiagram';
 
 const WIDGETS: Record<string, ComponentType> = {
   HashPlayground,
@@ -17,6 +20,9 @@ const WIDGETS: Record<string, ComponentType> = {
   FeeMarket,
   AmmCurve,
   RollupBatch,
+  SlippageCalculator,
+  KzgVisualizer,
+  ModularStackDiagram,
 };
 
 interface Props {

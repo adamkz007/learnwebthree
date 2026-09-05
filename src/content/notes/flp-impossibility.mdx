@@ -1,0 +1,13 @@
+---
+title: "FLP impossibility"
+summary: "No deterministic async consensus protocol guarantees termination if one process may crash."
+cluster: distributed
+status: seedling
+---
+The **FLP impossibility** result shows that in an asynchronous network—where message delays are unbounded—no deterministic consensus protocol can guarantee termination if even one process may fail by crashing. Michael Fischer, Nancy Lynch, and Michael Paterson published the proof in 1985, before blockchains existed. It sets a ceiling on what classical distributed consensus can promise without timing assumptions or randomness.
+
+The proof does not say consensus is impossible in practice. It says **deterministic, wait-free agreement** cannot hold for all schedules. Real systems escape the impossibility by weakening guarantees: using timeouts ([[synchrony-assumptions|partial synchrony]]), randomised algorithms, or failure detectors. [[pbft-tendermint|PBFT]]-style protocols progress when messages arrive within bounded delay; [[nakamoto-consensus|Nakamoto consensus]] uses proof-of-work randomness to break symmetry among competing blocks.
+
+Blockchains face FLP-like tensions in liveness. If the network partitions indefinitely, honest nodes may not converge without external coordination. Proof-of-work keeps producing blocks on both sides; proof-of-stake may enter [[inactivity-leak|inactivity leak]] or require social recovery. Users experience this as delayed [[finality]] or reorganisations, not as a formal "FLP violation" because the models differ.
+
+FLP matters conceptually for protocol designers and auditors. Any claim that a decentralised system "always reaches consensus" in arbitrary async conditions contradicts FLP unless the claim hides assumptions—synchrony, randomness, or a trusted setup. Evaluate which assumptions a chain relies on to make progress and what happens when those assumptions fail.

@@ -1,0 +1,13 @@
+---
+title: "ERC-4626 tokenized vaults"
+summary: "Standard interface for yield-bearing vault shares representing deposited assets."
+cluster: contracts
+status: seedling
+---
+**ERC-4626** standardises **tokenized vaults**: contracts that accept an underlying [[erc-20|ERC-20]] asset and mint **share tokens** representing pro-rata claims on the vault's holdings. Fei Protocol contributors proposed the standard in 2021; it was finalised as an ERC in 2022. Before 4626, each yield protocol invented incompatible deposit/withdraw interfaces, complicating aggregators and composability.
+
+The interface specifies `deposit`, `mint`, `withdraw`, and `redeem` with predictable conversion between assets and shares using `convertToShares` and `convertToAssets`. Share price rises as the vault earns yield or falls if losses occur. Integrators can treat diverse strategies—[[lending]] markets, auto-compounders, RWA custodians—through one ABI shape.
+
+4626 does not guarantee safety. Vaults can invest in risky strategies, use flawed accounting, or suffer [[oracle-problem|oracle]] mispricing. Share tokens are ERC-20s themselves, enabling transfers, collateral use, and secondary markets. Attackers target rounding, donation/inflation attacks on empty vaults, and permissive hooks in malicious implementations.
+
+For users, verify underlying asset, strategy disclosures, pause/upgradability, and whether reported APY is gross of fees. For developers, use audited base implementations, document expected share price behaviour, and test edge cases at zero supply. ERC-4626 improves wiring between protocols; it does not replace credit and smart-contract risk analysis.

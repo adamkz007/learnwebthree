@@ -1,0 +1,13 @@
+---
+title: "Schnorr and Taproot"
+summary: "Linear signature aggregation and Bitcoin's script privacy upgrade."
+cluster: crypto
+status: seedling
+---
+**Schnorr signatures** use a simpler mathematical structure than ECDSA: signatures are linear in the randomness, enabling **signature aggregation**—many parties co-sign one compact proof. Claus Schnorr patented the scheme in 1989; Bitcoin activated Schnorr via BIP 340 in the Taproot upgrade (November 2021). Ethereum execution transactions still predominantly use [[ecdsa-secp256k1|ECDSA]], while consensus uses [[bls-signatures|BLS]] for different aggregation goals.
+
+Taproot combines Schnorr with Merkleized scripts so single-signature spends and complex conditions look identical on chain—improving privacy and saving space. Only the executed script path is revealed when needed. This differs from Ethereum's account model, where contract code is visible at the address.
+
+Schnorr's linearity enables multisignature without on-chain overhead proportional to signers—MuSig2 protocols coordinate nonce handling off chain. Mishandled nonce reuse leaks private keys. Ethereum researchers have discussed Schnorr for L2 and batch verification, but ecosystem inertia around ECDSA tooling remains strong.
+
+For cross-chain literacy, recognise Schnorr as Bitcoin's modern signature default while Ethereum uses ECDSA at execution and BLS at consensus. Aggregation benefits differ: Schnorr merges participant signatures; BLS merges signatures on the same message from many validators. Both reduce on-chain footprint compared to naive multisig loops.

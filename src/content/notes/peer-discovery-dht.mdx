@@ -1,0 +1,13 @@
+---
+title: "Peer discovery and DHT"
+summary: "How nodes find each other without a central directory server."
+cluster: distributed
+status: seedling
+---
+**Peer discovery** is how blockchain nodes locate counterparts to form a [[peer-to-peer-network|P2P]] mesh. Early Bitcoin used DNS seeds and hard-coded IP lists; Ethereum adds discv4/discv5 UDP-based discovery and ENR records. **Distributed hash tables** (DHTs), notably Kademlia in BitTorrent and adapted in devp2p, map node IDs to routing tables so queries hop toward targets without central coordination.
+
+A new node bootstraps from trusted seeds, then asks neighbours for more peers, filtering by chain ID, client capabilities, and reputation heuristics. Poor discovery enables [[eclipse-attack|eclipse attacks]] if an adversary fills routing slots. VPNs, NAT, and mobile networks complicate inbound connectivity; many nodes are outbound-only.
+
+Discovery is separate from [[gossip-protocol|gossip propagation]]: discovery finds peers; gossip spreads [[transaction|transactions]] and blocks among them. [[node-types|Node types]] differ in how many peers they maintain—archival nodes serve history; light nodes need fewer connections but trust more.
+
+Operators improve resilience with diverse bootstrap sources, static trusted peers, and monitoring peer counts. Application developers rarely configure discovery but depend on it when running their own nodes. L2 sequencers and indexers often skip P2P entirely, recentralising propagation paths compared to L1.

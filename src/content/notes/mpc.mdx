@@ -1,0 +1,13 @@
+---
+title: "Multi-party computation"
+summary: "Parties jointly compute a function without revealing their private inputs."
+cluster: crypto
+status: seedling
+---
+**Multi-party computation** (MPC) lets multiple parties evaluate a function over their combined inputs while keeping each input private except what the output reveals. Yao's garbled circuits (1982) and Goldreich-Micali-Wigderson protocols established the field. In crypto, MPC secures custody ([[threshold-multisig-tss|threshold signing]]), private auctions, and collaborative key generation without a single trusted dealer.
+
+MPC differs from [[zero-knowledge-proof|zero-knowledge proofs]]: ZK proves one party knows a witness; MPC splits computation across parties who may all contribute secrets. A wallet using MPC for signing never assembles the full private key on one device—each share signs partially until a complete [[digital-signature|signature]] emerges.
+
+Implementations face networking, latency, and abort attacks: malicious parties can halt signing or leak bits through side channels. MPC custody providers become trust points with proprietary protocols. On-chain verification still sees only the final signature or proof.
+
+MPC complements but does not replace smart-contract logic. DeFi protocols may use MPC for oracle aggregation off chain while posting results on chain. Assess vendor security models, share refresh policies, and whether failure modes revert to human intervention—MPC removes single-key theft at the cost of operational complexity.

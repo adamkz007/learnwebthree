@@ -1,0 +1,13 @@
+---
+title: "Modular vs monolithic blockchain"
+summary: "Whether one chain handles everything or roles split across specialised layers."
+cluster: scaling
+status: budding
+---
+A **monolithic blockchain** executes transactions, orders them, reaches consensus, and stores data on the same network with the same validator set. Bitcoin and pre-rollup Ethereum are largely monolithic: every full node downloads, validates, and stores the entire chain history. A **modular blockchain** separates these functions across layers or specialised chains—execution on [[rollup|rollups]], settlement on L1, [[data-availability|data availability]] on a dedicated DA layer, or shared sequencing infrastructure.
+
+The modular framing gained traction after Mustafa Al-Bassam's 2018 LazyLedger paper proposed a minimal "data availability and consensus" layer with execution elsewhere. Celestia launched as a DA-focused chain in 2023; Ethereum's roadmap treats L1 as settlement and DA while rollups handle execution. The split trades operational complexity for scalability: each layer can optimise for its job, but users inherit more moving parts and bridge assumptions.
+
+Monolithic designs simplify reasoning. One security model, one validator set, one sync path. Modular designs can scale execution horizontally by adding rollups but introduce [[bridges-wrapped-assets|bridge]] risks, [[sequencer-centralisation|sequencer centralisation]], and questions about who stores data and for how long. A [[validium-volition|validium]] that posts only state roots without DA on L1 is modular but weaker than a rollup that posts full batch data.
+
+Neither label guarantees performance. A monolithic chain can be slow; a modular stack can be insecure if DA or sequencing is weak. Evaluate concrete guarantees: where execution happens, where fraud or validity proofs settle, where batch data lives, and what a user needs to exit if operators fail. The modular/monolithic distinction is an architectural map, not a quality ranking.

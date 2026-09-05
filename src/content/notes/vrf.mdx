@@ -1,0 +1,13 @@
+---
+title: "Verifiable random function"
+summary: "A keyed function whose output looks random but comes with a proof anyone can verify."
+cluster: crypto
+status: budding
+---
+A **verifiable random function** (VRF) maps an input to a pseudorandom output and a proof that the output was computed correctly from a secret key. Silvio Micali, Michael Rabin, and Salil Vadhan defined VRFs in 1999. Blockchains use them when a protocol needs unpredictable but publicly auditable randomness—proposer selection, lottery draws, or leader election—without trusting a central randomness beacon.
+
+Given a secret key and an input such as an epoch number, the VRF produces an output and a proof. Anyone with the corresponding public key can verify the proof and recover the same output. Without the secret key, the output is indistinguishable from random to an adversary who cannot predict future values. This differs from hashing a public seed, which an adversary who knows all inputs can compute in advance.
+
+Ethereum's consensus does not use a full VRF for every proposer pick. Instead it combines [[randao|RANDAO]] reveal mixing with stake-weighted shuffling. Other chains—notably Algorand and some Cosmos designs—embed VRFs directly in block production. [[proof-of-stake|Proof-of-stake]] systems often need both unpredictability and verifiability so that no single party can grind seeds to obtain favourable slots while everyone can confirm the selection was fair.
+
+VRFs rely on cryptographic assumptions—typically that certain elliptic-curve or pairing problems remain hard—and on key custody. If the VRF secret leaks, an adversary can predict outputs. If the proof verification is buggy, invalid randomness might be accepted. When evaluating a protocol's fairness, ask whether randomness is secret until reveal, publicly verifiable, and ungrindable by block proposers or validators with partial knowledge.

@@ -12,6 +12,10 @@ export default defineConfig({
   integrations: [
     mdx({
       remarkPlugins: [wikilink],
+      syntaxHighlight: {
+        type: 'shiki',
+        excludeLangs: ['mermaid'],
+      },
       rehypePlugins: [
         [
           rehypeMermaid,

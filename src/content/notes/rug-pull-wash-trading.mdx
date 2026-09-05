@@ -1,0 +1,13 @@
+---
+title: "Rug pulls and wash trading"
+summary: "Scams that drain liquidity or fake volume to mislead traders."
+cluster: apps
+status: seedling
+---
+A **rug pull** removes liquidity or disables sells after promoters attract buyers—classic exit scam in token launches. Variants include hidden mint functions, unverified contracts, and malicious [[approve-transferfrom|approve]] phishing. **Wash trading** artificially inflates volume by self-trading to rank on aggregators or attract [[speculation-vs-utility|speculative]] flow.
+
+Rug pulls exploit permissionless deployment: anyone can create [[erc-20|ERC-20]] tokens and [[liquidity-pool|pools]]. Audits and locked liquidity reduce but do not eliminate risk—upgradeable proxies and owner mints remain dangerous. Social engineering and fake KOL promotion dominate distribution.
+
+Wash trading distorts market quality metrics on chains with low fees; analytics firms filter suspicious patterns. NFT and meme coin cycles repeat these dynamics with faster cadence. [[regulatory-surface|Regulators]] treat some rugs as fraud; on-chain anonymity complicates enforcement.
+
+Defences: verify contract source on [[block-explorers|explorers]], check ownership renouncement and liquidity locks, limit approvals, use reputable routers, and treat sudden volume spikes skeptically. Education complements tooling—no global kill switch exists on permissionless chains.

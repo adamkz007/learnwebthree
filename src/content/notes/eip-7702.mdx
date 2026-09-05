@@ -1,0 +1,13 @@
+---
+title: "EIP-7702"
+summary: "Lets EOAs delegate execution to contract code for one transaction."
+cluster: ethereum
+status: seedling
+---
+**EIP-7702**, included in Ethereum's Pectra upgrade (2025), lets an [[eoa|externally owned account]] attach **delegation designators** in a transaction so that, for that tx, the account executes code from a specified implementation contract—similar to temporary [[account-abstraction-erc4337|account abstraction]] without deploying a permanent wallet contract first.
+
+The pattern bridges EOAs and [[smart-contract-wallet-multisig|smart contract wallets]]: users keep familiar addresses while gaining batching, sponsorship, or validation logic from delegate contracts. It differs from ERC-4337's separate UserOperation mempool and from permanent proxy wallets that store code at the address.
+
+Delegation introduces security questions: which implementations users trust, whether phishing can trick delegation to malicious code, and how revocation works. Wallets must display delegation targets clearly; auditors track delegate call surfaces on EOAs as new attack paths.
+
+EIP-7702 sits in the [[ethereum-roadmap|roadmap's]] UX cluster alongside passkeys and paymasters. It does not remove [[gas|gas]] costs or L1 throughput limits. Evaluate whether a flow uses 7702 delegation, a full contract wallet, or ERC-4337 bundlers—each shifts trust and recovery differently.

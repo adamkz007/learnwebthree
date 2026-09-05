@@ -1,0 +1,13 @@
+---
+title: "Restaking and EigenLayer"
+summary: "Reusing staked ETH to secure additional services, adding yield and slashing surface."
+cluster: consensus
+status: seedling
+---
+**Restaking** lets validators reuse already-staked ETH—or liquid staking tokens—as collateral for **actively validated services** (AVSs) beyond core Ethereum consensus. EigenLayer, proposed by Sreeram Kannan and launched on mainnet in 2024, popularised the pattern: operators opt in to additional slashing conditions enforced by smart contracts on Ethereum, earning extra fees from middleware such as oracles, bridges, or data availability layers.
+
+The economic idea is capital efficiency. Ethereum security already backs the main chain; restaking pledges that same stake to attest to other protocols' correctness. If an operator misbehaves on an AVS, it faces slashing on restaked collateral in addition to consensus penalties. Users who delegate to operators inherit compounded yield and compounded risk.
+
+Restaking introduces **shared security** and **shared failure**. A bug or governance attack in one AVS could slash stake that also secures Ethereum validation through the same operator keys. Correlation risk rises when many services stack slashing conditions on overlapping collateral. [[liquid-staking|Liquid staking]] tokens used as restaking input add smart-contract layers between user funds and native stake.
+
+Critics argue restaking externalises complexity and concentrates operator power; proponents see it as modular security marketplaces aligned with [[modular-vs-monolithic|modular blockchain]] design. Regulators and protocol designers still debate whether restaked services are "secured by Ethereum" or by a thinner economic slice with distinct trust assumptions. Read slashing conditions, operator concentration, and exit liquidity before treating restaking yield as equivalent to base staking rewards.

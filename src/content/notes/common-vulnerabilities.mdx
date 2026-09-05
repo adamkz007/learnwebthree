@@ -1,0 +1,13 @@
+---
+title: "Common smart contract vulnerabilities"
+summary: "Recurring bug classes that auditors hunt and attackers exploit."
+cluster: contracts
+status: budding
+---
+**Common smart contract vulnerabilities** are failure patterns that recur across Solidity projects despite language improvements and tooling. Ethereum's early history—The DAO [[reentrancy|reentrancy]] in 2016, Parity wallet bugs, repeated ERC-20 mishandling—established a catalogue that security firms now scan for systematically. No checklist replaces domain-specific reasoning, but these classes appear often enough to treat as first-class concepts.
+
+**Reentrancy** calls back before state updates finish. **Integer overflow** was common before Solidity 0.8 default checks. **Access control** bugs leave admin functions callable by anyone. **Oracle manipulation** uses flash-borrowed capital to distort [[price-feeds|price feeds]] and trigger unfair [[liquidation|liquidations]]. **Front-running** and sandwich attacks exploit public mempools. **Denial of service** via unbounded loops, failed external calls, or gas griefing blocks critical paths. **Logic errors** in reward accounting, rounding, and token decimals cause slow drains rather than single dramatic exploits.
+
+Defensive patterns map to these classes. [[checks-effects-interactions|Checks-effects-interactions]] ordering, reentrancy guards, pull over push payments, oracle time-weighted averages, access modifiers, and pausability each address specific risks. [[formal-verification|Formal verification]] and static analysis catch some issues; fuzzing and invariant testing catch others. Upgradable [[proxy-upgradeability|proxies]] reintroduce governance risk after an initial clean audit.
+
+Vulnerability catalogues evolve with the ecosystem. Cross-contract composability creates novel [[systemic-composability-risk|systemic risks]] when protocols integrate without modelling each other's failure modes. MEV-aware design, account abstraction, and layer-2 batching add new surfaces. Treat "audited" as time-limited: upgrades, new integrations, and changed market conditions can invalidate prior assumptions. Read audit reports for scope limits, not as guarantees.

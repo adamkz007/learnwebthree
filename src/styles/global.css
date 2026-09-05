@@ -135,6 +135,12 @@ body {
   overflow-x: auto;
   height: calc(100vh - 3.5rem);
   scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-pane-border) transparent;
+}
+
+.note-stack-container {
+  position: relative;
 }
 
 .note-pane {
@@ -143,43 +149,84 @@ body {
   scroll-snap-align: start;
   border-right: 1px solid var(--color-pane-border);
   padding: 2rem 2.5rem;
+  position: relative;
+  background: var(--color-paper);
+  box-shadow: 6px 0 16px -8px rgba(0, 0, 0, 0.12);
+  transition: flex-basis 0.25s ease, box-shadow 0.25s ease;
+  z-index: 1;
+}
+
+.note-pane:not([data-collapsed]) {
+  z-index: 20;
 }
 
 .dark .note-pane {
   border-right-color: var(--color-pane-border-dark);
+  background: var(--color-paper-dark);
+  box-shadow: 6px 0 16px -8px rgba(0, 0, 0, 0.35);
 }
 
 .note-pane[data-collapsed] {
+  position: sticky;
+  left: calc(var(--collapsed-offset, 0) * 2.5rem);
   flex: 0 0 2.5rem;
+  flex-shrink: 0;
   overflow: hidden;
-  padding: 1rem 0;
+  padding: 0;
   cursor: pointer;
-  writing-mode: vertical-rl;
-  text-orientation: mixed;
   background: var(--color-collapsed);
+  box-shadow: 4px 0 10px -4px rgba(0, 0, 0, 0.1);
+  z-index: calc(var(--collapsed-offset, 0) + 1);
+}
+
+.note-pane[data-collapsed]:hover {
+  background: #e8e4de;
 }
 
 .dark .note-pane[data-collapsed] {
   background: var(--color-collapsed-dark);
 }
 
+.dark .note-pane[data-collapsed]:hover {
+  background: #353230;
+}
+
 .note-pane[data-collapsed] > * {
   visibility: hidden;
   height: 0;
   overflow: hidden;
+  pointer-events: none;
 }
 
 .note-pane[data-collapsed]::after {
   content: attr(data-pane-title);
+  display: block;
   visibility: visible;
+  height: 100%;
   font-family: var(--font-sans);
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
   color: var(--color-ink-muted);
-  padding: 0.5rem;
+  padding: 1rem 0.625rem;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color 0.15s ease;
+}
+
+.note-pane[data-collapsed]:hover::after {
+  color: var(--color-ink);
 }
 
 .dark .note-pane[data-collapsed]::after {
   color: var(--color-ink-muted-dark);
+}
+
+.dark .note-pane[data-collapsed]:hover::after {
+  color: var(--color-ink-dark);
 }
 
 .note-preview-popover {

@@ -1,0 +1,13 @@
+---
+title: "Access lists (EIP-2930)"
+summary: "Transactions that declare touched addresses up front for gas discounts."
+cluster: ethereum
+status: seedling
+---
+**EIP-2930**, part of the Berlin upgrade (April 2021), introduced **access list transactions** (type 1). Senders enumerate addresses and storage keys the execution will touch; the EVM pre-warms those accounts, reducing gas relative to cold access during execution. Typed envelopes also paved the way for [[eip-1559|EIP-1559]] type-2 txs.
+
+Access lists help complex interactions—multi-hop DeFi routes, large contract batches—where cold storage reads dominate cost. Wallets and bundlers can simulate once to construct lists automatically. Incorrect lists still execute but forfeit discounts.
+
+Lists interact with [[transaction-lifecycle|transaction lifecycle]] and block packing: miners and builders see touched dependencies earlier, slightly changing MEV visibility. They do not grant priority by themselves; [[gas-limit-price|gas price]] still orders competition.
+
+EIP-2930 is optional infrastructure—many simple transfers skip it. Developers optimising high-frequency protocols or L2 batch posting should measure savings versus simulation overhead. Later roadmap items like [[verkle-trees-statelessness|Verkle witnesses]] may shift cost profiles for state access differently than warm/cold distinctions today.

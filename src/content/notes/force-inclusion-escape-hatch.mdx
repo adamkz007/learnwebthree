@@ -1,0 +1,13 @@
+---
+title: "Forced inclusion and escape hatches"
+summary: "L2 paths for users to post transactions on L1 if the sequencer censors."
+cluster: scaling
+status: seedling
+---
+**Forced inclusion** mechanisms let users submit [[transaction|transactions]] directly to L1 contracts when an L2 [[sequencer-centralisation|sequencer]] censors or halts. **Escape hatches** generalise emergency exits—proving balances and withdrawing via L1 without operator cooperation, often after delays. Optimistic rollups specify canonical transaction ordering windows; some designs include explicit forced-queue contracts.
+
+Without forced inclusion, sequencers are trusted for liveness even if fraud proofs protect safety. Censorship against specific addresses becomes a policy choice, not a protocol impossibility. Decentralised sequencer sets and threshold encryption mempools are alternative mitigations with their own tradeoffs.
+
+Escape hatches matter during operator failure or hostile capture. Users must monitor L1 for hatch activation, hold L1 gas, and understand proof requirements—often merkle proofs of state. Hatch complexity and time delays discourage casual use but bound worst-case trust.
+
+When choosing L2s, read forced-inclusion docs beyond marketing decentralisation. Test whether the path is live on mainnet, what delay applies, and whether [[data-availability|data availability]] on L1 suffices to construct proofs. Forced inclusion connects [[trust-minimisation|trust minimisation]] theory to operational user rights.

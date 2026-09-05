@@ -1,0 +1,13 @@
+---
+title: "Data availability sampling"
+summary: "Light nodes verify that block data was published by checking random samples."
+cluster: scaling
+status: seedling
+---
+**Data availability sampling** (DAS) lets nodes gain high confidence that block data was published without downloading every byte. Each node requests random chunks of erasure-coded data; if unavailable chunks appear, the block is rejected. Mustafa Al-Bassam, Alberto Sonnino, and Vitalik Buterin formalised the approach for blockchain scaling in 2018–2020. It underpins Ethereum's [[danksharding|danksharding]] roadmap alongside [[kzg-commitments|KZG commitments]].
+
+Full nodes today download all block data—a bottleneck as throughput grows. DAS targets **light nodes** that participate in availability checks with minimal bandwidth. Erasure coding expands a blob into larger encoded pieces; any sufficient subset reconstructs the whole. Random sampling yields probabilistic guarantees: if an adversary withholds even a small fraction, honest samplers detect holes with high probability.
+
+DAS differs from fraud proofs for execution. Availability sampling asks "was the data published?" not "was the transition correct?" [[rollup|Rollups]] still need validity or fraud proofs for execution; DAS scales how much data Ethereum can attest to cheaply. [[eip-4844-blobs|EIP-4844]] was proto-danksharding—blobs with KZG but without full DAS yet.
+
+Implementing DAS requires peer networking, sampling protocols, and assumptions about minimum honest sampler counts. Adversaries could target specific nodes with withholding attacks; parameter choices set confidence levels. Until DAS ships, rollups rely on full nodes downloading blob data during the retention period. Evaluate scaling claims that assume DAS is live versus planned.

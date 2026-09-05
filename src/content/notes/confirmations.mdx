@@ -1,0 +1,13 @@
+---
+title: "Confirmations"
+summary: "Blocks built on top of your transaction—each one makes reorg harder."
+cluster: chain
+status: seedling
+---
+**Confirmations** count how many blocks have been appended after the block containing your [[transaction]]. Zero confirmations means the tx is in the [[mempool]] or latest block but could still be reorged or replaced via [[replace-by-fee|RBF]]. Each additional block on PoW chains exponentially increases the work needed to reverse history under honest majority assumptions; on PoS chains, [[finality]] rules define stronger thresholds after checkpoints.
+
+Exchanges and merchants pick confirmation thresholds by risk: Bitcoin often waits six blocks; Ethereum L1 may wait a dozen blocks or until finality gadgets mark checkpoints finalized. High-value flows wait longer; low-value in-person sales may accept one confirmation. [[layer-2|L2s]] use different rules—sequencer pre-confirmations are fast but trust the sequencer until L1 batch finality.
+
+Confirmations measure **probabilistic** or **economic** security, not absolute guarantee. Deep reorgs remain possible on small PoW chains; slashing makes large PoS reorgs costly but not impossible before finality. Bridges must align confirmation counts across chains or risk cross-chain double spends.
+
+Users confuse "included in a block" with "safe to treat as settled." UI should distinguish pending, confirmed, and finalized states. [[light-clients|Light clients]] verify inclusion proofs against headers they trust; confirmation policy remains application-level.

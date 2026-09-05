@@ -1,0 +1,13 @@
+---
+title: "Shared sequencing"
+summary: "One sequencer ordering transactions for multiple rollups or chains."
+cluster: scaling
+status: seedling
+---
+**Shared sequencing** proposes one entity or network ordering blocks for multiple [[rollup|rollups]], enabling atomic cross-rollup transactions and unified ordering fairness. Espresso Systems, Astria, and rollup stack research explore shared sequencers as middleware between L1 and many L2s—contrasting with today's per-chain sequencers in most OP Stack and Arbitrum deployments.
+
+Benefits include cross-chain composability without slow L1 bridges for every hop and potentially reduced [[sequencer-centralisation|sequencer centralisation]] if the shared layer is decentralised. Risks correlate failures: one sequencer bug or censorship affects many chains; MEV extraction centralises at the shared layer.
+
+Shared sequencing differs from [[rollup-stacks-superchain|Superchain]] governance alignment—stacks may share software without sharing live ordering. It also differs from L1 Ethereum ordering, which remains the ultimate settlement anchor.
+
+Evaluate claims carefully: "shared sequencer" may mean one company's server for partner chains or a decentralised BFT ordering service. Ask who runs it, whether users can [[force-inclusion-escape-hatch|force inclusion]] on each rollup independently, and how cross-rollup atomicity fails under partition.

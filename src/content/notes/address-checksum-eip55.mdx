@@ -1,0 +1,13 @@
+---
+title: "Address checksum (EIP-55)"
+summary: "Mixed-case hex encoding that detects typos in Ethereum addresses."
+cluster: infra
+status: seedling
+---
+**EIP-55**, by Vitalik Buterin (2016), defines a **checksum encoding** for Ethereum addresses: hex digits use mixed case derived from hashing the lowercase address with [[keccak-256|Keccak-256]]. Wallets and libraries validate case on entry; altering one character likely breaks checksum validation, catching transcription errors before sending funds.
+
+Checksum addresses appear alongside lowercase and all-caps forms in tooling; modern libraries default to checksummed display. They do not authenticate ownership—anyone can send to any valid address—and they do not prevent sending to a wrong but valid address (phishing addresses). They reduce fat-finger errors only.
+
+Checksum interacts with [[encodings|encoding]] standards and [[key-to-address|address derivation]] from public keys. Contract addresses inherit checksum formatting when displayed; CREATE2 addresses are equally checksummable. Some L2s reuse Ethereum address formats with different [[chain-id-eip155|chain IDs]].
+
+Developers should use libraries that enforce EIP-55 on user input and display. Users should still verify addresses via multiple channels for high-value transfers—checksum is not a substitute for address book discipline or ENS names ([[ens|ENS]]) resolving correctly.

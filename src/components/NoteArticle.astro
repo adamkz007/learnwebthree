@@ -15,7 +15,14 @@ const allNotes = await getCollection('notes');
 const noteMap = Object.fromEntries(allNotes.map((n) => [n.id, n.data]));
 ---
 
-<article class="prose-note" data-note-slug={entry.id} data-pagefind-body>
+<article
+  class="prose-note"
+  data-note-slug={entry.id}
+  data-pagefind-body={partial ? undefined : true}
+  data-summary={entry.data.summary}
+  data-cluster={entry.data.cluster}
+  data-pagefind-meta="summary[data-summary], cluster[data-cluster]"
+>
   {!partial && (
     <div class="mb-4 flex items-center gap-2 font-sans text-xs text-[var(--color-ink-muted)] dark:text-[var(--color-ink-muted-dark)]">
       <span>{CLUSTER_LABELS[entry.data.cluster]}</span>
@@ -29,7 +36,10 @@ const noteMap = Object.fromEntries(allNotes.map((n) => [n.id, n.data]));
   )}
   <Content />
   {backlinks.length > 0 && (
-    <section class="mt-10 border-t border-[var(--color-pane-border)] dark:border-[var(--color-pane-border-dark)] pt-6">
+    <section
+      class="mt-10 border-t border-[var(--color-pane-border)] dark:border-[var(--color-pane-border-dark)] pt-6"
+      data-pagefind-ignore
+    >
       <h2 class="font-sans text-sm font-semibold uppercase tracking-wide text-[var(--color-ink-muted)] dark:text-[var(--color-ink-muted-dark)] mb-3">
         Links to this note
       </h2>

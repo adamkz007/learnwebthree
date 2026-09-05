@@ -1,0 +1,13 @@
+---
+title: "Plasma"
+summary: "Early L2 design: Merkle roots on L1 with exit games for fraud."
+cluster: scaling
+status: seedling
+---
+**Plasma** is a scaling framework where a chain operator publishes block roots to L1 and users hold Merkle proofs of their balances. If the operator misbehaves, users **exit** to L1 within a challenge window by presenting proofs—a design Joseph Poon and Vitalik Buterin described in 2017. Plasma chains promised high throughput without L1 execution of every tx.
+
+Mass exit problems emerged: if many users exit simultaneously during fraud, L1 congestion limits throughput—"exit queue" attacks. Data availability issues mirror [[validium-volition|validium]] concerns if operators withhold history. Ethereum research pivoted toward [[rollup|rollups]] with clearer DA on L1 and simpler safety stories.
+
+Some projects adapted Plasma ideas for specific domains; most general-purpose DeFi moved to optimistic or ZK rollups. Plasma remains a historical lesson in game-theoretic L2 security and the importance of [[data-availability|data availability]].
+
+Understanding Plasma clarifies why modern rollups post transaction data (or blobs) rather than only roots. Compare exit windows to [[fraud-proof|optimistic challenge periods]] and [[force-inclusion-escape-hatch|forced inclusion]] mechanisms on current L2s.
