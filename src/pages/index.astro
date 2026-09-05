@@ -1,0 +1,85 @@
+---
+import Base from '../layouts/Base.astro';
+import NotePreview from '../components/NotePreview';
+---
+
+<Base title="learnwebthree — Learn web3 interactively">
+  <NotePreview client:load />
+  <div class="space-y-8">
+    <header>
+      <h1 class="text-3xl font-semibold tracking-tight mb-3">learnwebthree</h1>
+      <p class="text-[var(--color-ink-muted)] dark:text-[var(--color-ink-muted-dark)] text-lg leading-relaxed">
+        Atomic, densely-linked notes for learning the concepts and technologies underpinning web3.
+        Click any link to open notes in a stacked pane — like a conversation with the material.
+      </p>
+    </header>
+
+    <section>
+      <h2 class="font-sans text-sm font-semibold uppercase tracking-wide text-[var(--color-ink-muted)] mb-4">
+        Start here
+      </h2>
+      <ul class="space-y-3">
+        <li>
+          <a href="/n/what-is-web3" data-note-link="what-is-web3" class="note-link text-lg">
+            What web3 claims
+          </a>
+          <p class="text-sm text-[var(--color-ink-muted)] mt-1">The narrative before the mechanics.</p>
+        </li>
+        <li>
+          <a href="/n/blockchain" data-note-link="blockchain" class="note-link text-lg">
+            Blockchain
+          </a>
+          <p class="text-sm text-[var(--color-ink-muted)] mt-1">The core data structure everything else sits on.</p>
+        </li>
+        <li>
+          <a href="/n/ethereum" data-note-link="ethereum" class="note-link text-lg">
+            Ethereum
+          </a>
+          <p class="text-sm text-[var(--color-ink-muted)] mt-1">Programmable blockchain and smart contracts.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section>
+      <h2 class="font-sans text-sm font-semibold uppercase tracking-wide text-[var(--color-ink-muted)] mb-4">
+        Reading paths
+      </h2>
+      <div class="grid sm:grid-cols-3 gap-4 font-sans text-sm">
+        <div class="rounded-lg border border-[var(--color-pane-border)] dark:border-[var(--color-pane-border-dark)] p-4">
+          <h3 class="font-semibold mb-2">From zero</h3>
+          <p class="text-[var(--color-ink-muted)] text-xs leading-relaxed">
+            what-is-web3 → blockchain → hash-function → proof-of-work → ethereum → smart-contract
+          </p>
+        </div>
+        <div class="rounded-lg border border-[var(--color-pane-border)] dark:border-[var(--color-pane-border-dark)] p-4">
+          <h3 class="font-semibold mb-2">Developer</h3>
+          <p class="text-[var(--color-ink-muted)] text-xs leading-relaxed">
+            key-to-address → transaction → evm → solidity → erc-20 → json-rpc
+          </p>
+        </div>
+        <div class="rounded-lg border border-[var(--color-pane-border)] dark:border-[var(--color-pane-border-dark)] p-4">
+          <h3 class="font-semibold mb-2">DeFi</h3>
+          <p class="text-[var(--color-ink-muted)] text-xs leading-relaxed">
+            defi → automated-market-maker → liquidity-pool → impermanent-loss → lending
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <p class="font-sans text-sm">
+      <a href="/map" class="text-[var(--color-link)] dark:text-[var(--color-link-dark)] underline">Browse the full map →</a>
+    </p>
+  </div>
+</Base>
+
+<script>
+  document.querySelectorAll('[data-note-link]').forEach((el) => {
+    el.addEventListener('click', (e) => {
+      if (window.innerWidth >= 768) {
+        e.preventDefault();
+        const slug = (el as HTMLElement).dataset.noteLink;
+        if (slug) window.location.href = `/n/${slug}`;
+      }
+    });
+  });
+</script>

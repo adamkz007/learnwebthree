@@ -1,0 +1,41 @@
+---
+import Base from './Base.astro';
+import NoteArticle from '../components/NoteArticle.astro';
+import NoteStack from '../components/NoteStack';
+import NotePreview from '../components/NotePreview';
+import { getCollection, render } from 'astro:content';
+import { buildLinkGraph } from '../lib/graph';
+
+interface Props {
+  slug: string;
+  stackedSlugs?: string[];
+}
+
+const { slug, stackedSlugs = [slug] } = Astro.props;
+
+const entry = (await getCollection('notes')).find((n) => n.id === slug);
+if (!entry) return Astro.redirect('/404');
+
+const { Content } = await render(entry);
+const graph = await buildLinkGraph();
+const backlinks = graph[slug]?.inbound ?? [];
+---
+
+<Base title={`${entry.data.title} — learnwebthree`} description={entry.data.summary} fullWidth>
+  <NotePreview client:load />
+  <NoteStack client:load initialSlugs={stackedSlugs} currentSlug={slug}>
+    <div class="note-stack" data-note-stack>
+      {
+        stackedSlugs.map((s, i) => (
+          <div class="note-pane" data-pane-slug={s} data-pane-title={s === slug ? entry.data.title : s} data-pane-index={i}>
+            {s === slug ? (
+              <NoteArticle entry={entry} Content={Content} backlinks={backlinks} />
+            ) : (
+              <div data-pane-placeholder={s} class="text-[var(--color-ink-muted)]">Loading…</div>
+            )}
+          </div>
+        ))
+      }
+    </div>
+  </NoteStack>
+</Base>

@@ -1,0 +1,217 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --font-sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --color-paper: #faf9f7;
+  --color-paper-dark: #1a1918;
+  --color-ink: #1c1b1a;
+  --color-ink-muted: #6b6560;
+  --color-ink-dark: #e8e6e3;
+  --color-ink-muted-dark: #9a9590;
+  --color-accent: #c45d3a;
+  --color-accent-hover: #a84d2f;
+  --color-link: #2d6a9f;
+  --color-link-dark: #6eb5e8;
+  --color-pane-border: #e0ddd8;
+  --color-pane-border-dark: #3a3836;
+  --color-collapsed: #f0ede8;
+  --color-collapsed-dark: #2a2826;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-serif);
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+.dark body {
+  background: var(--color-paper-dark);
+  color: var(--color-ink-dark);
+}
+
+.prose-note {
+  max-width: 42rem;
+  line-height: 1.7;
+}
+
+.prose-note h1 {
+  font-size: 1.75rem;
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+  letter-spacing: -0.02em;
+}
+
+.prose-note h2 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.prose-note p {
+  margin-bottom: 1rem;
+}
+
+.prose-note ul,
+.prose-note ol {
+  margin-bottom: 1rem;
+  padding-left: 1.5rem;
+}
+
+.prose-note li {
+  margin-bottom: 0.25rem;
+}
+
+.prose-note a.note-link {
+  color: var(--color-link);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.dark .prose-note a.note-link {
+  color: var(--color-link-dark);
+}
+
+.prose-note a.note-link:hover {
+  color: var(--color-accent);
+}
+
+.prose-note pre {
+  background: #f4f2ef;
+  border-radius: 0.375rem;
+  padding: 1rem;
+  overflow-x: auto;
+  font-family: ui-monospace, monospace;
+  font-size: 0.875rem;
+  margin-bottom: 1rem;
+}
+
+.dark .prose-note pre {
+  background: #2a2826;
+}
+
+.prose-note code {
+  font-family: ui-monospace, monospace;
+  font-size: 0.875em;
+  background: #f4f2ef;
+  padding: 0.125rem 0.375rem;
+  border-radius: 0.25rem;
+}
+
+.dark .prose-note code {
+  background: #2a2826;
+}
+
+.prose-note .mermaid {
+  margin: 1.5rem 0;
+  overflow-x: auto;
+}
+
+.prose-note .mermaid svg {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Mermaid theming via CSS variables */
+.mermaid svg {
+  --mermaid-node-fill: var(--color-paper);
+  --mermaid-node-stroke: var(--color-ink-muted);
+}
+
+.dark .mermaid svg {
+  --mermaid-node-fill: var(--color-paper-dark);
+  --mermaid-node-stroke: var(--color-ink-muted-dark);
+}
+
+.note-stack {
+  display: flex;
+  overflow-x: auto;
+  height: calc(100vh - 3.5rem);
+  scroll-snap-type: x proximity;
+}
+
+.note-pane {
+  flex: 0 0 min(42rem, 90vw);
+  overflow-y: auto;
+  scroll-snap-align: start;
+  border-right: 1px solid var(--color-pane-border);
+  padding: 2rem 2.5rem;
+}
+
+.dark .note-pane {
+  border-right-color: var(--color-pane-border-dark);
+}
+
+.note-pane[data-collapsed] {
+  flex: 0 0 2.5rem;
+  overflow: hidden;
+  padding: 1rem 0;
+  cursor: pointer;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  background: var(--color-collapsed);
+}
+
+.dark .note-pane[data-collapsed] {
+  background: var(--color-collapsed-dark);
+}
+
+.note-pane[data-collapsed] > * {
+  visibility: hidden;
+  height: 0;
+  overflow: hidden;
+}
+
+.note-pane[data-collapsed]::after {
+  content: attr(data-pane-title);
+  visibility: visible;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  color: var(--color-ink-muted);
+  padding: 0.5rem;
+}
+
+.dark .note-pane[data-collapsed]::after {
+  color: var(--color-ink-muted-dark);
+}
+
+.note-preview-popover {
+  position: fixed;
+  z-index: 50;
+  max-width: 20rem;
+  padding: 0.75rem 1rem;
+  background: white;
+  border: 1px solid var(--color-pane-border);
+  border-radius: 0.5rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  pointer-events: none;
+}
+
+.dark .note-preview-popover {
+  background: var(--color-paper-dark);
+  border-color: var(--color-pane-border-dark);
+}
+
+.widget-box {
+  border: 1px solid var(--color-pane-border);
+  border-radius: 0.5rem;
+  padding: 1.25rem;
+  margin: 1.5rem 0;
+  background: white;
+}
+
+.dark .widget-box {
+  border-color: var(--color-pane-border-dark);
+  background: #242220;
+}
+
+.status-seedling { color: #6b8e23; }
+.status-budding { color: #daa520; }
+.status-evergreen { color: #2e8b57; }

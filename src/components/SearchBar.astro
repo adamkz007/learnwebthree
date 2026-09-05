@@ -1,0 +1,72 @@
+<div class="relative" id="search-root">
+  <input
+    type="search"
+    id="search-input"
+    placeholder="Search notes…"
+    class="w-40 sm:w-56 rounded-md border border-[var(--color-pane-border)] dark:border-[var(--color-pane-border-dark)] bg-transparent px-3 py-1.5 font-sans text-sm placeholder:text-[var(--color-ink-muted)] focus:outline-none focus:ring-1 focus:ring-[var(--color-accent)]"
+    aria-label="Search notes"
+    autocomplete="off"
+  />
+  <div id="search-results" class="hidden absolute right-0 top-full mt-1 w-72 max-h-80 overflow-y-auto rounded-md border border-[var(--color-pane-border)] dark:border-[var(--color-pane-border-dark)] bg-[var(--color-paper)] dark:bg-[var(--color-paper-dark)] shadow-lg z-50"></div>
+</div>
+
+<script is:inline>
+  (function () {
+    const input = document.getElementById('search-input');
+    const results = document.getElementById('search-results');
+    if (!input || !results) return;
+
+    let pagefind = null;
+    let debounce;
+
+    async function loadPagefind() {
+      try {
+        pagefind = await import(/* @vite-ignore */ '/pagefind/pagefind.js');
+        await pagefind.init();
+        return true;
+      } catch {
+        input.placeholder = 'Search (build first)';
+        return false;
+      }
+    }
+
+    loadPagefind();
+
+    input.addEventListener('input', function () {
+      clearTimeout(debounce);
+      debounce = setTimeout(async function () {
+        if (!pagefind) {
+          const ok = await loadPagefind();
+          if (!ok) return;
+        }
+
+        const q = input.value.trim();
+        if (!q) {
+          results.classList.add('hidden');
+          results.innerHTML = '';
+          return;
+        }
+
+        const search = await pagefind.search(q);
+        const items = await Promise.all(search.results.slice(0, 8).map(function (r) { return r.data(); }));
+
+        if (items.length === 0) {
+          results.innerHTML = '<p class="p-3 text-sm text-[var(--color-ink-muted)]">No results</p>';
+        } else {
+          results.innerHTML = items
+            .map(function (item) {
+              return '<a href="' + item.url + '" class="block px-3 py-2 text-sm hover:bg-[var(--color-collapsed)] dark:hover:bg-[var(--color-collapsed-dark)] border-b border-[var(--color-pane-border)] dark:border-[var(--color-pane-border-dark)] last:border-0"><span class="font-medium">' + (item.meta.title || item.url) + '</span></a>';
+            })
+            .join('');
+        }
+        results.classList.remove('hidden');
+      }, 200);
+    });
+
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest('#search-root')) {
+        results.classList.add('hidden');
+      }
+    });
+  })();
+</script>

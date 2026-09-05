@@ -1,0 +1,21 @@
+---
+import { getCollection, render } from 'astro:content';
+import { buildLinkGraph } from '../lib/graph';
+import NoteArticle from './NoteArticle.astro';
+
+interface Props {
+  slug: string;
+  partial?: boolean;
+}
+
+const { slug, partial = false } = Astro.props;
+
+const entry = (await getCollection('notes')).find((n) => n.id === slug);
+if (!entry) return null;
+
+const { Content } = await render(entry);
+const graph = await buildLinkGraph();
+const backlinks = graph[slug]?.inbound ?? [];
+---
+
+<NoteArticle entry={entry} Content={Content} backlinks={backlinks} partial={partial} />

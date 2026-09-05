@@ -1,0 +1,47 @@
+---
+import { getCollection } from 'astro:content';
+import { CLUSTER_LABELS } from '../lib/graph';
+import WidgetRenderer from './WidgetRenderer';
+
+interface Props {
+  entry: Awaited<ReturnType<typeof getCollection<'notes'>>>[number];
+  Content: Awaited<ReturnType<typeof import('astro:content').render>>['Content'];
+  backlinks: string[];
+  partial?: boolean;
+}
+
+const { entry, Content, backlinks, partial = false } = Astro.props;
+const allNotes = await getCollection('notes');
+const noteMap = Object.fromEntries(allNotes.map((n) => [n.id, n.data]));
+---
+
+<article class="prose-note" data-note-slug={entry.id} data-pagefind-body>
+  {!partial && (
+    <div class="mb-4 flex items-center gap-2 font-sans text-xs text-[var(--color-ink-muted)] dark:text-[var(--color-ink-muted-dark)]">
+      <span>{CLUSTER_LABELS[entry.data.cluster]}</span>
+      <span>·</span>
+      <span class={`status-${entry.data.status}`}>{entry.data.status}</span>
+    </div>
+  )}
+  <h1 data-pagefind-meta="title">{entry.data.title}</h1>
+  {entry.data.widget && !partial && (
+    <WidgetRenderer client:only="react" widget={entry.data.widget} />
+  )}
+  <Content />
+  {backlinks.length > 0 && (
+    <section class="mt-10 border-t border-[var(--color-pane-border)] dark:border-[var(--color-pane-border-dark)] pt-6">
+      <h2 class="font-sans text-sm font-semibold uppercase tracking-wide text-[var(--color-ink-muted)] dark:text-[var(--color-ink-muted-dark)] mb-3">
+        Links to this note
+      </h2>
+      <ul class="font-sans text-sm space-y-1">
+        {backlinks.map((slug) => (
+          <li>
+            <a href={`/n/${slug}`} data-note-link={slug} class="note-link">
+              {noteMap[slug]?.title ?? slug}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+</article>

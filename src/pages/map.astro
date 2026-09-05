@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/Base.astro';
+import { getAllNotes, CLUSTERS, CLUSTER_LABELS } from '../lib/graph';
+
+const notes = await getAllNotes();
+---
+
+<Base title="Map — learnwebthree">
+  <div class="space-y-10">
+    <header>
+      <h1 class="text-2xl font-semibold mb-2">Note map</h1>
+      <p class="text-[var(--color-ink-muted)] dark:text-[var(--color-ink-muted-dark)]">
+        {notes.length} atomic notes across {CLUSTERS.length} clusters.
+      </p>
+    </header>
+
+    {
+      CLUSTERS.map((cluster) => {
+        const clusterNotes = notes.filter((n) => n.cluster === cluster);
+        if (clusterNotes.length === 0) return null;
+        return (
+          <section>
+            <h2 class="font-sans text-sm font-semibold uppercase tracking-wide text-[var(--color-ink-muted)] mb-3">
+              {CLUSTER_LABELS[cluster]}
+            </h2>
+            <ul class="grid sm:grid-cols-2 gap-2 font-sans text-sm">
+              {clusterNotes.map((note) => (
+                <li>
+                  <a
+                    href={`/n/${note.slug}`}
+                    data-note-link={note.slug}
+                    class="note-link flex items-baseline gap-2"
+                  >
+                    <span>{note.title}</span>
+                    <span class={`text-xs status-${note.status}`}>{note.status}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        );
+      })
+    }
+  </div>
+</Base>

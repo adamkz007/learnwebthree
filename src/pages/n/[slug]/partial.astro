@@ -1,0 +1,16 @@
+---
+import NoteContent from '../../../components/NoteContent.astro';
+import { getCollection } from 'astro:content';
+
+export const prerender = true;
+
+export async function getStaticPaths() {
+  const notes = await getCollection('notes');
+  return notes.map((note) => ({ params: { slug: note.id } }));
+}
+
+const { slug } = Astro.params;
+if (!slug) return new Response('Not found', { status: 404 });
+---
+
+<NoteContent slug={slug} partial />

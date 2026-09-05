@@ -1,0 +1,31 @@
+---
+import { getCollection } from 'astro:content';
+import { CLUSTER_LABELS } from '../lib/graph';
+
+interface Props {
+  slug: string;
+}
+
+const { slug } = Astro.props;
+const allNotes = await getCollection('notes');
+const noteMap = Object.fromEntries(allNotes.map((n) => [n.id, n.data]));
+const graph = await import('../lib/graph').then((m) => m.buildLinkGraph());
+const backlinks = (await graph)[slug]?.inbound ?? [];
+---
+
+{backlinks.length > 0 && (
+  <section class="mt-10 border-t border-[var(--color-pane-border)] dark:border-[var(--color-pane-border-dark)] pt-6">
+    <h2 class="font-sans text-sm font-semibold uppercase tracking-wide text-[var(--color-ink-muted)] dark:text-[var(--color-ink-muted-dark)] mb-3">
+      Links to this note
+    </h2>
+    <ul class="font-sans text-sm space-y-1">
+      {backlinks.map((s) => (
+        <li>
+          <a href={`/n/${s}`} data-note-link={s} class="note-link">
+            {noteMap[s]?.title ?? s}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}

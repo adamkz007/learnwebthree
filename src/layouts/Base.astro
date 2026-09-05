@@ -1,0 +1,49 @@
+---
+import '../styles/global.css';
+import ThemeToggle from '../components/ThemeToggle.astro';
+import SearchBar from '../components/SearchBar.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  fullWidth?: boolean;
+}
+
+const { title = 'learnwebthree', description = 'Interactive notes for learning web3', fullWidth = false } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+    <script is:inline>
+      (function () {
+        const stored = localStorage.getItem('theme');
+        if (stored === 'dark' || (!stored && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
+  </head>
+  <body class="min-h-screen">
+    <header class="sticky top-0 z-40 flex items-center justify-between gap-4 border-b border-[var(--color-pane-border)] dark:border-[var(--color-pane-border-dark)] bg-[var(--color-paper)]/95 dark:bg-[var(--color-paper-dark)]/95 backdrop-blur px-4 py-3">
+      <div class="flex items-center gap-6">
+        <a href="/" class="font-sans text-sm font-semibold tracking-tight hover:text-[var(--color-accent)]">learnwebthree</a>
+        <nav class="hidden sm:flex gap-4 font-sans text-sm text-[var(--color-ink-muted)] dark:text-[var(--color-ink-muted-dark)]">
+          <a href="/map" class="hover:text-[var(--color-ink)] dark:hover:text-[var(--color-ink-dark)]">Map</a>
+        </nav>
+      </div>
+      <div class="flex items-center gap-3">
+        <SearchBar />
+        <ThemeToggle />
+      </div>
+    </header>
+    <main class={fullWidth ? '' : 'mx-auto max-w-3xl px-6 py-10'}>
+      <slot />
+    </main>
+  </body>
+</html>
