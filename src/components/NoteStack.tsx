@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 
 const MOBILE_BREAKPOINT = 768;
+const MAX_MOBILE_PANES = 3;
 const STACKED_PARAM = 'stackedNotes';
 
 type NoteIndex = Record<string, { title: string }>;
@@ -16,6 +17,14 @@ function parseStackedFromUrl(): string[] {
   const raw = params.get(STACKED_PARAM);
   if (!raw) return [];
   return raw.split(',').filter(Boolean);
+}
+
+function limitSlugsForViewport(slugs: string[]): string[] {
+  const uniqueSlugs = slugs.filter((slug, index) => slug && slugs.indexOf(slug) === index);
+  if (typeof window === 'undefined' || window.innerWidth >= MOBILE_BREAKPOINT) return uniqueSlugs;
+  if (uniqueSlugs.length <= MAX_MOBILE_PANES) return uniqueSlugs;
+
+  return [uniqueSlugs[0], ...uniqueSlugs.slice(-(MAX_MOBILE_PANES - 1))];
 }
 
 function writeStackedToUrl(slugs: string[], mode: 'push' | 'replace' = 'push') {
@@ -37,8 +46,7 @@ function getStackEl(container: HTMLDivElement | null): HTMLElement | null {
 }
 
 export default function NoteStack({ initialSlugs, currentSlug, children }: NoteStackProps) {
-  const [slugs, setSlugs] = useState(initialSlugs);
-  const [enabled, setEnabled] = useState(true);
+  const [slugs, setSlugs] = useState(() => limitSlugsForViewport(initialSlugs));
   const stackRef = useRef<HTMLDivElement>(null);
   const loadingRef = useRef<Set<string>>(new Set());
   const titlesRef = useRef<Record<string, string>>({});
@@ -60,13 +68,6 @@ export default function NoteStack({ initialSlugs, currentSlug, children }: NoteS
         }
       })
       .catch(() => {});
-  }, []);
-
-  useEffect(() => {
-    const check = () => setEnabled(window.innerWidth >= MOBILE_BREAKPOINT);
-    check();
-    window.addEventListener('resize', check);
-    return () => window.removeEventListener('resize', check);
   }, []);
 
   const updateCollapsed = useCallback(() => {
@@ -97,9 +98,8 @@ export default function NoteStack({ initialSlugs, currentSlug, children }: NoteS
   }, [updateCollapsed]);
 
   useEffect(() => {
-    if (!enabled) return;
     updateCollapsed();
-  }, [enabled, slugs, updateCollapsed]);
+  }, [slugs, updateCollapsed]);
 
   const fetchPartial = useCallback(async (slug: string): Promise<string> => {
     const res = await fetch(`/n/${slug}/partial/`);
@@ -164,6 +164,26 @@ export default function NoteStack({ initialSlugs, currentSlug, children }: NoteS
     }
   }, []);
 
+  useEffect(() => {
+    syncDomWithSlugs(slugs);
+  }, [slugs, syncDomWithSlugs]);
+
+  useEffect(() => {
+    const capMobilePanes = () => {
+      setSlugs((prev) => {
+        const next = limitSlugsForViewport(prev);
+        if (next.length === prev.length && next.every((slug, index) => slug === prev[index])) {
+          return prev;
+        }
+        writeStackedToUrl(next, 'replace');
+        return next;
+      });
+    };
+
+    window.addEventListener('resize', capMobilePanes);
+    return () => window.removeEventListener('resize', capMobilePanes);
+  }, []);
+
   const scrollToPane = useCallback(
     (index: number) => {
       const stack = getStackEl(stackRef.current);
@@ -185,7 +205,7 @@ export default function NoteStack({ initialSlugs, currentSlug, children }: NoteS
           nextSlugs = truncated;
           return truncated;
         }
-        nextSlugs = [...truncated, slug];
+        nextSlugs = limitSlugsForViewport([...truncated, slug]);
         writeStackedToUrl(nextSlugs);
         return nextSlugs;
       });
@@ -206,8 +226,6 @@ export default function NoteStack({ initialSlugs, currentSlug, children }: NoteS
   );
 
   useEffect(() => {
-    if (!enabled) return;
-
     const handleClick = (e: MouseEvent) => {
       const collapsedPane = (e.target as HTMLElement).closest('[data-collapsed]') as HTMLElement | null;
       if (collapsedPane) {
@@ -242,15 +260,15 @@ export default function NoteStack({ initialSlugs, currentSlug, children }: NoteS
     const stack = stackRef.current;
     stack?.addEventListener('click', handleClick);
     return () => stack?.removeEventListener('click', handleClick);
-  }, [enabled, openNote, slugs, syncDomWithSlugs, scrollToPane]);
+  }, [openNote, slugs, syncDomWithSlugs, scrollToPane]);
 
   useEffect(() => {
-    if (!enabled) return;
-
     const onPopState = () => {
       const fromUrl = parseStackedFromUrl();
       const primary = window.location.pathname.match(/\/n\/([^/]+)/)?.[1] ?? currentSlug;
-      const next = fromUrl.length > 0 ? [primary, ...fromUrl.filter((s) => s !== primary)] : [primary];
+      const next = limitSlugsForViewport(
+        fromUrl.length > 0 ? [primary, ...fromUrl.filter((s) => s !== primary)] : [primary],
+      );
       setSlugs(next);
       syncDomWithSlugs(next);
 
@@ -270,11 +288,9 @@ export default function NoteStack({ initialSlugs, currentSlug, children }: NoteS
 
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
-  }, [enabled, currentSlug, hydratePane, scrollToPane, syncDomWithSlugs]);
+  }, [currentSlug, hydratePane, scrollToPane, syncDomWithSlugs]);
 
   useEffect(() => {
-    if (!enabled) return;
-
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape' && slugs.length > 1) {
         const next = slugs.slice(0, -1);
@@ -286,11 +302,11 @@ export default function NoteStack({ initialSlugs, currentSlug, children }: NoteS
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [enabled, slugs, scrollToPane, syncDomWithSlugs]);
+  }, [slugs, scrollToPane, syncDomWithSlugs]);
 
   useEffect(() => {
     const stack = getStackEl(stackRef.current);
-    if (!stack || !enabled) return;
+    if (!stack) return;
 
     for (const slug of slugs) {
       if (slug === currentSlug) continue;
@@ -299,11 +315,7 @@ export default function NoteStack({ initialSlugs, currentSlug, children }: NoteS
         hydratePane(slug, stack);
       }
     }
-  }, [slugs, currentSlug, enabled, hydratePane]);
-
-  if (!enabled) {
-    return <div ref={stackRef}>{children}</div>;
-  }
+  }, [slugs, currentSlug, hydratePane]);
 
   return (
     <div ref={stackRef} className="note-stack-container">
