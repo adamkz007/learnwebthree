@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import { CLUSTER_LABELS } from '../lib/graph';
 import WidgetRenderer from './WidgetRenderer';
+import ClusterIcon from './ClusterIcon.astro';
 
 interface Props {
   entry: Awaited<ReturnType<typeof getCollection<'notes'>>>[number];
@@ -25,12 +26,16 @@ const noteMap = Object.fromEntries(allNotes.map((n) => [n.id, n.data]));
 >
   {!partial && (
     <div class="mb-4 flex items-center gap-2 font-sans text-xs text-[var(--color-ink-muted)] dark:text-[var(--color-ink-muted-dark)]">
+      <ClusterIcon cluster={entry.data.cluster} size={14} />
       <span>{CLUSTER_LABELS[entry.data.cluster]}</span>
       <span>·</span>
       <span class={`status-${entry.data.status}`}>{entry.data.status}</span>
     </div>
   )}
-  <h1 data-pagefind-meta="title">{entry.data.title}</h1>
+  <h1 class="flex items-center gap-3" data-pagefind-meta="title">
+    <ClusterIcon cluster={entry.data.cluster} size={32} class="text-[var(--color-accent)]" />
+    <span>{entry.data.title}</span>
+  </h1>
   {entry.data.widget && !partial && (
     <WidgetRenderer client:only="react" widget={entry.data.widget} />
   )}

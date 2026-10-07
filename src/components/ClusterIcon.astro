@@ -1,0 +1,280 @@
+---
+interface Props {
+  cluster: string;
+  size?: number;
+  class?: string;
+}
+
+const { cluster, size = 24, class: className = '' } = Astro.props;
+---
+
+<span class={`cluster-icon cluster-icon--${cluster} ${className}`} style={`width:${size}px;height:${size}px`} aria-hidden="true">
+  {cluster === 'crypto' && (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="11" width="18" height="11" rx="2" class="lock-body" />
+      <path d="M7 11V7a5 5 0 0 1 10 0v4" class="lock-shackle" />
+      <circle cx="12" cy="16.5" r="1.5" class="lock-keyhole" />
+    </svg>
+  )}
+
+  {cluster === 'distributed' && (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+      <circle cx="12" cy="5" r="2.5" class="node node-1" />
+      <circle cx="5" cy="18" r="2.5" class="node node-2" />
+      <circle cx="19" cy="18" r="2.5" class="node node-3" />
+      <line x1="12" y1="7.5" x2="5" y2="15.5" class="edge edge-1" />
+      <line x1="12" y1="7.5" x2="19" y2="15.5" class="edge edge-2" />
+      <line x1="7.5" y1="18" x2="16.5" y2="18" class="edge edge-3" />
+    </svg>
+  )}
+
+  {cluster === 'chain' && (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="1" y="8" width="8" height="8" rx="2" class="block block-1" />
+      <rect x="15" y="8" width="8" height="8" rx="2" class="block block-2" />
+      <line x1="9" y1="12" x2="15" y2="12" class="chain-link" />
+      <circle cx="12" cy="12" r="1" fill="currentColor" class="chain-dot" />
+    </svg>
+  )}
+
+  {cluster === 'consensus' && (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20 6L9 17l-5-5" class="check-mark" />
+    </svg>
+  )}
+
+  {cluster === 'ethereum' && (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
+      <path d="M12 2L4 12l8 4.5L20 12z" class="eth-top" />
+      <path d="M4 12l8 10 8-10-8 4.5z" class="eth-bottom" />
+    </svg>
+  )}
+
+  {cluster === 'contracts' && (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M8 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-2" class="doc-body" />
+      <rect x="8" y="1" width="8" height="4" rx="1" class="doc-clip" />
+      <line x1="8" y1="10" x2="16" y2="10" class="code-line code-line-1" />
+      <line x1="8" y1="14" x2="13" y2="14" class="code-line code-line-2" />
+    </svg>
+  )}
+
+  {cluster === 'scaling' && (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="14" width="18" height="6" rx="1.5" class="layer layer-1" />
+      <rect x="5" y="8" width="14" height="6" rx="1.5" class="layer layer-2" />
+      <rect x="7" y="2" width="10" height="6" rx="1.5" class="layer layer-3" />
+    </svg>
+  )}
+
+  {cluster === 'apps' && (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="8" cy="12" r="5" class="coin coin-1" />
+      <circle cx="16" cy="12" r="5" class="coin coin-2" />
+      <path d="M11 9.5a5 5 0 0 1 0 5" class="overlap" />
+    </svg>
+  )}
+
+  {cluster === 'infra' && (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2" y="6" width="20" height="14" rx="3" class="wallet-body" />
+      <path d="M2 6a3 3 0 0 1 3-3h11l4 3" class="wallet-flap" />
+      <circle cx="17" cy="13" r="1.5" class="wallet-clasp" />
+    </svg>
+  )}
+
+  {cluster === 'meta' && (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="11" cy="11" r="7" class="lens" />
+      <line x1="16" y1="16" x2="22" y2="22" class="lens-handle" />
+    </svg>
+  )}
+</span>
+
+<style>
+  .cluster-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .cluster-icon svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  /* ── crypto: lock pulse ── */
+  .cluster-icon--crypto .lock-keyhole {
+    animation: pulse-glow 2.5s ease-in-out infinite;
+    fill: currentColor;
+  }
+  .cluster-icon--crypto .lock-shackle {
+    animation: shackle-jiggle 3s ease-in-out infinite;
+    transform-origin: 12px 7px;
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+  }
+  @keyframes shackle-jiggle {
+    0%, 100% { transform: translateY(0); }
+    15% { transform: translateY(-1px); }
+    30% { transform: translateY(0); }
+  }
+
+  /* ── distributed: network pulse ── */
+  .cluster-icon--distributed .node {
+    fill: currentColor;
+    opacity: 0.15;
+    animation: node-pulse 2s ease-in-out infinite;
+  }
+  .cluster-icon--distributed .node-1 { animation-delay: 0s; }
+  .cluster-icon--distributed .node-2 { animation-delay: 0.4s; }
+  .cluster-icon--distributed .node-3 { animation-delay: 0.8s; }
+  .cluster-icon--distributed .edge {
+    stroke-dasharray: 2 3;
+    animation: dash-flow 1.5s linear infinite;
+  }
+
+  @keyframes node-pulse {
+    0%, 100% { opacity: 0.15; }
+    50% { opacity: 0.45; }
+  }
+  @keyframes dash-flow {
+    to { stroke-dashoffset: -10; }
+  }
+
+  /* ── chain: block float ── */
+  .cluster-icon--chain .block {
+    animation: block-float 2.5s ease-in-out infinite;
+  }
+  .cluster-icon--chain .block-2 {
+    animation-delay: 0.3s;
+  }
+  .cluster-icon--chain .chain-dot {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  @keyframes block-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-1.2px); }
+  }
+
+  /* ── consensus: checkmark draw ── */
+  .cluster-icon--consensus .check-mark {
+    stroke-dasharray: 28;
+    stroke-dashoffset: 28;
+    animation: draw-check 2s ease-in-out infinite;
+  }
+
+  @keyframes draw-check {
+    0% { stroke-dashoffset: 28; }
+    40%, 70% { stroke-dashoffset: 0; }
+    100% { stroke-dashoffset: 28; }
+  }
+
+  /* ── ethereum: diamond breathe ── */
+  .cluster-icon--ethereum .eth-top,
+  .cluster-icon--ethereum .eth-bottom {
+    transform-origin: 12px 12px;
+    animation: eth-breathe 3s ease-in-out infinite;
+  }
+  .cluster-icon--ethereum .eth-bottom {
+    animation-delay: 0.15s;
+  }
+
+  @keyframes eth-breathe {
+    0%, 100% { transform: scaleY(1); }
+    50% { transform: scaleY(1.04); }
+  }
+
+  /* ── contracts: code lines type-in ── */
+  .cluster-icon--contracts .code-line {
+    stroke-dasharray: 12;
+    stroke-dashoffset: 12;
+    animation: type-line 2.5s ease-in-out infinite;
+  }
+  .cluster-icon--contracts .code-line-2 {
+    animation-delay: 0.4s;
+  }
+
+  @keyframes type-line {
+    0% { stroke-dashoffset: 12; }
+    30%, 80% { stroke-dashoffset: 0; }
+    100% { stroke-dashoffset: 12; }
+  }
+
+  /* ── scaling: layers rise ── */
+  .cluster-icon--scaling .layer {
+    animation: layer-rise 3s ease-in-out infinite;
+    fill: currentColor;
+  }
+  .cluster-icon--scaling .layer-1 { opacity: 0.08; animation-delay: 0s; }
+  .cluster-icon--scaling .layer-2 { opacity: 0.05; animation-delay: 0.2s; }
+  .cluster-icon--scaling .layer-3 { opacity: 0.03; animation-delay: 0.4s; }
+
+  @keyframes layer-rise {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-1.5px); }
+  }
+
+  /* ── apps: coin overlap pulse ── */
+  .cluster-icon--apps .coin-1 {
+    animation: coin-shift-left 3s ease-in-out infinite;
+  }
+  .cluster-icon--apps .coin-2 {
+    animation: coin-shift-right 3s ease-in-out infinite;
+  }
+  .cluster-icon--apps .overlap {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  @keyframes coin-shift-left {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(-1px); }
+  }
+  @keyframes coin-shift-right {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(1px); }
+  }
+
+  /* ── infra: wallet flap ── */
+  .cluster-icon--infra .wallet-flap {
+    transform-origin: 2px 6px;
+    animation: flap-open 3.5s ease-in-out infinite;
+  }
+  .cluster-icon--infra .wallet-clasp {
+    fill: currentColor;
+    animation: pulse-glow 2.5s ease-in-out infinite;
+  }
+
+  @keyframes flap-open {
+    0%, 100% { transform: rotateX(0deg); }
+    20%, 35% { transform: rotateX(12deg); }
+  }
+
+  /* ── meta: magnifying glass scan ── */
+  .cluster-icon--meta .lens {
+    animation: lens-scan 3.5s ease-in-out infinite;
+    transform-origin: 11px 11px;
+  }
+  .cluster-icon--meta .lens-handle {
+    animation: lens-scan 3.5s ease-in-out infinite;
+    transform-origin: 11px 11px;
+  }
+
+  @keyframes lens-scan {
+    0%, 100% { transform: translateX(0) rotate(0deg); }
+    25% { transform: translateX(1px) rotate(3deg); }
+    75% { transform: translateX(-1px) rotate(-3deg); }
+  }
+
+  /* Respect reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    .cluster-icon svg * {
+      animation: none !important;
+    }
+  }
+</style>

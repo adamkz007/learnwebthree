@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { getAllNotes, CLUSTERS, CLUSTER_LABELS } from '../lib/graph';
+import ClusterIcon from '../components/ClusterIcon.astro';
 
 const notes = await getAllNotes();
 ---
@@ -20,7 +21,8 @@ const notes = await getAllNotes();
         if (clusterNotes.length === 0) return null;
         return (
           <section>
-            <h2 class="font-sans text-sm font-semibold uppercase tracking-wide text-[var(--color-ink-muted)] mb-3">
+            <h2 class="font-sans text-sm font-semibold uppercase tracking-wide text-[var(--color-ink-muted)] mb-3 flex items-center gap-2">
+              <ClusterIcon cluster={cluster} size={18} class="text-[var(--color-accent)]" />
               {CLUSTER_LABELS[cluster]}
             </h2>
             <ul class="grid sm:grid-cols-2 gap-2 font-sans text-sm">

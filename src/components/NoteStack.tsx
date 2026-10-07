@@ -155,7 +155,11 @@ export default function NoteStack({ initialSlugs, currentSlug, children }: NoteS
         pane.dataset.paneSlug = slug;
         pane.dataset.paneTitle = titlesRef.current[slug] ?? slug;
         pane.dataset.paneIndex = String(i);
+        pane.dataset.entering = '';
         pane.innerHTML = `<div data-pane-placeholder="${slug}" class="text-[var(--color-ink-muted)]">Loading…</div>`;
+        pane.addEventListener('animationend', () => {
+          delete pane!.dataset.entering;
+        }, { once: true });
         stack.appendChild(pane);
       } else if (stack.children[i] !== pane) {
         stack.insertBefore(pane, stack.children[i] ?? null);

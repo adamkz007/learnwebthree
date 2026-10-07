@@ -406,3 +406,118 @@ Atomic notes for learning web3. Each note links densely to neighbours. **Tier 1*
 1. **From zero**: what-is-web3 → blockchain → hash-function → proof-of-work → ethereum → smart-contract
 2. **Developer path**: key-to-address → transaction → evm → solidity → erc-20 → json-rpc
 3. **DeFi path**: defi → automated-market-maker → liquidity-pool → impermanent-loss → lending
+
+---
+
+## Gap analysis and planned topics
+
+Audit performed 2026-10-07. Three categories: (A) broken links in reading paths, (B) orphan/under-linked existing notes, (C) missing topics to write.
+
+### A. Reading path fixes (add wikilinks in existing notes)
+
+The three reading paths are not fully navigable via wikilinks within note bodies.
+
+| In note | Add forward link to | Path affected |
+|---------|-------------------|---------------|
+| proof-of-work | ethereum | From zero |
+| transaction | evm | Developer |
+| evm | solidity | Developer |
+| solidity | erc-20 | Developer |
+| erc-20 | json-rpc | Developer |
+| impermanent-loss | lending | DeFi |
+
+### B. Orphan and under-linked notes to fix
+
+**Zero inbound links (orphans)** — add at least one inbound wikilink from a parent note:
+
+| Orphan note | Natural parent(s) to link from |
+|-------------|-------------------------------|
+| public-key-cryptography | digital-signature, key-to-address |
+| energy-cost-argument | proof-of-work, what-is-web3 |
+| the-dao-fork | ethereum, fork-and-reorg, immutability-tradeoffs |
+| genesis-block | blockchain, block |
+| dev-tooling-foundry-hardhat | solidity, contract-deployment, testnets-faucets |
+| eip-erc-process | ethereum, erc-20, eip-1559 |
+| exchange-custody-failures | custodial-vs-self-custody, trust-minimisation |
+| coinbase-block-reward | mining, block |
+| ledger | blockchain |
+| plasma | layer-2, rollup |
+| state-channel | layer-2 |
+| uncle-ommer-blocks | block, proof-of-work |
+| access-lists-eip2930 | transaction, gas |
+| transient-storage-eip1153 | evm-memory-model, storage-layout-slots |
+| address-checksum-eip55 | key-to-address, wallet |
+| erc-2612-permit | erc-20, approve-transferfrom |
+| fiat-shamir | zero-knowledge-proof, snark-vs-stark |
+| mpc | threshold-multisig-tss, smart-contract-wallet-multisig |
+| perpetuals-derivatives | defi, lending |
+| restaking-eigenlayer | proof-of-stake, liquid-staking |
+| schnorr-taproot | digital-signature, ecdsa-secp256k1 |
+| vdf | vrf, randao |
+
+**Critically under-linked (1 inbound link, tier 1–2):**
+
+| Note | Should be linked from |
+|------|----------------------|
+| ethereum | what-is-web3, proof-of-stake, blockchain, evm |
+| solidity | smart-contract, evm, erc-20, contract-deployment |
+| contract-deployment | smart-contract, solidity, testnets-faucets |
+| dao | defi, governance-token |
+| ens | wallet, key-to-address |
+| nonce-disambiguation | transaction, mempool |
+| block-time-difficulty | block-header, proof-of-work, mining |
+
+### C. Planned new topics
+
+#### Sprint 1 — highest impact (fills core path gaps)
+
+| Slug | Title | Cluster | Tier | Rationale |
+|------|-------|---------|------|-----------|
+| client-architecture | Ethereum client architecture | ethereum | 2 | Post-Merge two-client model (execution + consensus) is fundamental. Bridges the-merge, beacon-chain, json-rpc, node-types. |
+| testing-smart-contracts | Testing smart contracts | contracts | 2 | Completely absent — essential developer skill. Links dev-tooling-foundry-hardhat, solidity, testnets-faucets. |
+| solidity-patterns | Solidity patterns | contracts | 2 | Access control, factory, pausable, ownable. Developer path covers vulnerabilities but not positive patterns. |
+| weth | Wrapped Ether (WETH) | apps | 2 | Fundamental to DEX usage, never explained. Bridges erc-20, automated-market-maker. |
+
+#### Sprint 2 — fills cluster gaps
+
+| Slug | Title | Cluster | Tier | Rationale |
+|------|-------|---------|------|-----------|
+| transaction-types | Ethereum transaction types | ethereum | 2 | Type 0/1/2/3 envelope system needed by developers. Bridges transaction, eip-1559, access-lists-eip2930, eip-4844-blobs. |
+| dex-aggregators | DEX aggregators and routing | apps | 2 | How users actually trade. Links automated-market-maker, slippage, front-running. |
+| yield-and-apy | Yield and APY in DeFi | apps | 2 | Where yield comes from, APR vs APY. DeFi path needs this after lending. |
+| l2-landscape | L2 landscape comparison | scaling | 2 | Readers learn what rollups are but not which ones exist. Compares Arbitrum, Optimism, zkSync, StarkNet, Base. |
+| client-diversity | Client diversity | consensus | 2 | Critical to Ethereum security, mentioned nowhere. Prysm/Lighthouse/Geth/Nethermind/Reth. |
+
+#### Sprint 3 — depth and context
+
+| Slug | Title | Cluster | Tier | Rationale |
+|------|-------|---------|------|-----------|
+| elliptic-curve-basics | Elliptic curve basics | crypto | 2 | Prerequisite for ecdsa-secp256k1. Groups, fields, discrete log. |
+| state-transition-function | State transition function | chain | 2 | Referenced everywhere, never defined atomically. |
+| validator-lifecycle | Validator lifecycle | consensus | 2 | Deposit → activation → duties → exit → withdrawal as a single flow. |
+| terra-ust-collapse | Terra/UST collapse | apps/meta | 3 | Most important algorithmic stablecoin failure. Links algorithmic-stablecoins, stablecoins. |
+| web3-ux-gap | Web3 UX gap | meta | 3 | Honest assessment of key management burden, gas costs, finality delays, error messages. |
+| evm-compatibility | EVM compatibility vs equivalence | scaling | 3 | Important for L2 developers — what "EVM compatible" actually means. |
+| contract-verification | Contract verification | infra | 3 | Etherscan/Blockscout source verification — practical developer need. |
+| based-rollups | Based rollups | scaling | 3 | Growing alternative to centralized sequencers. Bridges sequencer-centralisation. |
+| cross-l2-interop | Cross-L2 interoperability | scaling | 3 | Moving assets between L2s — bridges, canonical messaging, shared sequencing. |
+| network-partitions | Network partitions | distributed | 3 | What happens when the internet splits. Bridges cap-theorem, safety-vs-liveness. |
+
+### D. Content quality notes
+
+**Notes that should be expanded (thin or incomplete):**
+- `stablecoins` — needs Terra/UST collapse details (the single most important failure case)
+- `state-channel` — reads as historical; needs honest status note that rollups have eclipsed channels
+- `sidechain` — should mention Polygon's evolution from sidechain to zkEVM
+- `bridges-wrapped-assets` — should mention major bridge hacks (Wormhole, Ronin, Nomad)
+- `liquid-staking` — should cover LSD-as-DeFi-collateral risk loop and Rocket Pool
+- `snark-vs-stark` — should mention Plonk, Halo2, and modern proof systems
+- `oracle-problem` — should mention Pyth, Chainlink VRF, and other oracle patterns beyond price feeds
+- `dao` — well-written but nearly unreachable; needs more inbound links
+- `governance-capture-plutocracy` — seedling status, needs expansion
+- `speculation-vs-utility` — seedling status, needs expansion
+
+**Reading path extensions (suggested next-step notes):**
+- Path 1 (From zero): after smart-contract → defi or wallet
+- Path 2 (Developer): after json-rpc → viem-wagmi → testnets-faucets → dev-tooling-foundry-hardhat
+- Path 3 (DeFi): after lending → stablecoins → flash-loans → mev
