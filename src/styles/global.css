@@ -229,6 +229,22 @@ body {
   color: var(--color-ink-dark);
 }
 
+@media (max-width: 767px) {
+  .note-pane {
+    flex-basis: calc(100vw - 2rem);
+    padding: 1.5rem 1.25rem;
+  }
+
+  .note-pane[data-collapsed] {
+    left: calc(var(--collapsed-offset, 0) * 2rem);
+    flex-basis: 2rem;
+  }
+
+  .note-pane[data-collapsed]::after {
+    padding-inline: 0.5rem;
+  }
+}
+
 .note-preview-popover {
   position: fixed;
   z-index: 50;
