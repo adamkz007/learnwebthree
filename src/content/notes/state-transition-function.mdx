@@ -1,0 +1,13 @@
+---
+title: "State transition function"
+summary: "The deterministic rule that computes the next world state from the current state and a block of transactions."
+cluster: chain
+status: budding
+---
+**State transition function** is the formal rule at the heart of every blockchain: given the current [[world-state|world state]] S and a [[block|block]] B containing an ordered list of [[transaction|transactions]], the function deterministically produces the next state S' = f(S, B). Every full node on the network independently re-executes this function for each block, and if the computed state root does not match the one committed in the block header, the block is rejected. This re-execution model is what gives blockchains their trust-minimised property—no one needs to trust the block producer because anyone can verify the result.
+
+In Ethereum, the concrete implementation of the state transition function is the [[evm|Ethereum Virtual Machine]]. The EVM processes each transaction sequentially: it loads the sender's account, checks the nonce and balance, executes any contract bytecode, updates storage slots, transfers value, deducts [[gas]], and writes the resulting account states into the [[merkle-patricia-trie|Merkle Patricia trie]]. The trie root after all transactions in a block have been applied becomes the new state root stored in the [[block|block header]]. This tight coupling between execution and cryptographic commitment is what allows light clients to verify state claims with compact proofs.
+
+Determinism is non-negotiable. If even one node computed a different output for the same inputs, [[consensus]] would fracture—nodes would disagree on account balances, contract storage, and validity of subsequent blocks. This is why the EVM forbids non-deterministic operations: no floating-point arithmetic, no access to wall-clock time (only block timestamps agreed upon by validators), no randomness outside of protocol-defined sources. The execution environment is a sealed sandbox specifically designed so that every compliant implementation produces byte-identical results.
+
+The state transition function concept connects to [[state-machine-replication]], the distributed systems paradigm where a network of replicas applies the same ordered log of operations to stay in sync. Blockchains are a specific instance: the [[consensus]] protocol orders blocks, and the STF applies them. This separation of concerns—agreement on order versus computation of results—is why Ethereum can upgrade its consensus mechanism (from proof-of-work to [[proof-of-stake]]) without changing the EVM, and why execution-layer improvements like EOF or Verkle trees can proceed independently of consensus changes.

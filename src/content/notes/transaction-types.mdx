@@ -1,0 +1,13 @@
+---
+title: "Ethereum transaction types"
+summary: "The typed envelope system — legacy, access-list, EIP-1559, and blob transactions."
+cluster: ethereum
+status: budding
+---
+**Ethereum transaction types** follow a typed envelope scheme introduced in EIP-2718. Before Berlin (April 2021), every [[transaction|transaction]] used the same RLP-encoded format now retroactively called Type 0 (legacy). EIP-2718 added a single-byte prefix that tells nodes how to decode the payload that follows, letting the protocol ship new transaction formats without breaking old ones. The prefix byte sits outside the RLP envelope—if the first byte is in the range 0x00–0x7f it signals a typed transaction; 0xc0+ means legacy RLP.
+
+Type 1 (EIP-2930) shipped with Berlin and lets senders attach an [[access-lists-eip2930|access list]]—a manifest of addresses and storage keys the execution will touch. Pre-warming those slots reduces cold-access [[gas|gas]] costs. Type 2 arrived with London (August 2021) and implements [[eip-1559|EIP-1559]]: each transaction specifies a max base fee and a priority fee (tip) instead of a single gas price, enabling more predictable fee estimation and a burned base fee. Type 2 also supports access lists, making Type 1 largely redundant for new wallets.
+
+Type 3 (EIP-4844), activated in Dencun (March 2024), introduces [[eip-4844-blobs|blob-carrying transactions]]. A blob tx attaches up to six 128 KiB blobs of data committed with KZG proofs. Blobs live in a temporary sidecar rather than execution state, giving [[rollup|rollups]] a dedicated, cheaper data-availability channel. Blob transactions include all EIP-1559 fee fields plus a separate blob gas price governed by its own base-fee mechanism.
+
+Each successive type is a strict superset of capabilities: wallets and RPC clients negotiate the highest type the network supports. The envelope design means future types—Verkle-proof transactions, EOF-aware calls, or whatever EIPs ship next—slot in without a hard-fork to the framing layer itself. Understanding the type byte is essential for anyone inspecting raw transaction data, building signing libraries, or estimating gas across different fee regimes.

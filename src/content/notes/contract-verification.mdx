@@ -1,0 +1,13 @@
+---
+title: "Contract verification"
+summary: "Publishing and verifying smart contract source code on block explorers so users can audit what they interact with."
+cluster: infra
+status: budding
+---
+**Contract verification** is the process of proving that published source code compiles to the exact bytecode deployed on-chain. Without it, users interact with opaque bytecode and must trust the deployer's claims about what a [[smart-contract]] actually does. Verification closes this gap: a block explorer recompiles the submitted source with the same compiler version and settings, then checks that the output matches the on-chain creation bytecode byte-for-byte. Once verified, anyone can read the [[solidity]] source, inspect its logic, and confirm it matches the audit report.
+
+The major verification platforms are Etherscan, Sourcify, and Blockscout. Etherscan requires an API key and accepts source files or standard-JSON input alongside compiler version, optimisation settings, and EVM target. If any setting differs — even the number of optimiser runs — the compiled output will not match and verification fails. Constructor arguments, which are ABI-encoded and appended to the creation bytecode, must also be supplied separately. Sourcify takes a different approach by matching contract metadata hashes embedded in bytecode, enabling decentralised verification without a centralised API. [[block-explorers|Block explorers]] on most L2s and alt-L1s support one or both systems.
+
+Verifying [[proxy-upgradeability|proxy contracts]] adds a layer of complexity. A proxy's own bytecode is trivial — it just delegates calls — so verifying it alone tells users little. Explorers like Etherscan allow marking a contract as a proxy, which links the proxy address to its current implementation contract. Both the proxy and every implementation must be independently verified, and re-verification is needed after each upgrade. The ERC-1967 storage slots make implementation detection automatable, but non-standard proxy patterns may require manual linking.
+
+Modern [[dev-tooling-foundry-hardhat|developer tooling]] automates the process. Foundry's `forge verify-contract` and Hardhat's `hardhat-verify` plugin submit source and compiler metadata to Etherscan or Sourcify directly from the deployment pipeline. Both tools read compiler settings from the project configuration, reducing human error. For [[contract-deployment|production deployments]], verification should be part of the CI/CD pipeline — an unverified mainnet contract erodes user trust and makes incident response harder, since neither the community nor security researchers can inspect the live code without reverse-engineering raw bytecode.

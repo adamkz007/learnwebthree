@@ -1,0 +1,13 @@
+---
+title: "Ethereum client architecture"
+summary: "How Ethereum's two-client model splits execution and consensus after the Merge."
+cluster: ethereum
+status: budding
+---
+**Ethereum client architecture** since [[the-merge|the Merge]] follows a two-process model: an execution client and a consensus client running side by side on a single machine. The execution client (Geth, Nethermind, Reth, Besu, Erigon) maintains [[evm|EVM]] state, processes transactions, manages the mempool, and exposes the [[json-rpc|JSON-RPC]] API that wallets and dApps call. The consensus client (Prysm, Lighthouse, Lodestar, Teku, Nimbus) implements [[proof-of-stake|proof of stake]], tracks validator duties, runs the fork-choice rule, and finalizes [[beacon-chain|Beacon Chain]] epochs. Neither half is useful alone; both must be running and connected for a node to follow the chain.
+
+The two clients communicate over the Engine API, a local JSON-RPC channel authenticated with a shared JWT secret. When the consensus client determines the next block, it sends an `engine_newPayload` call containing the execution payload to the execution client, which validates transactions against EVM rules and returns a status. `engine_forkchoiceUpdated` tells the execution client which head, safe, and finalized blocks to track. This clean separation means either layer can be swapped independently—operators can pair any execution client with any consensus client without protocol changes.
+
+Client diversity is one of Ethereum's strongest resilience properties. If a single client implementation contains a consensus bug and more than one-third of validators run it, finality stalls; if more than two-thirds run it, the bug could finalize an invalid chain, resulting in mass [[staking-slashing|slashing]] for those validators. The community tracks client distribution and actively encourages operators to choose minority clients. Reth and Nimbus, for example, gained adoption partly because Geth and Prysm held outsized shares.
+
+Choosing a client pair also affects [[node-types|node type]] and resource requirements. Archive nodes on Geth or Erigon store every historical state, consuming terabytes, while a pruned full node needs far less. Consensus clients similarly vary in memory footprint and sync strategy. Understanding the two-client architecture is essential for anyone running infrastructure, because monitoring, upgrading, and debugging each layer requires separate tooling and separate awareness of the release cycle.

@@ -1,0 +1,13 @@
+---
+title: "DEX aggregators and routing"
+summary: "Protocols that split trades across pools and DEXes for better execution."
+cluster: apps
+status: budding
+---
+**DEX aggregators** solve the fragmentation problem in on-chain trading. A single [[automated-market-maker|AMM]] pool quotes worse prices as trade size grows relative to its reserves—[[slippage|slippage]] scales with the fraction of the pool consumed. Because liquidity for a given pair is scattered across Uniswap, Curve, Balancer, SushiSwap, and dozens of other venues, an aggregator can split a trade into smaller portions routed through multiple pools and even intermediate tokens to minimise total price impact.
+
+Aggregator protocols like 1inch, Paraswap, and CoW Swap maintain off-chain solvers or pathfinding algorithms that simulate thousands of potential routes and select the combination with the best net output after gas costs. Some operate Request-for-Quote (RFQ) systems where professional market makers compete to fill orders at quoted prices, often beating on-chain AMM rates for large trades. CoW Swap batches multiple user orders together in a Coincidence-of-Wants auction, letting opposing trades net against each other before any remainder hits a [[liquidity-pool|liquidity pool]].
+
+A major advantage of aggregator architecture is [[front-running|MEV]] protection. By routing through private order flow, RFQ fills, or batch auctions, aggregators can shield users from sandwich attacks that extract value between a user's transaction submission and execution. Some protocols submit trades through private mempools or use commit-reveal schemes to prevent [[mev|searchers]] from observing pending orders. This is increasingly important as MEV extraction has become a sophisticated industry.
+
+For users, the practical takeaway is straightforward: swapping through an aggregator almost always produces better execution than going directly to a single [[defi|DeFi]] venue, especially for trades above a few thousand dollars. The tradeoff is added smart-contract risk (the aggregator's router contract is an extra trust surface) and sometimes higher gas costs for complex multi-hop routes on small trades where the routing overhead exceeds the price improvement.

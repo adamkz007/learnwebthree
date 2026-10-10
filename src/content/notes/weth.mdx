@@ -1,0 +1,13 @@
+---
+title: "Wrapped Ether (WETH)"
+summary: "An ERC-20 wrapper around native ETH so it can interact with token-based protocols."
+cluster: apps
+status: budding
+---
+**Wrapped Ether (WETH)** exists because native ETH predates the [[erc-20|ERC-20]] standard and does not implement `transfer`, `approve`, or `transferFrom`. DeFi protocols, DEX routers, and lending markets are built around the ERC-20 interface, so a canonical wrapper contract lets ETH participate in the same flows as any other token. The dominant implementation is WETH9, deployed at `0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2` on Ethereum mainnet, holding billions of dollars in deposited ETH.
+
+The mechanism is simple: send ETH to the WETH contract (or call `deposit()`), and you receive an equal balance of WETH tokens minted to your address. Call `withdraw(uint256)` and the contract burns your WETH and sends native ETH back. The contract holds a 1:1 reserve—total WETH supply always equals the contract's ETH balance. There is no fee, no governance, and no upgradeability. WETH9's code is roughly thirty lines of [[solidity|Solidity]], which is part of its security appeal: minimal surface area means minimal risk.
+
+Every major [[automated-market-maker|AMM]] uses WETH as the canonical pair token for ETH-denominated pools. Uniswap, Sushiswap, and Curve route ETH trades through WETH internally, wrapping and unwrapping behind a router contract so users never need to interact with WETH directly. Lending protocols like Aave accept WETH as collateral. Aggregators like 1inch and CoW Swap similarly rely on the [[approve-transferfrom|approve/transferFrom]] flow that WETH enables, allowing a [[smart-contract|smart contract]] to pull tokens on the user's behalf after an explicit approval.
+
+Understanding WETH clarifies a recurring friction in Ethereum: native ETH and ERC-20 tokens live in different accounting systems. ETH balances are part of the protocol state, while token balances are entries in contract storage. Wrapping bridges that gap at the cost of one extra transaction and a [[gas|gas]] overhead for the deposit or withdrawal call. Newer proposals (like making ETH itself ERC-20-compatible at the protocol level) aim to eliminate the need for wrapping entirely, but for now WETH remains a cornerstone of [[defi|DeFi]] composability.

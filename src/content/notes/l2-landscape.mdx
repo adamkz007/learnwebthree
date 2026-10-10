@@ -1,0 +1,13 @@
+---
+title: "L2 landscape comparison"
+summary: "How major L2s — Arbitrum, Optimism, zkSync, StarkNet, Base — compare in design and tradeoffs."
+cluster: scaling
+status: budding
+---
+**The L2 landscape** has consolidated around a handful of production [[layer-2|layer-2]] networks, each making different tradeoffs across proof mechanism, EVM compatibility, sequencer design, and data availability. Understanding these differences matters because choosing an L2 affects developer tooling, user costs, security assumptions, and composability with the rest of Ethereum.
+
+Arbitrum One is an [[optimistic-rollup|optimistic rollup]] running the Nitro execution engine, which compiles the EVM to WASM for fraud proofs. Its byte-level EVM equivalence means nearly all Ethereum tooling works without modification. Optimism uses the OP Stack, an open-source modular rollup framework that also powers Base (Coinbase's L2), Zora, and others forming the Superchain vision described in [[rollup-stacks-superchain|rollup stacks]]. OP Stack chains share a common sequencer design and plan to enable cross-chain message passing. Both Arbitrum and OP Stack chains rely on a challenge window (typically seven days) for withdrawals, and their security degrades if the fraud-proof system is not fully permissionless—a key area of ongoing decentralisation work.
+
+On the ZK side, zkSync Era compiles Solidity through an LLVM-based pipeline to run on a custom zkEVM, aiming for high EVM compatibility while generating validity proofs. StarkNet takes a more divergent path: it uses STARK proofs (no trusted setup) and its own language, Cairo, which can express more computation-friendly proof circuits but requires developers to learn a new stack. [[zk-rollup|ZK rollups]] offer faster finality on L1 since validity proofs provide immediate confirmation without a challenge window, but proof generation is computationally expensive and ZK-EVM equivalence remains an active engineering challenge.
+
+The comparison dimensions that matter most are: proof type (optimistic vs ZK, which governs withdrawal speed and security model), EVM compatibility (bytecode-equivalent vs language-level vs custom VM), [[sequencer-centralisation|sequencer decentralisation]] (most L2s still run a single sequencer, a liveness and censorship risk), data availability (posting calldata or [[eip-4844-blobs|blobs]] to Ethereum L1 vs using external DA layers), and the [[blockchain-trilemma|trilemma]] tradeoff each chain accepts. No single [[rollup|rollup]] dominates on every axis—Arbitrum leads in TVL and tooling maturity, Base in consumer adoption, zkSync and StarkNet in proof-system innovation. The ecosystem is converging toward shared standards but remains genuinely pluralistic in design philosophy.

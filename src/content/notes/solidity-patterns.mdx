@@ -1,0 +1,13 @@
+---
+title: "Solidity patterns"
+summary: "Recurring design patterns in Solidity — access control, factory, pausable, and pull payments."
+cluster: contracts
+status: budding
+---
+**Solidity patterns** are battle-tested solutions to problems that recur across [[smart-contract|smart contracts]]. The most fundamental is access control. OpenZeppelin's `Ownable` gives a single admin address the ability to call protected functions, while `AccessControl` supports multiple roles with hierarchical granting—useful when a protocol needs separate minter, pauser, and governance roles. Custom modifiers like `onlyOwner` or `onlyRole(MINTER_ROLE)` gate function entry, keeping authorization logic declarative and auditable. Choosing the right access model early prevents privilege-escalation bugs later.
+
+The factory pattern deploys new contract instances from a parent contract, often used for token launches, liquidity pools, or vault creation. A factory stores a mapping of deployed children, enforces creation parameters, and emits events that indexers can track. Paired with `CREATE2`, factories can deploy to deterministic addresses, enabling counterfactual interactions before deployment. Factories also compose naturally with [[proxy-upgradeability|proxy patterns]]—a factory can deploy minimal proxies (EIP-1167 clones) to reduce deployment gas by over 90 percent compared to full contract copies.
+
+The pausable pattern lets an authorized role freeze critical operations during an emergency. A boolean `paused` flag, checked via a `whenNotPaused` modifier, halts transfers, mints, or swaps without requiring a full upgrade or migration. [[reentrancy|Reentrancy]] guards follow a similar modifier-based approach: a `nonReentrant` lock variable prevents nested calls from re-entering state-changing functions. Both patterns work best when combined with the [[checks-effects-interactions|checks-effects-interactions]] ordering to minimize attack surface.
+
+Pull-over-push payments invert the typical transfer flow. Instead of a contract pushing ETH or [[erc-20|ERC-20]] tokens to recipients (which can fail if a recipient is a contract that reverts), the contract records balances internally and lets recipients withdraw on their own schedule. This avoids denial-of-service vectors where a malicious recipient blocks payouts for everyone. Guards, modifiers, and [[solidity|Solidity]]'s `require`/`revert` error-handling form the connective tissue between these patterns, making contracts composable without sacrificing safety.

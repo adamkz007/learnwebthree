@@ -1,0 +1,13 @@
+---
+title: "Yield and APY in DeFi"
+summary: "Where DeFi yield comes from and how APR, APY, and real yield differ."
+cluster: apps
+status: budding
+---
+**Yield in DeFi** is the return earned by deploying capital into on-chain protocols. Unlike traditional finance where yield sources are well-understood (interest on loans, dividends on equity), DeFi yield can originate from several distinct mechanisms: borrower interest paid to [[lending|lenders]], swap fees earned by [[liquidity-pool|liquidity providers]], protocol token emissions distributed to participants, and [[staking-slashing|staking]] rewards for securing proof-of-stake networks. Understanding which of these sources backs a quoted return is essential for assessing its sustainability.
+
+APR (annual percentage rate) expresses the simple annualised return without compounding. APY (annual percentage yield) accounts for the effect of reinvesting earnings at regular intervals—the more frequently you compound, the higher the APY relative to the same APR. A protocol advertising 50% APY from daily compounding has a lower base rate than it appears; conversely, a 10% APR compounded daily yields roughly 10.5% APY. Many [[defi|DeFi]] dashboards show APY by default, which inflates headline numbers and makes cross-protocol comparison tricky unless you normalise to the same metric.
+
+The critical distinction is between "real yield" and inflationary emissions. Real yield comes from economic activity—borrowers paying interest, traders paying swap fees—where someone else's cost is your income. Emission-based yield pays you in newly minted governance or reward tokens whose value depends entirely on future demand. During DeFi Summer 2020 and the 2021 cycle, [[yield-farming|yield farming]] strategies chased emission APYs of hundreds or thousands of percent, but those rates collapsed as token prices fell and emissions diluted holders. Sustainable yield generally tracks single-digit to low-double-digit APYs backed by genuine protocol revenue.
+
+Risk scales with return. Lending earns modest yields but carries smart-contract and liquidation risk. LPing in volatile pairs adds [[impermanent-loss|impermanent loss]]. Leveraged yield strategies amplify both gains and losses. [[liquid-staking|Liquid staking]] offers relatively stable returns close to Ethereum's consensus yield (~3-4%) with minimal impermanent loss but introduces validator and smart-contract risk. The highest advertised APYs almost always signal either high risk, unsustainable emissions, or both—[[tokenomics|tokenomics]] analysis and revenue source verification are the best defences against chasing yield into a trap.

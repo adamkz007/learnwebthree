@@ -1,0 +1,13 @@
+---
+title: "Testing smart contracts"
+summary: "How developers verify contract logic through unit tests, fuzz testing, and fork testing."
+cluster: contracts
+status: budding
+---
+**Testing smart contracts** is non-negotiable because deployed bytecode is immutable and often custodies real value. The primary frameworks are [[dev-tooling-foundry-hardhat|Foundry and Hardhat]]. Foundry's `forge test` runs [[solidity|Solidity]]-native tests at high speed, while Hardhat uses JavaScript or TypeScript with Mocha and ethers.js. Both spin up a local EVM instance, deploy contracts, execute calls, and assert on return values, event emissions, and reverts. A minimal test suite covers every external function, boundary conditions, and access-control paths for each [[smart-contract|smart contract]].
+
+Fuzz testing dramatically expands coverage beyond hand-written cases. Foundry's built-in fuzzer generates random inputs for any test function that accepts parameters, running hundreds of thousands of iterations to find edge cases a developer would never write manually. Invariant testing goes further: you define properties that must always hold (e.g., total supply equals sum of balances) and the fuzzer calls sequences of functions trying to break them. This approach has uncovered bugs in production-grade protocols that passed extensive unit tests. Tools like Echidna and Medusa offer additional fuzzing strategies alongside Foundry's native support.
+
+Fork testing lets you run tests against a snapshot of mainnet or [[testnets-faucets|testnet]] state, catching integration issues that a clean local deployment would miss. `forge test --fork-url` or Hardhat's `hardhat_reset` with a forking RPC point the local EVM at an archive node, so your contract can interact with real Uniswap pools, real oracle prices, and real token balances. This is essential for protocols that compose with existing DeFi infrastructure, where a mock environment cannot reproduce the full state graph.
+
+Gas snapshots (`forge snapshot`) record the gas cost of every test, and CI can diff snapshots across commits to catch regressions. Coverage reports (`forge coverage`) highlight untested branches. Integrating these into a CI pipeline—alongside static analysis and [[formal-verification|formal verification]]—creates a layered defense against [[common-vulnerabilities|common vulnerabilities]]. The cost of thorough testing is trivial compared to the cost of a post-deployment exploit.

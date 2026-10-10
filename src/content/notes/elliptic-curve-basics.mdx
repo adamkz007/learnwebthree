@@ -1,0 +1,13 @@
+---
+title: "Elliptic curve basics"
+summary: "The algebraic structure behind ECDSA — groups, finite fields, and the discrete log problem."
+cluster: crypto
+status: budding
+---
+**Elliptic curve basics** underpin the cryptographic primitives that secure nearly every blockchain. An elliptic curve is a set of points satisfying an equation of the form y² = x³ + ax + b, together with a special "point at infinity" that serves as the identity element. When this curve is defined over a finite field (integers modulo a large prime p), the set of points forms a finite cyclic group—a structure where you can add points together and always land on another point on the curve. This group structure is the foundation of [[public-key-cryptography]] and [[digital-signature|digital signatures]] in systems like Ethereum and Bitcoin.
+
+Two operations matter: point addition and scalar multiplication. Point addition takes two points P and Q, draws a line through them, finds the third intersection with the curve, and reflects it across the x-axis. Scalar multiplication is repeated addition—given a generator point G and a scalar k, compute kG by adding G to itself k times (efficient algorithms like double-and-add make this fast even for 256-bit scalars). The [[ecdsa-secp256k1|secp256k1]] curve used by Ethereum defines a specific generator G and group order n, and every private key is simply a random integer k in [1, n−1] whose corresponding public key is the point kG.
+
+The security of the entire scheme rests on the elliptic curve discrete logarithm problem (ECDLP): given G and the public key Q = kG, it is computationally infeasible to recover k. Multiplying a point by a scalar is cheap (milliseconds), but reversing the operation—finding k from Q and G—requires roughly 2¹²⁸ operations on secp256k1, which is beyond any foreseeable classical computer. This asymmetry is what makes the [[key-to-address|key-to-address]] derivation one-way and what allows [[digital-signature|signatures]] to prove knowledge of a private key without revealing it.
+
+Beyond [[ecdsa-secp256k1|ECDSA]], elliptic curves enable other signature schemes relevant to blockchain design. [[bls-signatures|BLS signatures]] use pairing-friendly curves to allow aggregation of many signatures into one. [[schnorr-taproot|Schnorr signatures]] offer linearity properties that simplify multisig constructions and improve privacy. All of these schemes inherit their hardness guarantees from the same discrete log assumption on elliptic curves, making this mathematical structure one of the most critical building blocks in all of crypto.
