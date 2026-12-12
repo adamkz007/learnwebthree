@@ -6,7 +6,7 @@ status: evergreen
 ---
 An Ethereum [[eoa|externally owned account]] address is a 20-byte identifier derived from a public key. Ethereum introduced this rule with its 2015 mainnet; it adapted Bitcoin's key-based ownership but uses [[keccak-256]] and a different address format. The precise design is part of Ethereum's protocol rather than a separately attributed invention.
 
-Start with a uniformly random 256-bit private key in the valid [[ecdsa-secp256k1|secp256k1]] range. Scalar multiplication produces an uncompressed 64-byte public-key coordinate pair. Hash those 64 bytes—excluding the uncompressed `0x04` prefix—and take the final 20 bytes of the Keccak-256 digest. Hex interfaces prepend `0x`; mixed-case checksum encoding can detect some typing errors.
+Start with a uniformly random 256-bit private key in the valid [[ecdsa-secp256k1|secp256k1]] range. [[elliptic-curve-basics|Scalar multiplication]] produces an uncompressed 64-byte public-key coordinate pair. Hash those 64 bytes—excluding the uncompressed `0x04` prefix—and take the final 20 bytes of the Keccak-256 digest. Hex interfaces prepend `0x`; [[address-checksum-eip55|mixed-case checksum encoding]] can detect some typing errors.
 
 Nodes recover the public key from a signed [[transaction]], derive the address, and treat that address as the sender. The address does not contain the public key, private key, network identifier, or checksum by itself. The same key therefore yields the same raw EOA address on Ethereum-compatible networks.
 

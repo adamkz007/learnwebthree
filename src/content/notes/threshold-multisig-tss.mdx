@@ -4,7 +4,7 @@ summary: "Distributed key generation so m-of-n parties sign without exposing a f
 cluster: crypto
 status: seedling
 ---
-**Threshold signatures** split signing authority so any **m-of-n** participants can produce a valid signature without reconstructing the full private key on one machine. **Threshold signature schemes** (TSS) implement this with distributed key generation (DKG) and partial signing rounds. The concept extends Shamir secret sharing (1979) to interactive cryptography protocols used by custody providers and [[smart-contract-wallet-multisig|smart contract wallets]].
+**Threshold signatures** split signing authority so any **m-of-n** participants can produce a valid signature without reconstructing the full private key on one machine. **[[mpc|Threshold signature schemes]]** (TSS) implement this with distributed key generation (DKG) and partial signing rounds. The concept extends Shamir secret sharing (1979) to interactive cryptography protocols used by custody providers and [[smart-contract-wallet-multisig|smart contract wallets]].
 
 On-chain Ethereum multisig stores logic in a contract—each signer submits a transaction or approval, costing gas and revealing policy. TSS multisig can produce one [[ecdsa-secp256k1|ECDSA]] signature indistinguishable from a single-key spend, compatible with normal [[transaction|transactions]] and [[eoa|EOAs]]. Off-chain coordination replaces on-chain round trips at the cost of complex protocol security.
 

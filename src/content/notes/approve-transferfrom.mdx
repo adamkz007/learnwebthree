@@ -6,7 +6,7 @@ status: budding
 ---
 `approve` and `transferFrom` form the delegated-spending mechanism in [[erc-20|ERC-20]]. Fabian Vogelsteller and Vitalik Buterin included it in EIP-20, proposed on 19 November 2015 and finalized in September 2017. It was adopted across early Ethereum tokens and exchanges because a contract cannot initiate a transfer directly from a user’s balance without prior authority.
 
-The holder calls `approve(spender, amount)`, recording an allowance in the token contract. The spender later calls `transferFrom(owner, recipient, amount)`; a conforming implementation reduces the allowance and moves the tokens if both allowance and balance suffice. This two-transaction flow lets exchanges, routers, lending markets, and other contracts pull funds during a larger operation.
+The holder calls `approve(spender, amount)`, recording an allowance in the token contract (see [[erc-2612-permit|permit]] for the signature-based variant). The spender later calls `transferFrom(owner, recipient, amount)`; a conforming implementation reduces the allowance and moves the tokens if both allowance and balance suffice. This two-transaction flow lets exchanges, routers, lending markets, and other contracts pull funds during a larger operation.
 
 Approval is authority, not a reservation. The tokens remain in the owner’s wallet and the spender may use the allowance later, often from any calling workflow the spender exposes. “Infinite” approval avoids repeated transactions but leaves the full future balance exposed if that contract or its [[proxy-upgradeability|upgrade]] authority is compromised.
 

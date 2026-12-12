@@ -6,7 +6,7 @@ status: budding
 ---
 **EIP-4844**, or proto-danksharding, added “blob-carrying” transactions that let Ethereum temporarily make large amounts of [[rollup]] data available without exposing it as ordinary EVM calldata. Vitalik Buterin, Dankrad Feist, Diederik Loerakker, George Kadianakis, Matt Garnett, Mofi Taiwo, and Ansgar Dietrichs submitted the proposal on 25 February 2022.
 
-Ethereum activated EIP-4844 in the Dencun upgrade on 13 March 2024. Rollups adopted blobs immediately, sharply reducing their data-posting costs. This was a deployment of a formal protocol EIP, unlike the older general ideas of sharding and [[data-availability|data availability]] that inspired it.
+Ethereum activated EIP-4844 in the Dencun upgrade on 13 March 2024. Blob capacity has since grown: Pectra (May 2025) raised the target/maximum from 3/6 to 6/9, and Fusaka (December 2025) added PeerDAS and blob-parameter-only forks for further increases; check a current client for live values. Rollups adopted blobs immediately, sharply reducing their data-posting costs. This was a deployment of a formal protocol EIP, unlike the older general ideas of sharding and [[data-availability|data availability]] that inspired it.
 
 A blob is committed to with [[kzg-commitments|KZG polynomial commitments]] and travels beside a beacon-chain block. Consensus verifies that the committed data was available, but the [[evm|EVM]] cannot read the blob contents directly; contracts can access its commitment. Blob space has its own fee market, insulating it partly from ordinary execution demand. Protocol nodes retain blob data only temporarily—about 18 days under the original parameters—while commitments remain.
 

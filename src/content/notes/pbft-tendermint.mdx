@@ -4,7 +4,7 @@ summary: "Classic BFT consensus with explicit rounds, votes, and immediate final
 cluster: distributed
 status: seedling
 ---
-**PBFT** (Practical Byzantine Fault Tolerance), from Miguel Castro and Barbara Lissy's 1999 paper, reaches agreement in a partially synchronous model with **immediate finality** once two-thirds of replicas commit. **Tendermint**, introduced by Jae Kwon in 2014, adapts BFT to public blockchains with validator sets weighted by stake—used by Cosmos chains and influencing other PoS designs.
+**PBFT** (Practical Byzantine Fault Tolerance), from Miguel Castro and Barbara Liskov's 1999 paper, reaches agreement in a partially synchronous model with **immediate finality** once two-thirds of replicas commit. **Tendermint**, introduced by Jae Kwon in 2014, adapts BFT to public blockchains with validator sets weighted by stake—used by Cosmos chains and influencing other PoS designs.
 
 The pattern: a proposer broadcasts a block; validators prevote and precommit in two rounds; a commit requires a quorum of precommits. Conflicting commits at the same height imply evidence against at least one-third Byzantine weight. This differs from [[nakamoto-consensus|Nakamoto longest-chain]] probabilistic finality. [[safety-vs-liveness|Safety]] holds if fewer than one-third of stake is Byzantine; liveness needs synchrony and rotating leaders.
 

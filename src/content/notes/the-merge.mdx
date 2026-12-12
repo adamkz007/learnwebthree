@@ -4,7 +4,7 @@ summary: "Ethereum's 2022 transition from proof of work to proof of stake on the
 cluster: consensus
 status: budding
 ---
-**The Merge** was Ethereum's transition from proof-of-work mining to [[proof-of-stake|proof-of-stake]] consensus, executed on 15 September 2022 at block 15537394. The execution layer stopped accepting PoW blocks; the [[beacon-chain|Beacon Chain]] became the sole source of block ordering and finality for mainnet. The event ended Ethereum's energy-intensive mining era without changing application addresses, token balances, or contract bytecode.
+**The Merge** was Ethereum's transition from proof-of-work mining to [[proof-of-stake|proof-of-stake]] consensus, executed on 15 September 2022 at block 15537394. The [[client-architecture|execution layer]] stopped accepting PoW blocks; the [[beacon-chain|Beacon Chain]] became the sole source of block ordering and finality for mainnet. The event ended Ethereum's energy-intensive mining era without changing application addresses, token balances, or contract bytecode.
 
 The Merge was not a single code swap but the culmination of years of parallel development. The Beacon Chain launched in December 2020. Client teams maintained two software stacks—consensus clients and execution clients—connected by the Engine API. At the Merge, a terminal total difficulty trigger disabled PoW clients' block production; PoS validators began embedding execution payloads in beacon blocks. Miners and GPU farms lost block rewards; validators inherited that role.
 

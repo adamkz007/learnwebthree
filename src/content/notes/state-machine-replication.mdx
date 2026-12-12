@@ -6,7 +6,7 @@ status: budding
 ---
 **State machine replication (SMR)** keeps multiple computers consistent by making each execute the same deterministic commands in the same order. The approach grew from fault-tolerant distributed-computing research in the 1970s and 1980s; Fred Schneider's 1990 tutorial helped formalise it. It predates blockchains.
 
-Each replica starts from equivalent state. A [[consensus]] protocol establishes a total or sufficiently deterministic order of commands, and the transition function maps each prior state plus command to one next state. If execution and inputs are deterministic, honest replicas compute identical results without copying an entire database after every command.
+Each replica starts from equivalent state. A [[consensus]] protocol establishes a total or sufficiently deterministic order of commands, and the [[state-transition-function|transition function]] maps each prior state plus command to one next state. If execution and inputs are deterministic, honest replicas compute identical results without copying an entire database after every command.
 
 Bitcoin applied this pattern in 2009: [[block|blocks]] order [[transaction|transactions]], and nodes update the [[utxo-model|UTXO set]]. Ethereum extended it in 2015 with a general-purpose EVM and account-based [[world-state]]. A block's resulting state commitment lets nodes detect disagreement even though they execute locally.
 

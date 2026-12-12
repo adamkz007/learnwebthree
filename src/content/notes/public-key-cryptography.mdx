@@ -6,7 +6,7 @@ status: evergreen
 ---
 **Public-key cryptography** uses mathematically related private and public keys. Whitfield Diffie and Martin Hellman introduced public-key key exchange in 1976, while Rivest, Shamir, and Adleman published RSA in 1977. Earlier classified work by James Ellis and colleagues was disclosed later, so historical credit is shared. These ideas predate blockchains by three decades.
 
-The private key is sampled secretly; a one-way mathematical operation derives the public key. Depending on the scheme, the pair supports encryption, key agreement, or [[digital-signature|digital signatures]]. Blockchain wallets mainly use signatures: a private key authorizes a message, while any node verifies it from the public key without learning the secret.
+The private key is sampled secretly; a [[elliptic-curve-basics|one-way mathematical operation]] derives the public key. Depending on the scheme, the pair supports encryption, key agreement, or [[digital-signature|digital signatures]]. Blockchain wallets mainly use signatures: a private key authorizes a message, while any node verifies it from the public key without learning the secret.
 
 Bitcoin deployed elliptic-curve public-key signatures on secp256k1 in 2009. Ethereum retained [[ecdsa-secp256k1|ECDSA on secp256k1]] at its 2015 launch and derives an [[key-to-address|address]] from the public key. Ownership therefore means control of signing material, not an identity recorded by a central registrar.
 

@@ -4,7 +4,7 @@ summary: "The elliptic-curve scheme used by Bitcoin and Ethereum for signatures.
 cluster: crypto
 status: evergreen
 ---
-**ECDSA** is the Elliptic Curve Digital Signature Algorithm, proposed by Scott Vanstone in 1992 and first standardised in 1998, building on elliptic-curve cryptography proposed independently by Neal Koblitz and Victor Miller in 1985. **secp256k1** is the specific Koblitz-style curve standardised by SECG in 2000. Satoshi Nakamoto selected this pairing for Bitcoin in 2009; Ethereum reused it at launch in 2015.
+**ECDSA** is the Elliptic Curve Digital Signature Algorithm, proposed by Scott Vanstone in 1992 and first standardised in 1998, building on [[elliptic-curve-basics|elliptic-curve cryptography]] proposed independently by Neal Koblitz and Victor Miller in 1985. **secp256k1** is the specific Koblitz-style curve standardised by SECG in 2000. Satoshi Nakamoto selected this pairing for Bitcoin in 2009; Ethereum reused it at launch in 2015.
 
 A private key is an integer, and its public key is the corresponding scalar multiple of the curve's generator point. To sign a message digest, ECDSA combines the private key with a unique per-message nonce `k`, producing `(r, s)`. Verification checks a curve equation using the digest, signature, and public key without exposing the private key.
 

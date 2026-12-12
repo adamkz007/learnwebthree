@@ -1,0 +1,13 @@
+---
+title: "Max effective balance (EIP-7251)"
+summary: "Pectra raised the per-validator cap from 32 to 2,048 ETH, enabling consolidation and compounding."
+cluster: consensus
+status: seedling
+---
+**EIP-7251** raised the maximum effective balance of an Ethereum [[validator]] from 32 ETH to 2,048 ETH. It shipped in the Pectra upgrade on 7 May 2025. Before it, a large staker had to run one validator per 32 ETH, which inflated the validator set and the number of [[attestation|attestations]] gossiped every epoch.
+
+Validator weight and rewards follow **effective balance**, which changes in coarse steps rather than with every reward. Under the old cap, rewards above 32 ETH were skimmed to the withdrawal address. Validators with `0x02` compounding withdrawal credentials instead keep earning on balances up to 2,048 ETH, so rewards compound. Stakers can also consolidate several validators into one through a protocol request, without exiting through the [[validator-lifecycle|exit queue]].
+
+The change reduces message load and operator overhead, and it lets one operator hold weight with fewer keys. It also changed penalties: the initial [[staking-slashing|slashing]] penalty was reduced to 1/4096 of effective balance, so a single large validator is not punished 64 times harder than a small one for one fault, while correlation penalties still scale with how much stake is slashed together.
+
+Larger validators concentrate risk. One compromised key or one slashing event now affects far more stake, and consolidation can strengthen [[liquid-staking|large staking operators]] unless they keep many independent keys. Voting weight still depends on effective balance, not on the number of validator indices, so counting validators no longer approximates counting stake.

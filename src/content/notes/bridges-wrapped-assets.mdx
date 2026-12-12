@@ -6,7 +6,7 @@ status: budding
 ---
 A blockchain **bridge** carries information about assets or messages between systems that do not natively verify the same consensus. Two-way pegs were central to the 2014 sidechains paper by Adam Back and co-authors, before Ethereum launched. Wrapped Bitcoin (WBTC), created by BitGo, Kyber, and Ren, went live on Ethereum in January 2019 as an early widely adopted wrapped asset.
 
-In a lock-and-mint bridge, users deposit an asset into a contract or custodian on chain A and a corresponding token is minted on chain B. Burning the wrapped token authorizes release of the original. Other bridges use liquidity pools rather than canonical minting, while [[rollup]] bridges pass state roots and proof outcomes through Ethereum contracts.
+In a lock-and-mint bridge, users deposit an asset into a contract or custodian on chain A and a corresponding token is minted on chain B. Burning the wrapped token authorizes release of the original. Other [[cross-l2-interop|bridges]] use liquidity pools rather than canonical minting, while [[rollup]] bridges pass state roots and proof outcomes through Ethereum contracts.
 
 The destination chain cannot simply know what happened elsewhere. A bridge must trust light-client verification, a validator or multisignature committee, an optimistic challenge period, or a validity proof. Wrapped tokens such as an [[erc-20|ERC-20]] are claims under that mechanism, not the original asset itself; if collateral is stolen, frozen, or fraudulently released, the representation may become unbacked.
 

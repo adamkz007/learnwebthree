@@ -4,7 +4,7 @@ summary: "A batch of transactions plus metadata (the header)."
 cluster: chain
 status: evergreen
 ---
-A **block** is a protocol-defined batch of ordered data added as one unit to a blockchain. Hash-linked batches appeared in Haber and Stornetta's 1990s timestamping work; Bitcoin deployed transaction blocks on a permissionless network in 2009. Ethereum introduced blocks containing programmable state transitions in 2015.
+A **block** is a protocol-defined batch of ordered data added as one unit to a blockchain. Hash-linked batches appeared in Haber and Stornetta's 1990s timestamping work; Bitcoin deployed transaction blocks on a permissionless network in 2009. Ethereum introduced blocks containing programmable state transitions in 2015. Each chain begins at a [[genesis-block]].
 
 The [[block-header|header]] carries compact metadata and commitments, while the body carries [[transaction|transactions]] and sometimes other consensus objects. A producer selects and orders transactions, computes resulting roots, and proposes the block. Every full [[node-types|node]] rechecks size, signatures, state transitions, and consensus rules before accepting it.
 
