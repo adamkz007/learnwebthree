@@ -90,19 +90,3 @@ import ClusterIcon from '../components/ClusterIcon.astro';
     </p>
   </div>
 </Base>
-
-<script>
-  function setupNoteLinks() {
-    document.querySelectorAll('[data-note-link]').forEach((el) => {
-      el.addEventListener('click', (e) => {
-        if (window.innerWidth >= 768) {
-          e.preventDefault();
-          const slug = (el as HTMLElement).dataset.noteLink;
-          if (slug) window.location.href = `/n/${slug}`;
-        }
-      });
-    });
-  }
-  setupNoteLinks();
-  document.addEventListener('astro:after-swap', setupNoteLinks);
-</script>

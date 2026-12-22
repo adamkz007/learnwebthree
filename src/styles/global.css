@@ -133,6 +133,7 @@ body {
 .note-stack {
   display: flex;
   overflow-x: auto;
+  overflow-y: hidden;
   height: calc(100vh - 3.5rem);
   scroll-snap-type: x proximity;
   scrollbar-width: thin;
@@ -259,56 +260,98 @@ body {
   background: #242220;
 }
 
-/* ── Pane slide-in animation ── */
+/* ── Paper motion ──
+   Pages and note panes move like opaque sheets: a new sheet slides in from the
+   right, slightly askew, and settles flat on top of the one beneath it. */
+:root {
+  --paper-ease: cubic-bezier(0.22, 0.8, 0.24, 1);
+  --paper-shadow: 0 0 1px rgba(60, 45, 30, 0.45), -10px 0 28px rgba(60, 45, 30, 0.2);
+  --paper-under: brightness(0.93);
+}
+
+.dark {
+  --paper-shadow: 0 0 1px rgba(255, 245, 230, 0.35), -10px 0 32px rgba(0, 0, 0, 0.6);
+  --paper-under: brightness(0.7);
+}
+
 .note-pane[data-entering] {
-  animation: pane-slide-in 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+  transform-origin: bottom left;
+  box-shadow: var(--paper-shadow);
+  animation: pane-lay-down 0.5s var(--paper-ease) both;
 }
 
-@keyframes pane-slide-in {
-  from {
-    opacity: 0;
-    transform: translateX(80px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
+@keyframes pane-lay-down {
+  from { transform: translateX(70%) rotate(1.2deg); }
 }
 
-/* ── View Transition animations ── */
-::view-transition-old(page-content) {
-  animation: page-slide-out 0.3s cubic-bezier(0.4, 0, 0.2, 1) both;
+/* The whole viewport is the sheet; the header is its own layer and stays put. */
+.site-header {
+  view-transition-name: site-header;
 }
 
-::view-transition-new(page-content) {
-  animation: page-slide-in 0.3s cubic-bezier(0.4, 0, 0.2, 1) both;
+::view-transition-group(site-header) {
+  z-index: 1;
 }
 
-@keyframes page-slide-out {
-  to {
-    opacity: 0;
-    transform: translateX(-40px);
-  }
-}
-
-@keyframes page-slide-in {
-  from {
-    opacity: 0;
-    transform: translateX(40px);
-  }
-}
-
-::view-transition-old(root) {
+::view-transition-old(site-header),
+::view-transition-new(site-header) {
   animation: none;
 }
+
+::view-transition-old(site-header) {
+  display: none;
+}
+
+::view-transition-old(root),
 ::view-transition-new(root) {
-  animation: none;
+  mix-blend-mode: normal;
+  transform-origin: bottom left;
+  animation: 0.55s var(--paper-ease) both;
+}
+
+/* Forward: the new sheet is laid over the old one. */
+::view-transition-old(root) {
+  animation-name: sheet-cover;
+}
+
+::view-transition-new(root) {
+  box-shadow: var(--paper-shadow);
+  animation-name: sheet-lay-down;
+}
+
+/* Back: the top sheet is pulled away, uncovering the one beneath. */
+[data-astro-transition='back']::view-transition-old(root) {
+  z-index: 1;
+  box-shadow: var(--paper-shadow);
+  animation-name: sheet-pull-away;
+}
+
+[data-astro-transition='back']::view-transition-new(root) {
+  box-shadow: none;
+  animation-name: sheet-uncover;
+}
+
+@keyframes sheet-lay-down {
+  from { transform: translateX(104%) rotate(1.5deg); }
+}
+
+@keyframes sheet-pull-away {
+  to { transform: translateX(104%) rotate(1.5deg); }
+}
+
+@keyframes sheet-cover {
+  to { transform: translateX(-6%); filter: var(--paper-under); }
+}
+
+@keyframes sheet-uncover {
+  from { transform: translateX(-6%); filter: var(--paper-under); }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .note-pane[data-entering],
-  ::view-transition-old(page-content),
-  ::view-transition-new(page-content) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
     animation: none !important;
   }
 }

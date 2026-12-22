@@ -36,11 +36,18 @@ const { title = 'learnwebthree', description = 'Interactive notes for learning w
         if (stored === 'dark' || (!stored && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
           document.documentElement.classList.add('dark');
         }
+        // Client-side navigation replaces <html>'s attributes, so carry the theme over.
+        document.addEventListener('astro:before-swap', (event) => {
+          event.newDocument.documentElement.classList.toggle(
+            'dark',
+            document.documentElement.classList.contains('dark'),
+          );
+        });
       })();
     </script>
   </head>
   <body class="min-h-screen">
-    <header transition:persist class="sticky top-0 z-40 flex items-center justify-between gap-4 border-b border-[var(--color-pane-border)] dark:border-[var(--color-pane-border-dark)] bg-[var(--color-paper)]/95 dark:bg-[var(--color-paper-dark)]/95 backdrop-blur px-4 py-3">
+    <header transition:persist class="site-header sticky top-0 z-40 flex items-center justify-between gap-4 border-b border-[var(--color-pane-border)] dark:border-[var(--color-pane-border-dark)] bg-[var(--color-paper)]/95 dark:bg-[var(--color-paper-dark)]/95 backdrop-blur px-4 py-3">
       <div class="flex items-center gap-6">
         <a href="/" class="flex items-center gap-2 font-sans text-sm font-semibold tracking-tight hover:text-[var(--color-accent)]">
           <img
@@ -61,7 +68,7 @@ const { title = 'learnwebthree', description = 'Interactive notes for learning w
         <ThemeToggle />
       </div>
     </header>
-    <main class={fullWidth ? '' : 'mx-auto max-w-3xl px-6 py-10'} style="view-transition-name: page-content">
+    <main class={fullWidth ? '' : 'mx-auto max-w-3xl px-6 py-10'}>
       <slot />
     </main>
   </body>
