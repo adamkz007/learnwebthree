@@ -13,7 +13,7 @@ flowchart LR
   check -->|yes| block["Valid block"]
 ```
 
-Proof of work (PoW) turns computation into a scarce voting resource. Cynthia Dwork and Moni Naor proposed computational anti-spam puzzles in 1992; Adam Back introduced Hashcash in 1997, and Markus Jakobsson and Ari Juels coined “proofs of work” in 1999. Satoshi Nakamoto combined a Hashcash-like puzzle with chain selection in the 2008 Bitcoin paper. Bitcoin mainnet began on 3 January 2009. Ethereum launched with Ethash PoW on 30 July 2015 and retired it at the Merge on 15 September 2022.
+Proof of work (PoW) turns computation into a scarce voting resource. Cynthia Dwork and Moni Naor proposed computational anti-spam puzzles in 1992; Adam Back introduced Hashcash in 1997, and Markus Jakobsson and Ari Juels coined “proofs of work” in 1999. Satoshi Nakamoto combined a Hashcash-like puzzle with chain selection in the 2008 Bitcoin paper. Bitcoin mainnet began on 3 January 2009. [[ethereum|Ethereum]] launched with Ethash PoW on 30 July 2015 and retired it at the Merge on 15 September 2022.
 
 A miner assembles transactions and repeatedly changes nonce-like fields in the [[block-header|block header]]. Each attempt hashes the header; the block is valid only when that numeric hash is below the network target. Success is unpredictable, but any node verifies it with one hash. The protocol follows the valid chain with the greatest accumulated work, so rewriting history requires redoing its work and catching the honest chain.
 

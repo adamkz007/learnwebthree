@@ -4,7 +4,7 @@ summary: "Callee calls back into caller before first call finishes — draining 
 cluster: contracts
 status: budding
 ---
-**Reentrancy** is a callback failure mode in which a contract hands control to external code before completing its own state transition, and that code calls back into the unfinished operation. The general problem predates Ethereum. It became the network’s defining early contract exploit when an attacker drained about 3.6 million ETH from The DAO beginning 17 June 2016, prompting Ethereum’s disputed July 2016 hard fork.
+**Reentrancy** is a callback failure mode in which a contract hands control to external code before completing its own state transition, and that code calls back into the unfinished operation. The general problem predates Ethereum. It became the network’s defining early contract exploit when an attacker drained about 3.6 million ETH from The DAO beginning 17 June 2016, prompting Ethereum’s disputed [[the-dao-fork|July 2016 hard fork]].
 
 In the classic withdrawal pattern, a contract checks a user’s balance, sends ETH, then reduces the balance. The recipient’s fallback function re-enters withdrawal during the send, while the old balance is still recorded, and repeats the transfer. Reentry can also cross functions or contracts, so protecting only the obvious withdrawal function may leave shared state exposed.
 

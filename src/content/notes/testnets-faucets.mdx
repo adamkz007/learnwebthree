@@ -8,6 +8,6 @@ status: budding
 
 A **faucet** sends a small amount of test ETH so a developer can pay [[gas]] without risking money. Faucets usually rate-limit by account, IP address, or proof of activity because bots can exhaust their balances. Test tokens should never be bought or represented as valuable; a testnet can be reset, deprecated, or behave differently from Ethereum mainnet.
 
-A **devnet** runs locally or inside a controlled environment. Anvil, from Foundry, and Hardhat Network create prefunded accounts, mine blocks immediately, expose [[json-rpc|JSON-RPC]], and can fork a snapshot of a live chain's state. Forking is useful for testing against deployed contracts, but it does not reproduce the live [[mempool]], validator timing, or adversarial traffic.
+A **devnet** runs locally or inside a controlled environment. Anvil, from [[dev-tooling-foundry-hardhat|Foundry]], and Hardhat Network create prefunded accounts, mine blocks immediately, expose [[json-rpc|JSON-RPC]], and can fork a snapshot of a live chain's state. Forking is useful for testing against deployed contracts, but it does not reproduce the live [[mempool]], validator timing, or adversarial traffic.
 
 Use a devnet for fast deterministic tests, then a maintained public testnet for wallet, deployment, and multi-party integration. Neither proves production safety: mainnet brings real economic incentives, congestion, oracle behavior, and irreversible loss.

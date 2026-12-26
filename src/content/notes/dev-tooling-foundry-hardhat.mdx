@@ -4,7 +4,7 @@ summary: "Dominant Ethereum development toolchains for compile, test, and deploy
 cluster: infra
 status: seedling
 ---
-**Hardhat**, from Nomic Labs (2019), became the standard JavaScript/TypeScript Ethereum dev environment—Solidity compilation, network forks, scripted deployments, and plugin ecosystem integrated with npm workflows. **Foundry**, by Paradigm (2022), offers Rust-based speed with `forge` (test/build), `cast` (CLI RPC), and `anvil` (local node)—popular for fuzz testing and rapid iteration.
+**Hardhat**, from Nomic Labs (2019), became the standard JavaScript/TypeScript Ethereum dev environment—Solidity compilation, network forks, scripted deployments, and plugin ecosystem integrated with npm workflows. **Foundry**, by Paradigm (2022), offers Rust-based speed with `forge` (test/build), `cast` (CLI RPC), and `anvil` (local node)—popular for [[testing-smart-contracts|fuzz testing]] and rapid iteration.
 
 Both support local [[evm|EVM]] simulation, mainnet forking for integration tests, and gas reporting. Hardhat pairs naturally with frontend stacks and [[viem-wagmi|viem/wagmi]]; Foundry emphasises Solidity-native tests in `.t.sol` files with cheatcodes. Many teams use both: Foundry for core contracts, Hardhat for deployment pipelines.
 

@@ -6,7 +6,7 @@ status: evergreen
 ---
 A **block header** is the compact metadata section that identifies a [[block]] and commits to its context and contents. Bitcoin established its familiar header format in 2009. Ethereum launched a richer header in 2015 to commit not only to transactions but also to account state, receipts, gas accounting, and other execution data.
 
-Bitcoin's 80-byte header includes version, previous-block hash, transaction [[merkle-tree|Merkle root]], timestamp, difficulty target, and mining nonce. [[mining|Miners]] vary fields and double-hash the header with [[sha-256]] until its numeric hash falls below the target. The parent hash creates the chain link.
+Bitcoin's 80-byte header includes version, previous-block hash, transaction [[merkle-tree|Merkle root]], timestamp, [[block-time-difficulty|difficulty target]], and mining nonce. [[mining|Miners]] vary fields and double-hash the header with [[sha-256]] until its numeric hash falls below the target. The parent hash creates the chain link.
 
 Ethereum headers use [[keccak-256]] and roots for the [[merkle-patricia-trie|state trie]], transactions, and receipts, plus fee and execution metadata. After the 2022 Merge, proof-of-work difficulty and nonce fields remain in fixed forms for compatibility; proof-of-stake consensus lives in the beacon chain, while execution payload headers commit to execution results.
 
