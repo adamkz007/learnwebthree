@@ -12,7 +12,7 @@ flowchart LR
   b2 --> b3["Block 3"]
 ```
 
-A **blockchain** is an append-oriented [[ledger|ledger]] whose [[block|blocks]] commit to earlier history through [[hash-function|cryptographic hashes]]. Stuart Haber and W. Scott Stornetta described hash-linked timestamping in 1991; later work, including Merkle trees, improved batching. Satoshi Nakamoto combined these ideas with [[proof-of-work]] and incentives in Bitcoin's 2009 network, the first major permissionless blockchain.
+A **blockchain** is an append-oriented [[ledger|ledger]] whose [[block|blocks]] commit to earlier history through [[hash-function|cryptographic hashes]]. Stuart Haber and W. Scott Stornetta described hash-linked timestamping in 1991; later work, including Merkle trees, improved batching. Satoshi Nakamoto combined these ideas with [[proof-of-work]] and incentives in [[bitcoin|Bitcoin's]] 2009 network, the first major permissionless blockchain.
 
 Each [[block-header]] contains a commitment to its parent and usually roots summarising transactions or state. Nodes independently validate the body, execute its [[transaction|transactions]], and use [[consensus]] to choose among candidate histories. Changing an old block changes its hash and every descendant reference, so an attacker must also replace the chain's subsequent consensus weight.
 

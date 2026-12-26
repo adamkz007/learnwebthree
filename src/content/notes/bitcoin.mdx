@@ -1,0 +1,13 @@
+---
+title: "Bitcoin"
+summary: "The first permissionless blockchain: peer-to-peer money with a fixed supply schedule."
+cluster: chain
+status: budding
+---
+**Bitcoin** is a peer-to-peer network for holding and transferring a native asset, BTC, without a bank or central issuer. The pseudonymous Satoshi Nakamoto published the whitepaper on 31 October 2008 and mined the [[genesis-block|genesis block]] on 3 January 2009. Hash-linked timestamps, [[proof-of-work]], and digital signatures already existed; combining them with an issuance incentive gave an open network a practical answer to the [[double-spend-problem|double-spend problem]].
+
+Coins exist as [[utxo-model|unspent transaction outputs]], each locked by a small script that states how it may be spent. [[mining|Miners]] gather transactions into blocks and compete to find a valid [[sha-256|SHA-256]] proof. Nodes independently check every rule and follow the valid chain with the most accumulated work, known as [[nakamoto-consensus|Nakamoto consensus]]. A [[difficulty-adjustment|difficulty adjustment]] every 2,016 blocks keeps the average interval near ten minutes, and each further [[confirmations|confirmation]] makes reversal less likely, never impossible.
+
+New BTC enters circulation through the [[coinbase-block-reward|block reward]]. The subsidy began at 50 BTC and halves every 210,000 blocks, roughly four years; the April 2024 halving cut it to 3.125 BTC. Total supply therefore approaches, but never quite reaches, 21 million. As the subsidy shrinks, miners must rely more on fees, and whether fees alone will fund enough security is an open question.
+
+Bitcoin changes slowly by design. Script deliberately omits loops, so it cannot express the general-purpose contracts that motivated [[ethereum|Ethereum]]. Notable upgrades include SegWit in 2017 and [[schnorr-taproot|Taproot]] in 2021. Limited block space keeps full nodes affordable but caps throughput, pushing some payments to [[state-channel|Lightning channels]]. The costs are real: [[energy-cost-argument|energy use]], concentrated mining pools, a public transaction graph, and no way to reverse a mistaken payment. A capped supply is a protocol rule upheld by the nodes that enforce it; it does not guarantee a stable or rising price.

@@ -4,7 +4,7 @@ summary: "Linear signature aggregation and Bitcoin's script privacy upgrade."
 cluster: crypto
 status: seedling
 ---
-**Schnorr signatures** use a simpler mathematical structure than ECDSA: signatures are linear in the randomness, enabling **signature aggregation**—many parties co-sign one compact proof. Claus Schnorr patented the scheme in 1989; Bitcoin activated Schnorr via BIP 340 in the Taproot upgrade (November 2021). Ethereum execution transactions still predominantly use [[ecdsa-secp256k1|ECDSA]], while consensus uses [[bls-signatures|BLS]] for different aggregation goals.
+**Schnorr signatures** use a simpler mathematical structure than ECDSA: signatures are linear in the randomness, enabling **signature aggregation**—many parties co-sign one compact proof. Claus Schnorr patented the scheme in 1989; [[bitcoin|Bitcoin]] activated Schnorr via BIP 340 in the Taproot upgrade (November 2021). Ethereum execution transactions still predominantly use [[ecdsa-secp256k1|ECDSA]], while consensus uses [[bls-signatures|BLS]] for different aggregation goals.
 
 Taproot combines Schnorr with Merkleized scripts so single-signature spends and complex conditions look identical on chain—improving privacy and saving space. Only the executed script path is revealed when needed. This differs from Ethereum's account model, where contract code is visible at the address.
 

@@ -5,7 +5,7 @@ cluster: chain
 status: evergreen
 widget: UtxoVsAccount
 ---
-The **UTXO model** represents value as unspent transaction outputs rather than mutable account balances. Earlier digital-cash and transaction systems influenced the idea, but Bitcoin's 2009 network established the blockchain UTXO design. Several later networks retained or extended it, while Ethereum chose an [[account-model]] in 2015.
+The **UTXO model** represents value as unspent transaction outputs rather than mutable account balances. Earlier digital-cash and transaction systems influenced the idea, but [[bitcoin|Bitcoin's]] 2009 network established the blockchain UTXO design. Several later networks retained or extended it, while Ethereum chose an [[account-model]] in 2015.
 
 Each Bitcoin [[transaction]] names previous outputs as inputs and creates new outputs containing amounts and spending conditions. Validation checks that every input exists, remains unspent, and satisfies its locking script. Because an output is consumed whole, a payment commonly creates one output for the recipient and another returning change to the sender.
 

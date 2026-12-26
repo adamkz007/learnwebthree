@@ -4,7 +4,7 @@ summary: "Longest proof-of-work chain as the canonical history, with probabilist
 cluster: distributed
 status: budding
 ---
-**Nakamoto consensus** is the fork-choice rule introduced in Bitcoin's 2008 whitepaper: nodes treat the chain with the most accumulated [[proof-of-work]] as canonical. It solved [[double-spend-problem|double spending]] without a central mint by making history revision expensive. The design is not a traditional BFT protocol: there is no fixed validator set, no explicit final vote, and progress relies on stochastic block production.
+**Nakamoto consensus** is the fork-choice rule introduced in [[bitcoin|Bitcoin's]] 2008 whitepaper: nodes treat the chain with the most accumulated [[proof-of-work]] as canonical. It solved [[double-spend-problem|double spending]] without a central mint by making history revision expensive. The design is not a traditional BFT protocol: there is no fixed validator set, no explicit final vote, and progress relies on stochastic block production.
 
 Miners extend the chain by finding valid block hashes. Honest nodes follow the heaviest chain, so an attacker needs sustained majority [[hashrate]] to outpace the network and rewrite history. Confirmations—blocks built on top of a transaction—increase the cost of reversal exponentially under honest majority hash power. [[finality]] remains probabilistic: deep reorgs are unlikely but not impossible, as seen in smaller PoW chains.
 

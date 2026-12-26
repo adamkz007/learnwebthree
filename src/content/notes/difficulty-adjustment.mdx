@@ -4,7 +4,7 @@ summary: "Retargeting hash threshold so block time stays near constant."
 cluster: consensus
 status: budding
 ---
-Difficulty adjustment keeps proof-of-work block production near a target interval as miners join, leave, or improve their hardware. Satoshi Nakamoto specified Bitcoin’s retarget in the 2008 paper, and it has operated on Bitcoin mainnet since January 2009. Ethereum launched on 30 July 2015 with a different, per-block adjustment rule for Ethash; that mechanism ceased to govern block production at the Merge on 15 September 2022.
+Difficulty adjustment keeps proof-of-work block production near a target interval as miners join, leave, or improve their hardware. Satoshi Nakamoto specified [[bitcoin|Bitcoin’s]] retarget in the 2008 paper, and it has operated on Bitcoin mainnet since January 2009. Ethereum launched on 30 July 2015 with a different, per-block adjustment rule for Ethash; that mechanism ceased to govern block production at the Merge on 15 September 2022.
 
 Difficulty is an easier human-readable expression of the hash target: higher difficulty means a smaller set of acceptable hashes. Bitcoin compares the time taken for the previous 2,016 blocks with the intended two weeks, then changes the target, with each adjustment capped to avoid extreme jumps. Because timestamps and block discovery are imperfect, the result is approximately—not exactly—a ten-minute [[block-time-difficulty|block interval]].
 
