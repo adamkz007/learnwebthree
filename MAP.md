@@ -401,7 +401,7 @@ Atomic notes for learning web3. Each note links densely to neighbours. **Tier 1*
 | systemic-composability-risk | Systemic composability risk | 3 |
 | speculation-vs-utility | Speculation vs utility | 3 |
 
-## Gap-analysis notes (21 added)
+## Gap-analysis notes (22 added)
 
 | Slug | Title | Cluster | Tier |
 |------|-------|---------|------|
@@ -426,6 +426,7 @@ Atomic notes for learning web3. Each note links densely to neighbours. **Tier 1*
 | network-partitions | Network partitions | distributed | 3 |
 | max-effective-balance-eip7251 | Max effective balance (EIP-7251) | consensus | 3 |
 | bitcoin | Bitcoin | chain | 2 |
+| wallet-scams-phishing | Wallet scams and phishing | infra | 2 |
 
 ---
 
@@ -449,7 +450,6 @@ Slugs are provisional. When a note is written, move its row to the inventory abo
 
 | Slug | Title | Cluster | Rationale |
 |------|-------|---------|-----------|
-| wallet-scams-phishing | Wallet scams and phishing | infra | Drainers, address poisoning, malicious approvals. Phishing appears in 8 notes. |
 | audits-bug-bounties | Audits and bug bounties | contracts | Audits appear in 18 notes, never explained. |
 | trusted-setup | Trusted setup | crypto | Mentioned in 7 notes. Bridges kzg-commitments, snark-vs-stark. |
 | passkeys-session-keys-recovery | Passkeys, session keys, and social recovery | infra | Scattered across wallet and account-abstraction notes; may split into separate notes. |

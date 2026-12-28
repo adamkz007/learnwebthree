@@ -8,6 +8,6 @@ status: seedling
 
 The pattern bridges EOAs and [[smart-contract-wallet-multisig|smart contract wallets]]: users keep familiar addresses while gaining batching, sponsorship, or validation logic from delegate contracts. It differs from ERC-4337's separate UserOperation mempool and from permanent proxy wallets that store code at the address.
 
-Delegation introduces security questions: which implementations users trust, whether phishing can trick delegation to malicious code, and how revocation works. Wallets must display delegation targets clearly; auditors track delegate call surfaces on EOAs as new attack paths.
+Delegation introduces security questions: which implementations users trust, whether [[wallet-scams-phishing|phishing]] can trick delegation to malicious code, and how revocation works. Wallets must display delegation targets clearly; auditors track delegate call surfaces on EOAs as new attack paths.
 
 EIP-7702 sits in the [[ethereum-roadmap|roadmap's]] UX cluster alongside passkeys and paymasters. It does not remove [[gas|gas]] costs or L1 throughput limits. Evaluate whether a flow uses 7702 delegation, a full contract wallet, or ERC-4337 bundlers—each shifts trust and recovery differently.

@@ -1,0 +1,25 @@
+---
+title: "Wallet scams and phishing"
+summary: "How attackers get users to hand over keys, approvals, or payments, and how to limit the damage."
+cluster: infra
+status: budding
+---
+**Wallet phishing** tricks a person into authorising their own loss. The attacker does not break any cryptography: the network sees a valid [[digital-signature|signature]] and executes it, usually with no way to reverse the result. Most attacks seek one of three things: the key itself, a permission to spend, or a payment to the wrong address.
+
+**Stealing the key.** Fake support agents, cloned wallet apps, and "validate your wallet" pages ask for the [[seed-phrase-bip39|seed phrase]]. Anyone who has it controls every account derived from it, so no legitimate service, airdrop, or support team needs it. Enter it only when restoring a wallet you obtained from its official source.
+
+**Stealing permission.** A **drainer** is a malicious script, often behind a fake [[airdrops-vesting|airdrop]] or mint page, that requests whatever signature will move the most value. It may be an unlimited [[approve-transferfrom|token approval]], an NFT `setApprovalForAll`, an off-chain [[erc-2612-permit|permit]], or an [[eip-7702|EIP-7702]] delegation. Permits are easy to underestimate: signing costs no gas and leaves no trace on-chain until the attacker submits it. The real site can be compromised too. In December 2023, attackers phished a former Ledger employee and slipped a drainer into Connect Kit, a library that many legitimate dapps loaded.
+
+**Misdirecting a payment.** In **address poisoning**, the attacker generates an address whose first and last characters match one you use, then plants it in your transaction history with a tiny or fake transfer, hoping you copy it later. In May 2024 one trader sent about $68 million in wrapped bitcoin to such an address; most was returned after negotiation, which is rare. A [[address-checksum-eip55|checksum]] does not help, because the lookalike address is valid.
+
+Some habits limit the damage:
+
+- Reach sites through your own bookmarks, not adverts, direct messages, or search results.
+- Before signing, read the spender, amount, and network. Reject anything you cannot explain, and treat urgency as a warning.
+- Compare the whole address, or pay from a saved contact. Send a small test first for large transfers.
+- Keep savings in a separate wallet that never connects to dapps, ideally a [[hardware-wallets|hardware wallet]].
+- Revoke approvals you no longer use.
+
+No tool replaces understanding what you sign. In February 2025, signers at the exchange Bybit used hardware wallets and a [[smart-contract-wallet-multisig|multisig]], yet approved a disguised transaction shown by a tampered interface and lost roughly $1.5 billion.
+
+If you have already signed something, act by type. Revoke a malicious approval, and clear a malicious delegation. If the seed phrase was exposed, revoking is useless: move what remains to a wallet with a new seed. Be wary of anyone who then offers to recover the funds for a fee, since that is often a second scam.

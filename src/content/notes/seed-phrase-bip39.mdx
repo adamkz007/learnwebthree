@@ -10,4 +10,4 @@ BIP-39 appends a checksum to 128–256 bits of entropy, splits the result into 1
 
 The words encode entropy; they do not directly list private keys or identify a network. The same mnemonic, passphrase, derivation path, and wallet rules reproduce the same [[key-to-address|addresses]]. A wrong but valid passphrase silently creates a different wallet, which makes passphrase recovery difficult.
 
-BIP-39's usability is also its main risk. Anyone who copies the phrase can derive the wallet, while loss of every backup makes recovery impossible. Photos, cloud notes, and online forms expose it to malware and account compromise. The standard's modest PBKDF2 cost does not protect a weak user-chosen mnemonic, so wallets must generate entropy securely.
+BIP-39's usability is also its main risk. Anyone who copies the phrase can derive the wallet, while loss of every backup makes recovery impossible. Photos, cloud notes, and online forms expose it to malware, [[wallet-scams-phishing|phishing]], and account compromise. The standard's modest PBKDF2 cost does not protect a weak user-chosen mnemonic, so wallets must generate entropy securely.
