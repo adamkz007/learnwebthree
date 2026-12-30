@@ -1,0 +1,23 @@
+---
+title: "Audits and bug bounties"
+summary: "Paid expert review before launch, and rewards for reporting bugs after it."
+cluster: contracts
+status: budding
+---
+A **smart contract audit** is a time-limited review in which outside specialists look for flaws in a specific version of the code. A **bug bounty** is a standing offer to pay anyone who reports a flaw privately instead of exploiting it. Audits mostly come before launch and bounties mostly after, because deployed code holds real money and is often hard to change.
+
+In a typical audit, the team freezes a commit, documents the intended behaviour, and agrees which contracts are in scope. Reviewers read the code by hand and run static analysis and [[testing-smart-contracts|fuzz tests]], looking for [[common-vulnerabilities|known vulnerability classes]] and for logic that contradicts the design. The report ranks findings by severity, and the team fixes, disputes, or accepts each one. An **audit contest** opens the same code to many independent reviewers who compete for a shared prize pool.
+
+Neither an audit nor a contest proves the code is safe. In March 2023 the lending protocol Euler lost roughly $197 million through a flaw in a function added after its earlier audits. That change had been reviewed too, and the review missed the bug. Audits also tend to exclude admin keys, economic design, and [[oracle-problem|oracle]] assumptions, and later [[proxy-upgradeability|upgrades]] can replace the reviewed code altogether. [[formal-verification|Formal verification]] gives stronger guarantees, but only for the properties someone thought to specify.
+
+Bounties keep experts looking after launch. Rewards scale with severity, since a critical bug may be worth far more to a thief than to an honest reporter. In 2022 the bridge Wormhole paid $10 million for one report, a record at the time, and fixed the flaw before any user funds were lost. A bounty only covers the assets and bug types it lists, and it normally requires private disclosure without touching live funds. Rescuing funds during an active attack is legally riskier, so some protocols publish **safe harbour** terms that say in advance what a rescuer may do and earn.
+
+When a project says it is "audited", read the report itself:
+
+- Does the reviewed commit match the [[contract-verification|verified code]] that is deployed now?
+- Which contracts and risks were out of scope?
+- Were serious findings fixed, and did the auditors check the fixes?
+- Who can upgrade or pause the contracts today?
+- Is there a live bounty, and is it meaningful next to the value at stake?
+
+A missing audit is a warning sign, but a published one is evidence of effort, not a guarantee. A dishonest team can still pass an audit and then [[rug-pull-wash-trading|abuse its privileges]].

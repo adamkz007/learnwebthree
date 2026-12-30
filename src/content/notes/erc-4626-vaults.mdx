@@ -10,4 +10,4 @@ The interface specifies `deposit`, `mint`, `withdraw`, and `redeem` with predict
 
 4626 does not guarantee safety. Vaults can invest in risky strategies, use flawed accounting, or suffer [[oracle-problem|oracle]] mispricing. Share tokens are ERC-20s themselves, enabling transfers, collateral use, and secondary markets. Attackers target rounding, donation/inflation attacks on empty vaults, and permissive hooks in malicious implementations.
 
-For users, verify underlying asset, strategy disclosures, pause/upgradability, and whether reported APY is gross of fees. For developers, use audited base implementations, document expected share price behaviour, and test edge cases at zero supply. ERC-4626 improves wiring between protocols; it does not replace credit and smart-contract risk analysis.
+For users, verify underlying asset, strategy disclosures, pause/upgradability, and whether reported APY is gross of fees. For developers, use [[audits-bug-bounties|audited]] base implementations, document expected share price behaviour, and test edge cases at zero supply. ERC-4626 improves wiring between protocols; it does not replace credit and smart-contract risk analysis.
