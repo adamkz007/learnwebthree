@@ -1,13 +1,13 @@
 ---
 title: "EIP-7702"
-summary: "Lets EOAs delegate execution to contract code for one transaction."
+summary: "Lets EOAs delegate execution to contract code until they change or clear it."
 cluster: ethereum
 status: seedling
 ---
-**EIP-7702**, included in Ethereum's Pectra upgrade (2025), lets an [[eoa|externally owned account]] attach **delegation designators** in a transaction so that, for that tx, the account executes code from a specified implementation contract—similar to temporary [[account-abstraction-erc4337|account abstraction]] without deploying a permanent wallet contract first.
+**EIP-7702**, included in Ethereum's Pectra upgrade (2025), lets an [[eoa|externally owned account]] set a **delegation designator** that points to an implementation contract. From then on, calls to the account execute that contract's code, giving it [[account-abstraction-erc4337|account abstraction]] features without moving to a new address. The delegation persists across transactions until the owner signs another authorization that replaces it, or clears it by delegating to the zero address.
 
-The pattern bridges EOAs and [[smart-contract-wallet-multisig|smart contract wallets]]: users keep familiar addresses while gaining batching, sponsorship, or validation logic from delegate contracts. It differs from ERC-4337's separate UserOperation mempool and from permanent proxy wallets that store code at the address.
+The pattern bridges EOAs and [[smart-contract-wallet-multisig|smart contract wallets]]: users keep familiar addresses while gaining batching, sponsorship, or validation logic from delegate contracts. It differs from ERC-4337's separate UserOperation mempool and from contract wallets, which are deployed at their own address and have no controlling private key.
 
-Delegation introduces security questions: which implementations users trust, whether [[wallet-scams-phishing|phishing]] can trick delegation to malicious code, and how revocation works. Wallets must display delegation targets clearly; auditors track delegate call surfaces on EOAs as new attack paths.
+Delegation introduces security questions: which implementations users trust, whether [[wallet-scams-phishing|phishing]] can trick delegation to malicious code, and how revocation works. Because a delegation persists, a phished one stays dangerous until it is cleared, and clearing it does not erase storage the old code wrote. The original private key also keeps full control of the account. Wallets must display delegation targets clearly; auditors track delegate call surfaces on EOAs as new attack paths.
 
 EIP-7702 sits in the [[ethereum-roadmap|roadmap's]] UX cluster alongside passkeys and paymasters. It does not remove [[gas|gas]] costs or L1 throughput limits. Evaluate whether a flow uses 7702 delegation, a full contract wallet, or ERC-4337 bundlers—each shifts trust and recovery differently.
